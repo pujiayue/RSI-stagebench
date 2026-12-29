@@ -2,6 +2,8 @@
 
 [Explore RSI Algorithm Evaluations by Trace](https://lively-wisp-70ca7a.netlify.app/)
 
+[![RSI-StageBench Trace Explorer showing the four stages of a ModularRSI update](assets/trace-explorer.jpg)](https://lively-wisp-70ca7a.netlify.app/)
+
 ## Quick start
 
 From the repository root with Python 3.10–3.13, inspect a trace, its S1 reference and its V1–V4 panel.
@@ -48,5 +50,3 @@ STAGEBENCH_DATA=/path/to/input python -m stagebench run TRACE_ID adapter.py /pat
 | SkillOpt | F\* | — | 3.26 | 3.36 | 65.62 | 60.67 | 0.83 | 94.32 |
 | EvoPrompt | N | — | 4.93 | 15.09 | 36.67 | 52.96 | 4.63 | 100.00 |
 | OPRO | N | — | 4.55 | 11.46 | 52.55 | 56.81 | 4.92 | 100.00 |
-
-EvoPrompt and OPRO cover 62 traces each. The other 12 methods cover 275 each. Scores use eligible rounds with equal task and suite weights. S2 excludes the parent. A dash marks no separate S1 score.
