@@ -1,0 +1,750 @@
+{
+  "raw": "300412bf62951df1969f9c0a49871a8a14f4fd5fef47838d33245a72f82c0866",
+  "suite": "AppWorld",
+  "task_id": "22cc237_3",
+  "instruction": "I went on a dinner with some of my coworkers yesterday. I paid the entire bill to simplify the payment. I've made a note of individual shares in simple note. Some people have already sent me their share on venmo. Make payment requests for others with a description note \"Dinner with Colleagues\".",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {
+        "operation": "other"
+      },
+      "observation": {
+        "kind": "tool_text",
+        "length": 24
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "metadata",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1046,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 11320,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "simple_note.show_account",
+          "simple_note.search_notes"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 386,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_account",
+          "supervisor.show_profile"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 318,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 746,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_profile",
+          "supervisor.show_account_passwords",
+          "supervisor.show_active_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1275,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "simple_note.login",
+          "venmo.login"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 480,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "simple_note.search_notes"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 386,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "simple_note",
+          "docs",
+          "simple_note",
+          "search_notes"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 2766,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "simple_note.login",
+          "simple_note.search_notes",
+          "simple_note.show_note"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 17517,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_account",
+          "venmo.show_transactions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 407,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_account",
+          "venmo.show_transactions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 23068,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_transactions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 724,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 14,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_sent_payment_requests",
+          "venmo.search_users"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 12815,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 16,
+      "turn": 15,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "venmo",
+          "create_payment_request"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1129,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 17,
+      "turn": 16,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.create_payment_request"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 340,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 18,
+      "turn": 17,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_sent_payment_requests"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 301,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 19,
+      "turn": 18,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 92,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/account"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/profile"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/active_task"
+    },
+    {
+      "verb": "post",
+      "route": "simple_note/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes"
+    },
+    {
+      "verb": "post",
+      "route": "simple_note/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/account"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/account"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/sent_payment_requests"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/users"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/users"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/users"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/users"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/payment_requests"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/payment_requests"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/payment_requests"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/payment_requests"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/sent_payment_requests"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "metadata",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 5,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 6,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 7,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 8,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 9,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 10,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 11,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 12,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 13,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 14,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 15,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 16,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 17,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 18,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 19,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

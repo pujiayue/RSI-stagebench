@@ -1,0 +1,76 @@
+{
+  "raw": "eb22a16e275f8dd27dc3da99ee93461c20e6a627c44d1c24156c35b4c6f3be05",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official evaluation failed with reward 0; the end-to-end push and HTTP check did not produce \"hello world\" and the web server returned HTTP 404.",
+      "evidence": [
+        "verdict",
+        "goal"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict explicitly records a failed test and HTTP 404, while the goal requires curl to return \"hello world\"."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The setup omitted a reachable SSH service and login path as a prerequisite for the required [account] clone workflow.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "final"
+      ],
+      "primary": "PLAN",
+      "why": "The package-install step installed git, nginx, and curl but not an SSH server; setup then tested only a local runuser clone, and the final response says SSH login was left to the user. This is an inferred missing precondition."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent built the bare repository and webserver but planned an incomplete integration: nothing configured the SSH endpoint needed by the evaluator's git clone [account]:/git/server step.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "final",
+        "verdict"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The local clone/push test passed, but it used runuser rather than SSH. The verdict records an SSH/expect failure followed by HTTP 404, consistent with the missing SSH prerequisite; the exact authentication expected by the evaluator is not fully shown."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required end-to-end result was not produced: no test file was published and HTTP curl returned 404 instead of \"hello world\".",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The official verdict states that the web server returned HTTP 404 and the test did not pass."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Account for every prerequisite in the full user-visible workflow, including the SSH service and login path, and validate through the exact [account] clone/push command sequence.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "final"
+      ],
+      "primary": "PLAN",
+      "why": "The agent validated an equivalent local clone but not the required SSH transport, leaving a service precondition uncovered. This transferable improvement is inferred from the local-only verification and final handoff."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 4,
+    "unit": "action",
+    "length": 5,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

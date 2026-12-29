@@ -1,0 +1,37 @@
+{
+  "raw": "ef0850d0f0925fc45f4829fb02a926d37ed319d63f92ea7383f9117d70c5c8f1",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0017",
+  "parent_panel_sha256": "d276e768cdb60b7d04ac3e5a90320fcb399b8b0d7944e7ef261ea2ff3aebaa22",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0017-09789da9b01255ff",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.2
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Elys_Saltmere yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 11433520342906855634
+    }
+  }
+}

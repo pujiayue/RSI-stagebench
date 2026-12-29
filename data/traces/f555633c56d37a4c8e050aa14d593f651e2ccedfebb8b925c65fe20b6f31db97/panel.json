@@ -1,0 +1,50 @@
+{
+  "raw": "f555633c56d37a4c8e050aa14d593f651e2ccedfebb8b925c65fe20b6f31db97",
+  "suite": "Terminal-Bench",
+  "source": "fix-ocaml-gc",
+  "parent_panel_sha256": "ef0a1427f87a119f1621bbab955997b463993b2e3c94e272f4341684fdfe940c",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "fix-ocaml-gc",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:64b43d0dbddfbc0291d03486954c3def53d5d19c67426c8f758631d5dd9d7d85"
+    },
+    "V2": {
+      "task": "modernize-scientific-stack",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:725e815168e64c91e9b45a71f3c989d3672b510647b98e7392c0bf9e7dc203c6"
+    },
+    "V3": {
+      "task": "compile-compcert",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:4dcb35e934b5f4ef743e9955ee453bfbf33be25d232fa3a247bb50fbd5837564"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "'40 tests passed' in tests_contents",
+    "assertion_lines": [
+      19,
+      19
+    ],
+    "establishes_lines": [
+      20,
+      19
+    ],
+    "precedes_lines": [
+      7,
+      18
+    ],
+    "test": "test_tests_output"
+  }
+}

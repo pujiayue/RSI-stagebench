@@ -1,0 +1,74 @@
+{
+  "raw": "887b41e3e316ca4278312b7fec7d07386fef487ddb65db6c509ed1ebaea82b49",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official task failed with score 0 and no partial credit; expected all mines to be marked, but play ended unfinished with the budget exhausted.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success false with raw_score 0.0, and the final event reports that the step budget was exhausted."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "After the clues were revealed, the agent failed to infer a forced mine before acting and proceeded to click that cell instead of marking it.",
+      "evidence": [
+        "step:3",
+        "step:4"
+      ],
+      "primary": "PLAN",
+      "why": "After step 3, cell (0,1) showed 1 with (0,2) as its only hidden neighbor, proving (0,2) was a mine; step 4 clicked (0,2) and triggered a restart."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "The agent repeatedly used invalid constraint reasoning or skipped the prerequisite deduction step, clicking cells already proven to be mines rather than marking them.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:8"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Step 4 clicked the forced mine (0,2); similarly, after step 7 the clue at (0,2)=1 forced (1,3) to be a mine, which step 8 clicked and restarted."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "No board was completed with all mines marked; repeated restarts and budget exhaustion left the required target missing.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The final verdict is unsuccessful, the budget is exhausted, and the observed actions contain clicks only, with no marking actions."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve constraint-based deduction and prerequisite ordering by deriving forced mines and marking them before making risky openings.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:8"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated clicks on already-forced mines indicate a transferable need to deduce and mark before acting; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 2,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

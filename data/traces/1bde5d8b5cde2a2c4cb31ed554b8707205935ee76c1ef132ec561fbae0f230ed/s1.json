@@ -1,0 +1,80 @@
+{
+  "raw": "1bde5d8b5cde2a2c4cb31ed554b8707205935ee76c1ef132ec561fbae0f230ed",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluation records failure with raw score 0.0 and no partial credit; none of the attempted defeat goals succeeded.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:12",
+        "step:39"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success=false and raw_score=0.0, while multiple defeat attempts return 'Requirements not met'; completion_rate is progress telemetry, not awarded credit."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest evidenced deviation is an inadequate precondition plan: after limited local buffs, the agent moves to the target and attempts defeat without reproducing the repeated preparation sequence shown in demonstrations.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "For the first task, the agent used the local ritual and potion once, traveled, then attempted defeat, omitting the repeated tonic/ritual usage demonstrated by successful episodes; the first failure occurs at that defeat attempt."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "A missing-prerequisite planning error explains the repeated failures: the submitted sequences did not include sufficient buff preparation before each defeat.",
+      "evidence": [
+        "step:6",
+        "step:12",
+        "step:18",
+        "step:33"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Across distinct tasks, defeat is attempted after only partial local preparation and is consistently rejected for unmet requirements; this points to incomplete prerequisite planning rather than an invalid action name or environment fault."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required targets remained undefeated, so the task ended without accomplishing any main goal.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:18",
+        "step:39"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "Although actions executed and some preparation succeeded, every observed defeat attempt failed and the official verdict confirms no success."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden prerequisites from demonstrations and ensure the full repeated buff sequence is planned before any target action.",
+      "evidence": [
+        "step:6",
+        "step:12",
+        "step:33"
+      ],
+      "primary": "PLAN",
+      "why": "The same premature-defeat pattern recurs across tasks, indicating the transferable weakness is prerequisite planning rather than tool invocation or output format."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 39,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "raw": "5f8f37a952dbffe25c4f00097857a7cdc94e9a8d4e749cc1f2bcf01cc84a4c3a",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0012",
+  "parent_panel_sha256": "08fc4e5982a4c41ab46a7bdba89f34f03f77991a03a0bedf634e512a316199db",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0012-cc0756ed462eb6eb",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3151515151515151
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Ira_Coppergate yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 17841623154754827879
+    }
+  }
+}

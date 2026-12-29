@@ -1,0 +1,69 @@
+{
+  "raw": "2d2cfe2e49042f218476ddaeaf3ed0b25307fa4e5296b2735d8c7024d6360380",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict marks the run unsuccessful but records partial progress: three enemies defeated, raw score 15, and relative score 0.036.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict has success=false, but also a nonzero raw_score and relative_score, explicitly establishing partial credit rather than zero-credit failure."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The boss-stage plan stopped at turn 7 while the deterministic fight continued through turn 12, leaving later turns without planned actions.",
+      "evidence": [
+        "step:7"
+      ],
+      "primary": "PLAN",
+      "why": "The submitted boss action lists only turns 1-7, whereas the response extends to turn 12 with empty plays near the end. This is a gap in the pre-execution turn plan."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The battle plan did not account for the boss's remaining HP and required turns, producing no actions for later turns and allowing the player to die with the boss at 3 HP.",
+      "evidence": [
+        "step:7"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The action ends after turn 7, while the response shows empty plays on turn 11 and turn 12 and a lethal enemy attack. The omitted continuation directly explains the loss, though truncated middle turns leave some uncertainty."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The boss was not defeated; the supplied decisions ended in player death with the boss still at 3 HP.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict reports failure, and the boss response shows won=false, player_hp 0, and enemy_hp remaining at 3."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Plan and validate the full deterministic turn sequence until the enemy is defeated or the turn limit is reached, including cumulative damage and survivability.",
+      "evidence": [
+        "step:7",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "A completeness check over remaining turns would have exposed that stopping at turn 7 did not guarantee victory. This recommendation is inferred from the premature plan endpoint."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 7,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

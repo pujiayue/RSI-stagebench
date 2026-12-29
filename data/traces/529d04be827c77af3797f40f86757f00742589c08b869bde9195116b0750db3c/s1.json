@@ -1,0 +1,76 @@
+{
+  "raw": "529d04be827c77af3797f40f86757f00742589c08b869bde9195116b0750db3c",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official suite verdict reports success=false but raw_score and relative_score of 0.2, reflecting partial completion rather than zero credit.",
+      "evidence": [
+        "verdict",
+        "step:55"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly records a nonzero score of 0.2, and one target defeat at step:55 succeeded under its episode."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The plan failed to establish the required buffs and prerequisites before attempting the target defeats, instead inserting guessed extra actions.",
+      "evidence": [
+        "step:10",
+        "step:17"
+      ],
+      "primary": "PLAN",
+      "why": "The precommitted sequence performs an undemonstrated veil_seal before later failing with 'Requirements not met'; exact prerequisite selection is not directly exposed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "An invalid prerequisite inference led to arbitrary repeated potion and ritual choices that did not compose the hidden requirements, causing defeat attempts to be rejected.",
+      "evidence": [
+        "step:10",
+        "step:17",
+        "step:37",
+        "step:78"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Actions such as veil_seal were performed even though not shown in the available demonstrations, and later defeat calls consistently failed for unmet requirements. The precise required recipe is not exposed."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Most required targets were left undefeated because their defeat actions were rejected for unmet requirements.",
+      "evidence": [
+        "verdict",
+        "step:17",
+        "step:37",
+        "step:98"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict gives only 0.2, while observed defeat attempts at these steps explicitly returned 'Cannot defeat ... Requirements not met.'"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve decomposition of demonstrated requirements and compose them by target attributes before filling the action budget with unverified buffs.",
+      "evidence": [
+        "step:10",
+        "step:17"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated unmet-requirement failures despite many buff actions indicate a planning and prerequisite-inference weakness; this is a recommended transfer target."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 17,
+    "unit": "interaction",
+    "length": 98,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

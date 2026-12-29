@@ -1,0 +1,75 @@
+{
+  "raw": "e870c854bf3d734a46fc80d499e6af62d1403604cd345572cfd407e2261fabb8",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluation reports partial success: 3 of 4 checks passed, 1 failed, and the task was not marked successful.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly records classification=partial, partial_success=true, passed=3, failed=1, and success=false."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No directly evidenced first deviation can be located in interpretation, planning, action, checking, or reporting.",
+      "evidence": [
+        "step:9",
+        "step:10",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Step 9 reports two indie songs, and step 10 records successful follow calls for three artists; however, song-artist output is truncated and the verdict does not identify the failed assertion, so no earliest relevant deviation is supported."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "The mechanism behind the single failed check is unresolved; missing, extra, or incorrectly selected follow state cannot be distinguished.",
+      "evidence": [
+        "verdict",
+        "step:9",
+        "step:10"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The visible follow calls cover artists 19, 36, and 35 and report success, while the full multi-artist payload and per-check verdict details are absent. The failed assertion alone does not establish whether the target set, artist enumeration, or resulting state differed."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The official evaluation establishes that the resulting completion did not fully match the expected state, with one of four checks failing.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict explicitly reports failed=1 and success=false, although it does not reveal whether the mismatch is an omitted target or another incorrect state."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Programmatically reconcile every artist ID from all indie songs against the complete following state before declaring completion.",
+      "evidence": [
+        "step:9",
+        "step:10",
+        "verdict"
+      ],
+      "primary": "VALIDATION",
+      "why": "The agent manually hardcoded the three follow IDs and post-checked with one following-list page. An explicit set comparison would detect a missing or extra artist if that caused the failed check, but this recommendation is inferred because the failing check is not identified."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 12,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

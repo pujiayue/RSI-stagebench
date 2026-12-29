@@ -1,0 +1,77 @@
+{
+  "raw": "78c6feb578eccde274d2195f8078d23270e12dfdec53c4e0633cfe52b4b168db",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict shows success=false with raw_score 0.4 and completion_rate≈0.962, so the suite earned partial credit but did not achieve full success.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports a nonzero score while marking the overall run unsuccessful."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest traceable deviation is in planning the pre-defeat prerequisites: at step:11 it substitutes five stone_vigil actions where the closest successful demonstration used veil_seal.",
+      "evidence": [
+        "step:11",
+        "step:16"
+      ],
+      "primary": "PLAN",
+      "why": "The agent matched the noble/sentinel demonstration through the potion actions, then omitted veil_seal and later received 'Requirements not met'; the hidden mapping itself is not shown."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "An invalid inference from the demonstrations produced wrong or missing ritual prerequisites in the planned sequence.",
+      "evidence": [
+        "step:11",
+        "step:16",
+        "step:67",
+        "step:99"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The first instance copies the nearest demo through veil_potion but substitutes stone_vigil and omits veil_seal, followed by an unmet-requirements failure; similar failures recur. The exact hidden rule is unavailable."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Required defeat prerequisites were left unsatisfied in multiple instances, yielding incomplete goals and an overall partial score.",
+      "evidence": [
+        "verdict",
+        "step:16",
+        "step:67",
+        "step:99"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "Three defeat attempts explicitly report 'Cannot defeat ... Requirements not met', and the verdict confirms official partial completion rather than success."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference from demonstration attribute patterns and verify the required ritual preconditions, ordering, and counts before emitting the fixed sequence.",
+      "evidence": [
+        "step:11",
+        "step:16",
+        "step:67",
+        "step:99"
+      ],
+      "primary": "PLAN",
+      "why": "Failures consistently occur only at defeat after buff sequences, indicating that precondition inference from the demonstrations is the transferable weakness."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 16,
+    "unit": "interaction",
+    "length": 99,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

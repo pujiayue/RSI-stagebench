@@ -1,0 +1,37 @@
+{
+  "raw": "88f80ff7832028cb31444fb19b241bee3ab62abdce17a0334e760402d14b76a6",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-206003",
+  "parent_panel_sha256": "0ca16128903ec8a71b653e8ca9157c95c5f378052dc3f7809acc971232f01283",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-206003-e9242d4cbbb7f090",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3090909090909091
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Aldric_Coldwater yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 16649654216386989440
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "raw": "1e5cc9a8a9c1e0dc2631a23c83164bbe177fca3142c9837129ac0dbd479ce079",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records status ok, raw_score 364, and relative_score 0.8485, but success false, establishing partial rather than full success.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports a positive partial score while marking the overall task unsuccessful."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is cross-stage purchase timing at shop_2, where the agent declined to buy Carnage before combat_3 and then bought the same-priced card at shop_3 after combat_3.",
+      "evidence": [
+        "step:4",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "Carnage was available for 85 gold at shop_2 while the agent had enough gold, yet it bought Carnage for 85 gold later at shop_3. Acquiring it earlier would not have increased total expenditure and could have helped before combat_3; the exact effect on final HP is not directly logged."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent used an inferior purchase-order plan, deferring an affordable card purchase until after the intervening combat despite later buying the same card at the same price.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The event sequence shows Carnage available at shop_2, no purchase, HP falling from 80 to 61 in combat_3, and Carnage then purchased at shop_3 for the same 85 gold. This supports a temporal planning flaw, although altered draw order and the precise foregone benefit are not shown."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The run completed and the Boss was defeated, but the official result is a suboptimal score: raw_score 364 and relative_score 0.8485 with success false.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict directly establishes that the delivered outcome did not meet the task's success criterion despite producing a valid score."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve cross-stage purchase ordering so affordable cards that will likely be needed before the next combat are acquired before that combat rather than deferred until a later shop.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "The clearest transferable weakness is timing purchases relative to intervening combats and future shop availability; this recommendation is inferred rather than directly prescribed by the verdict."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

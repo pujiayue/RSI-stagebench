@@ -1,0 +1,37 @@
+{
+  "raw": "6581fdaec8dcb3ad477c8d5cff61cc01e0f0eedb032f69760420c3bac080b3ea",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-206002",
+  "parent_panel_sha256": "6a1cb268627ca1d59092d10b7ebb6580f64c4145351c7f5523f72076bfec4ca8",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-206002-ab1783657b12da55",
+      "trials": 1,
+      "parent": 0.4
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dax_Millward yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 11593729473733137933
+    }
+  }
+}

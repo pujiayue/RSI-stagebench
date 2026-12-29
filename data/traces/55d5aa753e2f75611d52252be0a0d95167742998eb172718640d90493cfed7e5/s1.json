@@ -1,0 +1,74 @@
+{
+  "raw": "55d5aa753e2f75611d52252be0a0d95167742998eb172718640d90493cfed7e5",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict reports success false and raw_score 0.0: the episode ended when the 29-step budget was exhausted with the board unsolved.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict entry has success=false and score 0.0, and the final event is a fail message stating the step budget is exhausted (remaining_steps 0)."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "From the very first act the agent only clicks cells to open them and never issues a mark, behaving as if the goal were to clear/explore the board rather than to mark every mine.",
+      "evidence": [
+        "step:1",
+        "step:2",
+        "step:29"
+      ],
+      "primary": "INTERPRET",
+      "why": "Every one of the 29 tracked actions is a click command, with zero mark/unmark calls, even though the stated goal is to mark exactly every mine; the omission starts at the first action and persists to the end."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent appears to have misread the win condition, pursuing board opening by clicking instead of marking mines, which caused repeated mine-hit restarts and left no marked-mine solution at budget exhaustion.",
+      "evidence": [
+        "step:1",
+        "step:2",
+        "step:30"
+      ],
+      "primary": "TASK_MISREAD",
+      "why": "The goal explicitly requires marking mines, yet the agent never once used mark and repeatedly clicked hidden cells, several of which reset the game; an alternative explanation of mere unlucky guessing cannot be fully excluded."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "No mines were ever marked and the board remained only partially revealed when the step budget ran out, so the required all-mines-marked target was never produced.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The official verdict is success false with score 0.0, and the terminal event shows budget exhaustion on a fresh board with only a few cells revealed and no marks placed."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Clarify the objective so the agent understands it must mark every mine rather than only opening cells.",
+      "evidence": [
+        "step:1",
+        "step:30"
+      ],
+      "primary": "INSTRUCTION",
+      "why": "Since no mark action was ever attempted across the whole episode, an explicit restatement of the marking win condition would most directly address the failure; inferred from behavior."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 2,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

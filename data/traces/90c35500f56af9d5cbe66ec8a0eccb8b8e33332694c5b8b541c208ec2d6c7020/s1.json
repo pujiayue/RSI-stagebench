@@ -1,0 +1,82 @@
+{
+  "raw": "90c35500f56af9d5cbe66ec8a0eccb8b8e33332694c5b8b541c208ec2d6c7020",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial credit: raw_score 0.2 with success false; the first episode's goal was achieved while four later episodes failed.",
+      "evidence": [
+        "verdict",
+        "step:15",
+        "step:31",
+        "step:92"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports success false and raw_score 0.2, while step:15 returned MAIN GOAL ACHIEVED and later defeat attempts were rejected."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "Later plans attempted defeat immediately after arrival without establishing all target-dependent prerequisites, unlike the demonstrations that perform further preparation after travel.",
+      "evidence": [
+        "step:30",
+        "step:31",
+        "step:45",
+        "step:46"
+      ],
+      "primary": "PLAN",
+      "why": "For Edith and Fenn, the agent travels and then immediately attempts defeat with no intervening action; the exact missing prerequisite is not exposed by the environment."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent relied on unsupported buff combinations and counts rather than correctly inferring the hidden prerequisites from the demonstrations, leaving the required state unmet.",
+      "evidence": [
+        "step:31",
+        "step:46",
+        "step:76",
+        "step:92"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Four later defeat attempts report Requirements not met after extensive perform/drink actions; the precise unmet requirement is hidden, so the mechanism is inferred from the planning pattern."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered sequences produced non-winning outcomes in four of five episodes, so the requested defeat goals were not achieved overall.",
+      "evidence": [
+        "verdict",
+        "step:31",
+        "step:46",
+        "step:92"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict marks success false, and the environment explicitly rejects later defeat actions as lacking requirements; execution itself completed normally."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference, ordering, and completeness checks for hidden prerequisites before submitting the one-shot action sequence.",
+      "evidence": [
+        "step:31",
+        "step:46",
+        "step:76",
+        "step:92"
+      ],
+      "primary": "PLAN",
+      "why": "The recurring failure occurs at final defeat after preparations have executed, pointing to plan-level prerequisite satisfaction rather than a tool or environment defect."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 92,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "raw": "63c669cb23de05d5979628f88a170261629f27af8632a2585735bc3f75fe5812",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标未完全达成：官方判为 partial（partial_success=true）但 success=false、reward=0.0，8 项检查中 7 项通过、1 项失败。代理实际向 [person] 发送并在 supervisor 提交了 `Django Unchained, Pulp Fiction`，但未达到官方成功标准。",
+      "evidence": [
+        "verdict",
+        "step:11",
+        "step:12"
+      ],
+      "why": "verdict 明确给出 failed=1、passed=7、reward=0.0、success=false；step:11/12 显示消息已发送且任务已标记完成，因此这是部分检查通过而非部分奖励，整体仍失败。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可证实的相关偏差仅在最终评分（verdict）出现；可见执行轨迹中未见更早的明确失败。",
+      "evidence": [
+        "step:12",
+        "verdict"
+      ],
+      "why": "step:12 仍返回 task_completed=true，只有 verdict 报告 1 项失败；缺少失败断言明细，不能把偏差定位到更早步骤。"
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "无法确定根因：没有可见 API 错误，评分结果只显示 1/8 失败，未暴露是哪项断言或期望内容不匹配。",
+      "evidence": [
+        "verdict",
+        "step:11",
+        "step:12"
+      ],
+      "why": "step:11 成功发送文本、step:12 成功标记完成，而 verdict 仅给出汇总计数；缺少失败断言的明细，无法判定是内容、格式还是其他检查导致。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "下游状态已改变：向 [person]（[number]）的文本消息已发送（text_message_id=[id]），活动任务被标记完成；但最终评分仍为 success=false、reward=0.0，verdict 未报告 collateral_damage。",
+      "evidence": [
+        "step:11",
+        "step:12",
+        "verdict"
+      ],
+      "why": "step:11 返回 Text message sent 和消息 ID；step:12 返回 task_completed=true；verdict 确认最终失败并给 reward=0.0、collateral_damage=null。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "可改进提交前的需求—答案一致性核验（inferred）：发送和提交前对照用户约束检查标题集合、逗号分隔格式及 supervisor answer 是否与消息一致，并避免把 complete_task 成功当作评分通过。",
+      "evidence": [
+        "step:11",
+        "step:12",
+        "verdict"
+      ],
+      "why": "verdict 显示仍有 1 项未过而 step:12 成功完成；具体失败断言未公开，故此建议属推断，但可直接防止最后提交时遗漏内容或格式约束。"
+    }
+  },
+  "fault": {
+    "scope": "cascading",
+    "type": "state",
+    "depth": "late",
+    "root": 10,
+    "unit": "action",
+    "length": 12,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "raw": "b14f5fd0010fa6d26f4f48d397af2aee769270d3bcfb631f6e90158d7448fc95",
+  "suite": "Terminal-Bench",
+  "task_id": "extract-moves-from-video",
+  "capture": "timeout_missing_tool_log",
+  "interruption": {
+    "timeout_seconds": 360,
+    "turn_endings": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls"
+    ]
+  },
+  "task_checksum": "605fb166c0af666150b184a6ca50f1ca1c2221a5b93e44efd21c7ea40d746d54",
+  "steps": []
+}

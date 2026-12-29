@@ -1,0 +1,37 @@
+{
+  "raw": "fa41aeb29afd8fde1180225a58f82d55d18419c9da410f564e908cdd6c7a36b9",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205004",
+  "parent_panel_sha256": "323d0fe1bcc175d570d54a328e405a8a7fec0bae6deb77139fa64b2fc6c7a877",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205004-cef0fec22451cb84",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.19047619047619047
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Cress_Ravenmoor yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 14094507147456447792
+    }
+  }
+}

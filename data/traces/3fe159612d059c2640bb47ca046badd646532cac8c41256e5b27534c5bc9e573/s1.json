@@ -1,0 +1,72 @@
+{
+  "raw": "3fe159612d059c2640bb47ca046badd646532cac8c41256e5b27534c5bc9e573",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records failure with raw_score 0.0 and success false, without established partial credit.",
+      "evidence": [
+        "verdict",
+        "step:19"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success=false and raw_score=0.0; the nonzero completion rate does not explicitly grant partial credit."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The submitted preparation plan did not include the hidden prerequisites needed to make the defeat action valid.",
+      "evidence": [
+        "step:9",
+        "step:19"
+      ],
+      "primary": "PLAN",
+      "why": "The preparatory actions executed successfully, but the planned sequence ended with an explicit 'Requirements not met' rejection. This indicates a prerequisite-planning defect, though the exact missing rule is not observable."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The hidden ritual prerequisite pattern was inferred incorrectly, leaving the defeat precondition unsatisfied.",
+      "evidence": [
+        "step:9",
+        "step:19"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The ritual invocations were accepted, so the failure is specifically attributed to unmet defeat requirements rather than an invalid tool call. The exact required counts or rites cannot be confirmed from the trace."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Dax_Coppergate remained undefeated and the task ended in a failed result.",
+      "evidence": [
+        "verdict",
+        "step:19"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The only defeat attempt was rejected for unmet requirements, and the official verdict confirms success=false."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Infer the required preparatory actions and counts more faithfully from demonstrations and verify all prerequisites before attempting defeat.",
+      "evidence": [
+        "step:9",
+        "step:19"
+      ],
+      "primary": "PLAN",
+      "why": "All executed preparation succeeded, but the planned prerequisite set was insufficient; strengthening rule inference and prerequisite planning is the transferable improvement."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 19,
+    "unit": "interaction",
+    "length": 54,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

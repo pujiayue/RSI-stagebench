@@ -1,0 +1,73 @@
+{
+  "raw": "1d940dedcc6641f1a0ae2bedc18e4c9d73c8b365bbf925b43597a704f53d6130",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标未达成：多个子任务中执行 defeat 均返回“Cannot defeat ... Requirements not met.”，预期是击败对应敌人；实际 verdict 为 raw_score=0.0、success=false，completion_rate≈0.543 仅表示部分进度，不能算成功。",
+      "evidence": [
+        "step:19",
+        "step:25",
+        "step:31",
+        "verdict"
+      ],
+      "why": "首个及后续 defeat 动作直接失败，verdict 也确认最终 success=false 且 raw_score=0.0；completion_rate 非零属于部分完成度而非任务成功。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可证实的相关偏差是第19个交互：首次尝试 defeat Dax_Coppergate 即因“Requirements not met”被拒；在此之前动作均被环境接受，未见更早的明确失败。",
+      "evidence": [
+        "step:19"
+      ],
+      "why": "步骤1—18均返回 success=true，只有 step:19 首次出现明确拒绝；更早的仪式选择或次数差异是否构成偏差缺乏可直接验证的证据。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "代理把示范中的准备流程当作固定模板，未按各任务补足敌人所在地的前置仪式条件：例如到 citadel 后未再做任何仪式即尝试 defeat；首个任务在 library 执行复制的仪式组合后仍失败，说明仅照搬示范并不能满足隐藏要求。",
+      "evidence": [
+        "step:19",
+        "step:24",
+        "step:25",
+        "step:31"
+      ],
+      "why": "step:24 到达 citadel 后紧接 step:25 直接挑战并失败，step:31 也显示准备不足；step:19 表明即使做了复制的仪式仍失败。具体缺少哪些仪式或次数无法从现有观测确定。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "观察到的下游影响是多次击败尝试被拒，目标敌人未被击败，主线未完成；最终评分显示 success=false、raw_score=0.0，completion_rate≈0.543 仅为部分进度。",
+      "evidence": [
+        "step:19",
+        "step:25",
+        "verdict"
+      ],
+      "why": "失败动作均有明确环境反馈，verdict 确认最终未成功且原始得分为0；未观察到其他未记录的状态变化。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "需要提升从少量示范中归纳任务特定隐藏前置条件的能力：把敌人属性、所在地与所需物品、仪式及次数对应起来，并在最终挑战前自检准备链是否完整，而不是照搬单个示范的固定序列。",
+      "evidence": [
+        "step:19",
+        "step:24",
+        "step:25",
+        "verdict"
+      ],
+      "why": "任务属性变化而代理仍采用示范式准备或在到达后直接挑战，导致 requirements not met；改进方向是由证据归纳规则并核对完整性。"
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 58,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

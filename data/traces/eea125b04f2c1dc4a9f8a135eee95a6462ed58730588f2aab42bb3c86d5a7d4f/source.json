@@ -1,0 +1,137 @@
+{
+  "raw": "eea125b04f2c1dc4a9f8a135eee95a6462ed58730588f2aab42bb3c86d5a7d4f",
+  "suite": "Terminal-Bench",
+  "task_id": "configure-git-webserver",
+  "capture": "tools_observed",
+  "task_checksum": "3ebefab7ff093813f99af237de90b1ed73363a4eb42ea8a17096939922a16bcf",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {},
+      "observation": {}
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "pwd",
+          "ls",
+          "ls",
+          "command",
+          "command",
+          "ps"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "no such file or directory"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cat",
+          "command",
+          "ls",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "timeout": 120,
+        "programs": [
+          "apt-get",
+          "apt-get"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "timeout": 90,
+        "programs": [
+          "apt-get"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false
+      }
+    },
+    {
+      "step": 6,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "install",
+          "install",
+          "cat",
+          "set",
+          "chmod",
+          "cat",
+          "ln",
+          "rm"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "chown",
+          "curl",
+          "git"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "warning:"
+        ]
+      }
+    }
+  ]
+}

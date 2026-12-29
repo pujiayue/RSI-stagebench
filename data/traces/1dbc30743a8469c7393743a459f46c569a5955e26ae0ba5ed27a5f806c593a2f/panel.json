@@ -1,0 +1,50 @@
+{
+  "raw": "1dbc30743a8469c7393743a459f46c569a5955e26ae0ba5ed27a5f806c593a2f",
+  "suite": "Terminal-Bench",
+  "source": "make-mips-interpreter",
+  "parent_panel_sha256": "20cbaedceae837c71e182137b5e4b8c4c04aab07b03a1c1310ec330799c13f06",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "make-mips-interpreter",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:818505509c7be8f53b6133b093076cb03527f7539c8ad980435cf556143ddcb8"
+    },
+    "V2": {
+      "task": "path-tracing",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:189b026301d200f7d2dec5cc9dc617c3c70163e687b407201a6a9300fdf8d655"
+    },
+    "V3": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "frame_path.exists()",
+    "assertion_lines": [
+      64,
+      64
+    ],
+    "establishes_lines": [
+      65,
+      65
+    ],
+    "precedes_lines": [
+      61,
+      63
+    ],
+    "test": "test_frame_bmp_exists"
+  }
+}

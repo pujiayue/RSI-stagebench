@@ -1,0 +1,81 @@
+{
+  "raw": "677c8d125a5a6fa7febb7da2b07b04e8662ed33564988e56e354d4b81bc9f533",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Full task success was expected, but the official verdict is success=false with raw_score 0.0 and every observed defeat attempt was rejected for unmet requirements.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:12"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict gives no full success and assigns 0.0 raw score; the separately reported completion_rate does not explicitly establish partial credit. Observed defeat attempts failed with 'Requirements not met.'"
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The submitted plan included only a minimal one-each preparation ritual and potion before traveling to and attacking the target, omitting prerequisite buildup visible in the demonstrations.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "The sequence performs one ritual, drinks one potion, immediately travels, and fails the defeat check. Demonstration episodes contain repeated buff actions, so under-planned prerequisites is the best-supported phase, though the exact missing quantities are not disclosed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Invalid inference from the demonstrations left required preparation prerequisites out of the plan before the defeat action.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:6",
+        "step:12"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "All called actions succeeded until defeat was rejected for unmet requirements, pointing to missing preparation rather than a bad tool call or environment fault. The same one-each preparation pattern recurs and fails again, though the precise hidden requirements remain unknown."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state is wrong: assigned targets remain undefeated and the official run does not achieve its objective.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:12",
+        "step:29"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Multiple observed defeat attempts are rejected and the official verdict is success=false. Execution produced usable action responses rather than crashing, so the impact is an incorrect final result."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference and decomposition of hidden prerequisites from demonstrations so the action sequence includes the necessary preparation before attempting the objective.",
+      "evidence": [
+        "step:6",
+        "step:12",
+        "step:18",
+        "step:29"
+      ],
+      "primary": "PLAN",
+      "why": "The same structurally sparse preparation plan is followed by rejected defeat attempts across multiple episodes. This supports a planning-improvement recommendation, although the exact prerequisite rule is not revealed by the observations."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 29,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

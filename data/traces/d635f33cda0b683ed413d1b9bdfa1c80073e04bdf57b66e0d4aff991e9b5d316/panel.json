@@ -1,0 +1,37 @@
+{
+  "raw": "d635f33cda0b683ed413d1b9bdfa1c80073e04bdf57b66e0d4aff991e9b5d316",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-204006",
+  "parent_panel_sha256": "a65a66ea6fbdf979e7c33bb09a53c3aa21c0e7fc43f09fd1125e5de42aa19d35",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-204006-4a6899e15688acc6",
+      "trials": 1,
+      "parent": 0.526984126984127
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dax_Cloverhill yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 16699581066681134384
+    }
+  }
+}

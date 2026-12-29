@@ -1,0 +1,75 @@
+{
+  "raw": "b548d1adc763f516f5ac454dee22db4e7a77c0cccaf8ab488c8b3ab22abc3bf2",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records task failure with one of two checks failed and no partial credit.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict states success=false, failed=1, passed=1, and partial_success=false."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The supported deviation appears at final answer delivery after the calculations were independently cross-checked.",
+      "evidence": [
+        "step:13",
+        "step:15",
+        "step:16",
+        "verdict"
+      ],
+      "primary": "REPORT",
+      "why": "The gross totals agree across separate pagination and per-contact queries, and the sole visible failure follows the composite answer submitted at completion; the verifier details are unavailable, so the earlier phase cannot be excluded."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The final answer was submitted as a verbose composite string instead of a bare expected answer value.",
+      "evidence": [
+        "step:16",
+        "verdict"
+      ],
+      "primary": "CONSTRAINT_FORMAT",
+      "why": "The complete_task answer included '$1213 (sent $759, received $454 ...)', after which one verifier check failed. This is consistent with an exact answer-format mismatch, but the expected answer representation is not shown, so semantic disagreement remains possible."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered answer was not accepted, yielding a wrong-result verdict.",
+      "evidence": [
+        "verdict",
+        "step:16"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The task was marked complete, but the official verifier records one failed check and overall success=false; there is no evidence of missing work or an unintended side effect."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Validate and normalize the final answer value and representation before completing the task.",
+      "evidence": [
+        "step:16",
+        "verdict"
+      ],
+      "primary": "VALIDATION",
+      "why": "The failure occurred at the submitted answer despite internally consistent calculations, so a pre-submission check of answer form and interpretation would address the most likely failure mode."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 16,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

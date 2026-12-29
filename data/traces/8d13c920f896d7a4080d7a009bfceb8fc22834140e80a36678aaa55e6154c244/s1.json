@@ -1,0 +1,76 @@
+{
+  "raw": "8d13c920f896d7a4080d7a009bfceb8fc22834140e80a36678aaa55e6154c244",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official run is partially credited but not solved: success=false with nonzero raw_score 0.10625; expected full task success, actual result is only partial.",
+      "evidence": [
+        "verdict",
+        "step:118",
+        "step:19"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports success=false but raw_score=0.10625 and status ok. One episode reaches the main goal at step:118, while another required defeat is rejected at step:19."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The first supported deviation is in planning the pre-defeat prerequisites after the demonstrated common opening, rather than in the final defeat action itself.",
+      "evidence": [
+        "step:5",
+        "step:9",
+        "step:19"
+      ],
+      "primary": "PLAN",
+      "why": "From step:5 the plan substitutes repeated potions and unsupported rites for a target-specific preparation set; the resulting sequence still omits plausible demonstrated prerequisites when the defeat is rejected at step:19. The hidden rule set leaves the exact omission uncertain."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Invalid inference or missing prerequisite: the agent failed to generalize the demonstrations into target-specific requirements and relied on a scattershot mixture of extra rites and drinks.",
+      "evidence": [
+        "step:5",
+        "step:9",
+        "step:19"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The sequence adds repeated blood_elixir, blood_rite, dawn_brew, and veil_potion actions without a clear demonstrated mapping to the target, and step:19 confirms the prerequisites remain unmet. Exact required counts cannot be verified from the archived rules."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered sequences leave required targets undefeated and the official run unsuccessful; execution finished but produced the wrong resulting state.",
+      "evidence": [
+        "verdict",
+        "step:19"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Execution completed with status ok and no environment error, but the defeat at step:19 was rejected for unmet requirements and the verdict reports success=false."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning by deriving a target-specific prerequisite set from the demonstrations and sequencing it deliberately instead of adding trial-and-error filler.",
+      "evidence": [
+        "step:5",
+        "step:19",
+        "step:118"
+      ],
+      "primary": "PLAN",
+      "why": "The failed attempt uses a broad improvised mixture before step:19, whereas success at step:118 occurs only after many additional scattered rites and drinks. This supports better prerequisite inference and deliberate action budgeting."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 5,
+    "unit": "interaction",
+    "length": 142,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

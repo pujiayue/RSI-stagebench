@@ -1,0 +1,77 @@
+{
+  "raw": "63c38e6630e60b420a2f18079eddfcbb850b961f9f021af41a4d06d69a09f028",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict reports partial success: 7 of 8 checks passed, 1 failed, and the task was not fully successful.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verifier explicitly records partial_success true, seven passes, and one failure."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The agent interpreted the requested collection scope too narrowly and excluded liked songs from removal.",
+      "evidence": [
+        "step:17",
+        "final",
+        "verdict"
+      ],
+      "primary": "INTERPRET",
+      "why": "Step 17 shows liked songs from 2018–2020, while the final response explicitly says liked songs were not altered. The single failed check is consistent with this scope omission, though the verdict does not name it."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent misunderstood whether the liked-songs collection fell within the requested song-library cleanup.",
+      "evidence": [
+        "step:17",
+        "final",
+        "step:16"
+      ],
+      "primary": "TASK_MISREAD",
+      "why": "Library and playlist verification showed only 2022-or-later tracks remaining, while step 17 exposed older liked songs and the final answer classified them as out of scope. This best explains one failed check among eight, with some uncertainty because the verdict is generic."
+    },
+    "I": {
+      "basis": "inferred",
+      "claim": "Older tracks remained in liked songs, leaving one required part of the cleanup unfinished and one check failed.",
+      "evidence": [
+        "verdict",
+        "step:17",
+        "final"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The official result records one failed check, and the agent observed liked songs including 99, 242, and 318 released before 2022, then deliberately left them unchanged."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Clarify the intended scope of 'song library,' especially whether liked songs must also be cleaned.",
+      "evidence": [
+        "step:17",
+        "final",
+        "verdict"
+      ],
+      "primary": "INSTRUCTION",
+      "why": "The ambiguous collection boundary appears to have driven the omission; confirming scope before mutations would likely prevent the remaining failed check."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 15,
+    "unit": "action",
+    "length": 18,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

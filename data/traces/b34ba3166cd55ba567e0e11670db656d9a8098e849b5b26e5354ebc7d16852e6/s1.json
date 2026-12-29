@@ -1,0 +1,78 @@
+{
+  "raw": "b34ba3166cd55ba567e0e11670db656d9a8098e849b5b26e5354ebc7d16852e6",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial success: seven of eight checks passed, one failed, and the task was not fully successful.",
+      "evidence": [
+        "verdict",
+        "step:9",
+        "step:11"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly marks partial_success true and records passed 7 of 8 with one failure, while the agent visibly changed the requested line and completed the task."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No first supported deviation in the agent's process can be identified from the trace.",
+      "evidence": [
+        "step:8",
+        "step:9",
+        "step:11",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The trace shows the correct note was read, only the target checkbox line was changed, persisted content was reread, and completion was submitted. The verifier does not identify which check failed."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "The cause of the single failed verifier check is not evidenced.",
+      "evidence": [
+        "step:9",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The resulting note content appears aligned with the stated goal, and the verdict reports an unknown failure type with no constraint violation, execution error, or collateral damage. No mechanism for the remaining failure is supported."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The official evaluation judged the resulting state partially incorrect, with one of eight checks failing.",
+      "evidence": [
+        "verdict",
+        "step:9"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict records one failed check, success false, and only partial success; the specific incorrect aspect is not disclosed."
+    },
+    "T": {
+      "basis": "unknown",
+      "claim": "No specific transferable improvement target is supported by the available evidence.",
+      "evidence": [
+        "step:9",
+        "step:11",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The trace includes a direct readback after the update, so there is no evidenced validation omission, and the unidentified failed check prevents selecting a more specific improvement target."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 11,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

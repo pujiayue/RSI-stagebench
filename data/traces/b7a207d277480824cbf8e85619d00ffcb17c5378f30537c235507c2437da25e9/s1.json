@@ -1,0 +1,75 @@
+{
+  "raw": "b7a207d277480824cbf8e85619d00ffcb17c5378f30537c235507c2437da25e9",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict reports reward 0.0 because /app/move.txt did not exist.",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict's test failed with FileNotFoundError for /app/move.txt, and the final response confirms no move file was written."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The first supported deviation is the first board-scanning script at step 7, which chose the wrong square background color parity and reported every square as non-background.",
+      "evidence": [
+        "step:7",
+        "step:6"
+      ],
+      "primary": "ACTION",
+      "why": "Step 6 shows the top-left sampled row begins with light squares, while the step 7 script treats the r=0,f=0 square as dark-based; the resulting all-1.0 output is the first concrete failure."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "Defective script logic in the background-color parity calculation made every square appear fully covered, preventing piece-layout detection.",
+      "evidence": [
+        "step:7",
+        "step:6",
+        "final"
+      ],
+      "primary": "IMPLEMENTATION",
+      "why": "The script compares sampled pixels to the wrong nominal background color for at least the top-left parity, so non-background fractions become 1.0 everywhere; the final response acknowledges this metric was unusable."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required /app/move.txt output containing the best move was never produced.",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict fails reading /app/move.txt with FileNotFoundError, and the final response explicitly states the file was not written and no move is claimed."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Repair the executable image-analysis logic so its square-color parity matches the actual board image before deriving the chess position.",
+      "evidence": [
+        "step:7",
+        "step:6",
+        "final"
+      ],
+      "primary": "CODE",
+      "why": "The earliest actionable defect is the parity-dependent background classification in the script; correcting that logic and then validating its output is the inferred transferable improvement."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "middle",
+    "root": 7,
+    "unit": "action",
+    "length": 20,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

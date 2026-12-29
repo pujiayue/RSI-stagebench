@@ -1,0 +1,37 @@
+{
+  "raw": "ac90b8f75b1a869a1b04b1d1b2a9c3578baf961d62a22f8726c3a94ba0a6d7d8",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205020",
+  "parent_panel_sha256": "1b0fd00304d52a0910a53598a5fb286d289912e5f9584a40d6f1dab251ae6948",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205020-7d770eb22411be44",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3556935817805383
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Veric_Duskwood yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 177259073088496008
+    }
+  }
+}

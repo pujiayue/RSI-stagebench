@@ -1,0 +1,290 @@
+{
+  "raw": "8f588c7605685a75ec26fd1cdd2f511cf773e06e86477f3cf544c8527bc58a44",
+  "suite": "AppWorld",
+  "task_id": "cf6abd2_1",
+  "instruction": "Mark \"Learning to cook a signature dish from scratch\" in my Bucket List Simple Note as done.",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "metadata",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1046,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "simple_note"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 13571,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 746,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_account_passwords",
+          "supervisor.show_active_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 877,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_profile",
+          "simple_note.login"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 460,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "simple_note.login",
+          "simple_note.search_notes"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 5038,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "simple_note.login",
+          "simple_note.show_note"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 562,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "simple_note.login",
+          "simple_note.show_note",
+          "simple_note.update_note"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 598,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 92,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/active_task"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/profile"
+    },
+    {
+      "verb": "post",
+      "route": "simple_note/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "simple_note/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes"
+    },
+    {
+      "verb": "post",
+      "route": "simple_note/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "simple_note/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "patch",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "simple_note/notes/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "metadata",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 5,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 6,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 7,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 8,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 9,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

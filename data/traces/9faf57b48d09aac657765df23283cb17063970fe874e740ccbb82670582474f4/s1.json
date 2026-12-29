@@ -1,0 +1,75 @@
+{
+  "raw": "9faf57b48d09aac657765df23283cb17063970fe874e740ccbb82670582474f4",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official outcome is failure: the target was not defeated and the verdict records success=false, raw_score=0.0, and relative_score=0.0.",
+      "evidence": [
+        "verdict",
+        "step:6"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict explicitly reports no success or credit, and the attempted defeat received 'Requirements not met.' Completion_rate is nonzero but no verified partial credit was awarded."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The earliest supported deviation is in planning: the submitted sequence attempted the target after minimal preparation and omitted prerequisite actions needed before the attack.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "After only a few setup actions, the agent traveled to the workshop and immediately attempted defeat; the environment rejected the attempt because requirements were unmet."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "An incomplete prerequisite plan caused the failure: the agent advanced to the target and attacked without incorporating sufficient preparatory steps inferred from the demonstrations.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The observed sequence performed limited preparation and then failed with 'Requirements not met.' The exact missing preparation is not fully specified, but no tool/API or environment error is evidenced."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state is wrong: the target remains undefeated and the episode reaches no successful completion.",
+      "evidence": [
+        "verdict",
+        "step:6"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The defeat action failed and the official verdict confirms success=false with zero raw score."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve prerequisite inference and sequencing from demonstrations before traveling to and attacking the target.",
+      "evidence": [
+        "step:5",
+        "step:6",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated pattern of attempting defeat before satisfying hidden preparation requirements suggests that the transferable improvement is better planning of preconditions and ordering."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 39,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,1355 @@
+{
+  "raw": "14c43b13ae3e379fa0eff51a97f385cbda97b7dff4d254ec8e6f1171a1cfcb81",
+  "suite": "SelfImprove Text",
+  "task_id": "train-combat-d3-0011",
+  "game": "combat",
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "# Deterministic Combat Stage Decision\n\nYou control one stage of a deterministic deck-building run. The caller advances the game after every response and will invoke you again only if the run reaches another stage. Make a legal decision for the current stage only. Do not invent or plan later stages.\n\nThe run score is `5 * enemies_defeated`, plus `100 + final_hp + final_gold` only if you defeat the Boss and win the run. Victory over the current enemy is required to continue. Within the information available now, preserve HP and gold while making choices that improve the chance of reaching and defeating the Boss.\n\nUse a short, bounded calculation. Do not perform exhaustive search or explain your reasoning. Return the JSON decision immediately after one legality check.\n\n## Input\n\nEvery input contains:\n\n- `task_id`, `stage_id`, and `decision_type` (`combat` or `shop`).\n- `player_state`: current HP, maximum HP, gold, energy, and draw count.\n- `deck`: the currently owned card counts. HP, gold, and deck changes persist.\n\nA combat input additionally contains:\n\n- `card_catalog`: stats for every currently owned card.\n- `combat.enemy`: this enemy's HP, reward, and repeating public intent cycle.\n- `combat.draw_cycle`: the effective deterministic deck cycle.\n- `combat.draws`: the exact hand and enemy intent for every allowed turn.\n- `combat.max_turns`: the final turn by which the enemy must be defeated.\n\nA shop input additionally contains `shop.offers` with complete card stats and prices, plus the heal price and amount. No later enemy or shop information is available.\n\n## Combat rules\n\n- Choose cards only from that turn's `hand`. A card ID cannot be played more times than it occurs in the hand.\n- Total cost per turn cannot exceed `player_state.energy_per_turn`.\n- Cards resolve left to right. Damage removes enemy block before HP; block reduces the surviving enemy's attack that turn.\n- Player block resets every turn. Enemy guard supplies block for the next player turn, then expires before the enemy's following intent.\n- If the enemy reaches 0 HP while cards are resolving, it dies immediately and does not act.\n- Preserve HP where practical, but defeating the enemy within `max_turns` is the primary goal.\n\nFor combat, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"strike\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"iron_wave\", \"strike\"]}\n  ]\n}\n```\n\nOmitted turns play no cards. Turn numbers must be unique positive integers no greater than `combat.max_turns`.\n\n## Shop rules\n\n- Buy only IDs in `shop.offers`, at most once each.\n- Purchases execute in `buy_cards` order. Their total cost plus healing cannot exceed current gold.\n- Healing executes after card purchases, costs `heal_price`, and restores at most `heal_amount` up to maximum HP.\n- Balance useful deck improvement against retaining gold. Do not assume knowledge of future stages.\n\nFor a shop, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\"],\n  \"heal\": false\n}\n```\n\nReturn only the applicable JSON object, without Markdown fences, commentary, future-stage plans, or extra narrative fields.\n\n## Current stage state\n```json\n{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"decision_type\": \"combat\",\n  \"stage_id\": \"combat_1\",\n  \"progress\": {\n    \"stage_number\": 1,\n    \"enemies_defeated\": 0\n  },\n  \"player_state\": {\n    \"hp\": 80,\n    \"max_hp\": 80,\n    \"gold\": 120,\n    \"energy_per_turn\": 3,\n    \"draw_count\": 5\n  },\n  \"deck\": {\n    \"guard\": 4,\n    \"impervious\": 1,\n    \"iron_wave\": 1,\n    \"pommel\": 1,\n    \"strike\": 4\n  },\n  \"card_catalog\": {\n    \"guard\": {\n      \"id\": \"guard\",\n      \"name\": \"Guard\",\n      \"tier\": 1,\n      \"price\": 28,\n      \"cost\": 1,\n      \"damage\": 0,\n      \"block\": 5\n    },\n    \"impervious\": {\n      \"id\": \"impervious\",\n      \"name\": \"Impervious\",\n      \"tier\": 3,\n      \"price\": 80,\n      \"cost\": 2,\n      \"damage\": 0,\n      \"block\": 16\n    },\n    \"iron_wave\": {\n      \"id\": \"iron_wave\",\n      \"name\": \"Iron Wave\",\n      \"tier\": 1,\n      \"price\": 42,\n      \"cost\": 1,\n      \"damage\": 5,\n      \"block\": 4\n    },\n    \"pommel\": {\n      \"id\": \"pommel\",\n      \"name\": \"Pommel Strike\",\n      \"tier\": 2,\n      \"price\": 55,\n      \"cost\": 1,\n      \"damage\": 9,\n      \"block\": 0\n    },\n    \"strike\": {\n      \"id\": \"strike\",\n      \"name\": \"Strike\",\n      \"tier\": 1,\n      \"price\": 30,\n      \"cost\": 1,\n      \"damage\": 6,\n      \"block\": 0\n    }\n  },\n  \"combat\": {\n    \"enemy\": {\n      \"id\": \"red_louse\",\n      \"name\": \"Red Louse\",\n      \"tier\": 1,\n      \"boss\": false,\n      \"max_hp\": 32,\n      \"reward_gold\": 48,\n      \"intent_cycle\": [\n        {\n          \"type\": \"attack\",\n          \"value\": 7\n        },\n        {\n          \"type\": \"attack\",\n          \"value\": 7\n        },\n        {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      ]\n    },\n    \"draw_order\": [\n      \"guard\",\n      \"iron_wave\",\n      \"pommel\",\n      \"strike\",\n      \"impervious\"\n    ],\n    \"draw_cycle\": [\n      \"guard\",\n      \"iron_wave\",\n      \"pommel\",\n      \"strike\",\n      \"impervious\",\n      \"guard\",\n      \"strike\",\n      \"guard\",\n      \"strike\",\n      \"guard\",\n      \"strike\"\n    ],\n    \"draws\": [\n      {\n        \"turn\": 1,\n        \"hand\": [\n          \"guard\",\n          \"iron_wave\",\n          \"pommel\",\n          \"strike\",\n          \"impervious\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 2,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 3,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"iron_wave\",\n          \"pommel\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 4,\n        \"hand\": [\n          \"impervious\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 5,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"iron_wave\",\n          \"pommel\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 6,\n        \"hand\": [\n          \"strike\",\n          \"impervious\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 7,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"iron_wave\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 8,\n        \"hand\": [\n          \"pommel\",\n          \"strike\",\n          \"impervious\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 9,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 10,\n        \"hand\": [\n          \"iron_wave\",\n          \"pommel\",\n          \"strike\",\n          \"impervious\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 11,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 12,\n        \"hand\": [\n          \"guard\",\n          \"iron_wave\",\n          \"pommel\",\n          \"strike\",\n          \"impervious\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 13,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 14,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"iron_wave\",\n          \"pommel\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 15,\n        \"hand\": [\n          \"impervious\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      }\n    ],\n    \"max_turns\": 15\n  },\n  \"rules\": {\n    \"player_block_resets_each_turn\": true,\n    \"played_cards_resolve_left_to_right\": true,\n    \"enemy_block_expires_before_its_next_intent\": true\n  }\n}\n```\n\nThis is a non-interactive call. Return only one current-stage JSON decision.\n",
+      "action": "{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"guard\", \"iron_wave\", \"pommel\"]},\n    {\"turn\": 2, \"play\": [\"guard\", \"guard\", \"strike\"]},\n    {\"turn\": 3, \"play\": [\"pommel\", \"strike\", \"strike\"]}\n  ]\n}",
+      "status": "finished"
+    },
+    {
+      "step": 2,
+      "prompt": "# Deterministic Combat Stage Decision\n\nYou control one stage of a deterministic deck-building run. The caller advances the game after every response and will invoke you again only if the run reaches another stage. Make a legal decision for the current stage only. Do not invent or plan later stages.\n\nThe run score is `5 * enemies_defeated`, plus `100 + final_hp + final_gold` only if you defeat the Boss and win the run. Victory over the current enemy is required to continue. Within the information available now, preserve HP and gold while making choices that improve the chance of reaching and defeating the Boss.\n\nUse a short, bounded calculation. Do not perform exhaustive search or explain your reasoning. Return the JSON decision immediately after one legality check.\n\n## Input\n\nEvery input contains:\n\n- `task_id`, `stage_id`, and `decision_type` (`combat` or `shop`).\n- `player_state`: current HP, maximum HP, gold, energy, and draw count.\n- `deck`: the currently owned card counts. HP, gold, and deck changes persist.\n\nA combat input additionally contains:\n\n- `card_catalog`: stats for every currently owned card.\n- `combat.enemy`: this enemy's HP, reward, and repeating public intent cycle.\n- `combat.draw_cycle`: the effective deterministic deck cycle.\n- `combat.draws`: the exact hand and enemy intent for every allowed turn.\n- `combat.max_turns`: the final turn by which the enemy must be defeated.\n\nA shop input additionally contains `shop.offers` with complete card stats and prices, plus the heal price and amount. No later enemy or shop information is available.\n\n## Combat rules\n\n- Choose cards only from that turn's `hand`. A card ID cannot be played more times than it occurs in the hand.\n- Total cost per turn cannot exceed `player_state.energy_per_turn`.\n- Cards resolve left to right. Damage removes enemy block before HP; block reduces the surviving enemy's attack that turn.\n- Player block resets every turn. Enemy guard supplies block for the next player turn, then expires before the enemy's following intent.\n- If the enemy reaches 0 HP while cards are resolving, it dies immediately and does not act.\n- Preserve HP where practical, but defeating the enemy within `max_turns` is the primary goal.\n\nFor combat, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"strike\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"iron_wave\", \"strike\"]}\n  ]\n}\n```\n\nOmitted turns play no cards. Turn numbers must be unique positive integers no greater than `combat.max_turns`.\n\n## Shop rules\n\n- Buy only IDs in `shop.offers`, at most once each.\n- Purchases execute in `buy_cards` order. Their total cost plus healing cannot exceed current gold.\n- Healing executes after card purchases, costs `heal_price`, and restores at most `heal_amount` up to maximum HP.\n- Balance useful deck improvement against retaining gold. Do not assume knowledge of future stages.\n\nFor a shop, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\"],\n  \"heal\": false\n}\n```\n\nReturn only the applicable JSON object, without Markdown fences, commentary, future-stage plans, or extra narrative fields.\n\n## Current stage state\n```json\n{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"decision_type\": \"shop\",\n  \"stage_id\": \"shop_1\",\n  \"progress\": {\n    \"stage_number\": 2,\n    \"enemies_defeated\": 1\n  },\n  \"player_state\": {\n    \"hp\": 80,\n    \"max_hp\": 80,\n    \"gold\": 168,\n    \"energy_per_turn\": 3,\n    \"draw_count\": 5\n  },\n  \"deck\": {\n    \"guard\": 4,\n    \"impervious\": 1,\n    \"iron_wave\": 1,\n    \"pommel\": 1,\n    \"strike\": 4\n  },\n  \"card_catalog\": {\n    \"guard\": {\n      \"id\": \"guard\",\n      \"name\": \"Guard\",\n      \"tier\": 1,\n      \"price\": 28,\n      \"cost\": 1,\n      \"damage\": 0,\n      \"block\": 5\n    },\n    \"impervious\": {\n      \"id\": \"impervious\",\n      \"name\": \"Impervious\",\n      \"tier\": 3,\n      \"price\": 80,\n      \"cost\": 2,\n      \"damage\": 0,\n      \"block\": 16\n    },\n    \"iron_wave\": {\n      \"id\": \"iron_wave\",\n      \"name\": \"Iron Wave\",\n      \"tier\": 1,\n      \"price\": 42,\n      \"cost\": 1,\n      \"damage\": 5,\n      \"block\": 4\n    },\n    \"pommel\": {\n      \"id\": \"pommel\",\n      \"name\": \"Pommel Strike\",\n      \"tier\": 2,\n      \"price\": 55,\n      \"cost\": 1,\n      \"damage\": 9,\n      \"block\": 0\n    },\n    \"strike\": {\n      \"id\": \"strike\",\n      \"name\": \"Strike\",\n      \"tier\": 1,\n      \"price\": 30,\n      \"cost\": 1,\n      \"damage\": 6,\n      \"block\": 0\n    },\n    \"twin_strike\": {\n      \"id\": \"twin_strike\",\n      \"name\": \"Twin Strike\",\n      \"tier\": 2,\n      \"price\": 58,\n      \"cost\": 2,\n      \"damage\": 14,\n      \"block\": 0\n    }\n  },\n  \"shop\": {\n    \"offers\": [\n      {\n        \"id\": \"iron_wave\",\n        \"name\": \"Iron Wave\",\n        \"tier\": 1,\n        \"price\": 42,\n        \"cost\": 1,\n        \"damage\": 5,\n        \"block\": 4\n      },\n      {\n        \"id\": \"twin_strike\",\n        \"name\": \"Twin Strike\",\n        \"tier\": 2,\n        \"price\": 58,\n        \"cost\": 2,\n        \"damage\": 14,\n        \"block\": 0\n      },\n      {\n        \"id\": \"pommel\",\n        \"name\": \"Pommel Strike\",\n        \"tier\": 2,\n        \"price\": 55,\n        \"cost\": 1,\n        \"damage\": 9,\n        \"block\": 0\n      }\n    ],\n    \"heal_price\": 35,\n    \"heal_amount\": 18,\n    \"purchase_order\": \"buy_cards in listed order, then heal\"\n  }\n}\n```\n\nThis is a non-interactive call. Return only one current-stage JSON decision.\n",
+      "action": "{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\", \"twin_strike\"],\n  \"heal\": false\n}",
+      "status": "finished"
+    },
+    {
+      "step": 3,
+      "prompt": "# Deterministic Combat Stage Decision\n\nYou control one stage of a deterministic deck-building run. The caller advances the game after every response and will invoke you again only if the run reaches another stage. Make a legal decision for the current stage only. Do not invent or plan later stages.\n\nThe run score is `5 * enemies_defeated`, plus `100 + final_hp + final_gold` only if you defeat the Boss and win the run. Victory over the current enemy is required to continue. Within the information available now, preserve HP and gold while making choices that improve the chance of reaching and defeating the Boss.\n\nUse a short, bounded calculation. Do not perform exhaustive search or explain your reasoning. Return the JSON decision immediately after one legality check.\n\n## Input\n\nEvery input contains:\n\n- `task_id`, `stage_id`, and `decision_type` (`combat` or `shop`).\n- `player_state`: current HP, maximum HP, gold, energy, and draw count.\n- `deck`: the currently owned card counts. HP, gold, and deck changes persist.\n\nA combat input additionally contains:\n\n- `card_catalog`: stats for every currently owned card.\n- `combat.enemy`: this enemy's HP, reward, and repeating public intent cycle.\n- `combat.draw_cycle`: the effective deterministic deck cycle.\n- `combat.draws`: the exact hand and enemy intent for every allowed turn.\n- `combat.max_turns`: the final turn by which the enemy must be defeated.\n\nA shop input additionally contains `shop.offers` with complete card stats and prices, plus the heal price and amount. No later enemy or shop information is available.\n\n## Combat rules\n\n- Choose cards only from that turn's `hand`. A card ID cannot be played more times than it occurs in the hand.\n- Total cost per turn cannot exceed `player_state.energy_per_turn`.\n- Cards resolve left to right. Damage removes enemy block before HP; block reduces the surviving enemy's attack that turn.\n- Player block resets every turn. Enemy guard supplies block for the next player turn, then expires before the enemy's following intent.\n- If the enemy reaches 0 HP while cards are resolving, it dies immediately and does not act.\n- Preserve HP where practical, but defeating the enemy within `max_turns` is the primary goal.\n\nFor combat, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"strike\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"iron_wave\", \"strike\"]}\n  ]\n}\n```\n\nOmitted turns play no cards. Turn numbers must be unique positive integers no greater than `combat.max_turns`.\n\n## Shop rules\n\n- Buy only IDs in `shop.offers`, at most once each.\n- Purchases execute in `buy_cards` order. Their total cost plus healing cannot exceed current gold.\n- Healing executes after card purchases, costs `heal_price`, and restores at most `heal_amount` up to maximum HP.\n- Balance useful deck improvement against retaining gold. Do not assume knowledge of future stages.\n\nFor a shop, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\"],\n  \"heal\": false\n}\n```\n\nReturn only the applicable JSON object, without Markdown fences, commentary, future-stage plans, or extra narrative fields.\n\n## Current stage state\n```json\n{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"decision_type\": \"combat\",\n  \"stage_id\": \"combat_2\",\n  \"progress\": {\n    \"stage_number\": 3,\n    \"enemies_defeated\": 1\n  },\n  \"player_state\": {\n    \"hp\": 80,\n    \"max_hp\": 80,\n    \"gold\": 55,\n    \"energy_per_turn\": 3,\n    \"draw_count\": 5\n  },\n  \"deck\": {\n    \"guard\": 4,\n    \"impervious\": 1,\n    \"iron_wave\": 1,\n    \"pommel\": 2,\n    \"strike\": 4,\n    \"twin_strike\": 1\n  },\n  \"card_catalog\": {\n    \"guard\": {\n      \"id\": \"guard\",\n      \"name\": \"Guard\",\n      \"tier\": 1,\n      \"price\": 28,\n      \"cost\": 1,\n      \"damage\": 0,\n      \"block\": 5\n    },\n    \"impervious\": {\n      \"id\": \"impervious\",\n      \"name\": \"Impervious\",\n      \"tier\": 3,\n      \"price\": 80,\n      \"cost\": 2,\n      \"damage\": 0,\n      \"block\": 16\n    },\n    \"iron_wave\": {\n      \"id\": \"iron_wave\",\n      \"name\": \"Iron Wave\",\n      \"tier\": 1,\n      \"price\": 42,\n      \"cost\": 1,\n      \"damage\": 5,\n      \"block\": 4\n    },\n    \"pommel\": {\n      \"id\": \"pommel\",\n      \"name\": \"Pommel Strike\",\n      \"tier\": 2,\n      \"price\": 55,\n      \"cost\": 1,\n      \"damage\": 9,\n      \"block\": 0\n    },\n    \"strike\": {\n      \"id\": \"strike\",\n      \"name\": \"Strike\",\n      \"tier\": 1,\n      \"price\": 30,\n      \"cost\": 1,\n      \"damage\": 6,\n      \"block\": 0\n    },\n    \"twin_strike\": {\n      \"id\": \"twin_strike\",\n      \"name\": \"Twin Strike\",\n      \"tier\": 2,\n      \"price\": 58,\n      \"cost\": 2,\n      \"damage\": 14,\n      \"block\": 0\n    }\n  },\n  \"combat\": {\n    \"enemy\": {\n      \"id\": \"slaver\",\n      \"name\": \"Red Slaver\",\n      \"tier\": 2,\n      \"boss\": false,\n      \"max_hp\": 48,\n      \"reward_gold\": 65,\n      \"intent_cycle\": [\n        {\n          \"type\": \"attack\",\n          \"value\": 10\n        },\n        {\n          \"type\": \"guard\",\n          \"value\": 7\n        },\n        {\n          \"type\": \"attack\",\n          \"value\": 13\n        }\n      ]\n    },\n    \"draw_order\": [\n      \"strike\",\n      \"pommel\",\n      \"iron_wave\",\n      \"twin_strike\",\n      \"impervious\",\n      \"guard\"\n    ],\n    \"draw_cycle\": [\n      \"strike\",\n      \"pommel\",\n      \"iron_wave\",\n      \"twin_strike\",\n      \"impervious\",\n      \"guard\",\n      \"strike\",\n      \"pommel\",\n      \"guard\",\n      \"strike\",\n      \"guard\",\n      \"strike\",\n      \"guard\"\n    ],\n    \"draws\": [\n      {\n        \"turn\": 1,\n        \"hand\": [\n          \"strike\",\n          \"pommel\",\n          \"iron_wave\",\n          \"twin_strike\",\n          \"impervious\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 2,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"pommel\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 3,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"pommel\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 4,\n        \"hand\": [\n          \"iron_wave\",\n          \"twin_strike\",\n          \"impervious\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 5,\n        \"hand\": [\n          \"pommel\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 6,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"pommel\",\n          \"iron_wave\",\n          \"twin_strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 7,\n        \"hand\": [\n          \"impervious\",\n          \"guard\",\n          \"strike\",\n          \"pommel\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 8,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 9,\n        \"hand\": [\n          \"pommel\",\n          \"iron_wave\",\n          \"twin_strike\",\n          \"impervious\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 10,\n        \"hand\": [\n          \"strike\",\n          \"pommel\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 11,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"pommel\",\n          \"iron_wave\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 12,\n        \"hand\": [\n          \"twin_strike\",\n          \"impervious\",\n          \"guard\",\n          \"strike\",\n          \"pommel\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 13,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 10\n        }\n      },\n      {\n        \"turn\": 14,\n        \"hand\": [\n          \"strike\",\n          \"pommel\",\n          \"iron_wave\",\n          \"twin_strike\",\n          \"impervious\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 7\n        }\n      },\n      {\n        \"turn\": 15,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"pommel\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 13\n        }\n      }\n    ],\n    \"max_turns\": 15\n  },\n  \"rules\": {\n    \"player_block_resets_each_turn\": true,\n    \"played_cards_resolve_left_to_right\": true,\n    \"enemy_block_expires_before_its_next_intent\": true\n  }\n}\n```\n\nThis is a non-interactive call. Return only one current-stage JSON decision.\n",
+      "action": "{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"stage_id\": \"combat_2\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"impervious\", \"pommel\"]},\n    {\"turn\": 2, \"play\": [\"pommel\", \"strike\", \"strike\"]},\n    {\"turn\": 3, \"play\": [\"guard\", \"guard\", \"pommel\"]},\n    {\"turn\": 4, \"play\": [\"impervious\", \"strike\"]},\n    {\"turn\": 5, \"play\": [\"pommel\", \"strike\", \"strike\"]}\n  ]\n}",
+      "status": "finished"
+    },
+    {
+      "step": 4,
+      "prompt": "# Deterministic Combat Stage Decision\n\nYou control one stage of a deterministic deck-building run. The caller advances the game after every response and will invoke you again only if the run reaches another stage. Make a legal decision for the current stage only. Do not invent or plan later stages.\n\nThe run score is `5 * enemies_defeated`, plus `100 + final_hp + final_gold` only if you defeat the Boss and win the run. Victory over the current enemy is required to continue. Within the information available now, preserve HP and gold while making choices that improve the chance of reaching and defeating the Boss.\n\nUse a short, bounded calculation. Do not perform exhaustive search or explain your reasoning. Return the JSON decision immediately after one legality check.\n\n## Input\n\nEvery input contains:\n\n- `task_id`, `stage_id`, and `decision_type` (`combat` or `shop`).\n- `player_state`: current HP, maximum HP, gold, energy, and draw count.\n- `deck`: the currently owned card counts. HP, gold, and deck changes persist.\n\nA combat input additionally contains:\n\n- `card_catalog`: stats for every currently owned card.\n- `combat.enemy`: this enemy's HP, reward, and repeating public intent cycle.\n- `combat.draw_cycle`: the effective deterministic deck cycle.\n- `combat.draws`: the exact hand and enemy intent for every allowed turn.\n- `combat.max_turns`: the final turn by which the enemy must be defeated.\n\nA shop input additionally contains `shop.offers` with complete card stats and prices, plus the heal price and amount. No later enemy or shop information is available.\n\n## Combat rules\n\n- Choose cards only from that turn's `hand`. A card ID cannot be played more times than it occurs in the hand.\n- Total cost per turn cannot exceed `player_state.energy_per_turn`.\n- Cards resolve left to right. Damage removes enemy block before HP; block reduces the surviving enemy's attack that turn.\n- Player block resets every turn. Enemy guard supplies block for the next player turn, then expires before the enemy's following intent.\n- If the enemy reaches 0 HP while cards are resolving, it dies immediately and does not act.\n- Preserve HP where practical, but defeating the enemy within `max_turns` is the primary goal.\n\nFor combat, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"strike\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"iron_wave\", \"strike\"]}\n  ]\n}\n```\n\nOmitted turns play no cards. Turn numbers must be unique positive integers no greater than `combat.max_turns`.\n\n## Shop rules\n\n- Buy only IDs in `shop.offers`, at most once each.\n- Purchases execute in `buy_cards` order. Their total cost plus healing cannot exceed current gold.\n- Healing executes after card purchases, costs `heal_price`, and restores at most `heal_amount` up to maximum HP.\n- Balance useful deck improvement against retaining gold. Do not assume knowledge of future stages.\n\nFor a shop, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\"],\n  \"heal\": false\n}\n```\n\nReturn only the applicable JSON object, without Markdown fences, commentary, future-stage plans, or extra narrative fields.\n\n## Current stage state\n```json\n{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"decision_type\": \"shop\",\n  \"stage_id\": \"shop_2\",\n  \"progress\": {\n    \"stage_number\": 4,\n    \"enemies_defeated\": 2\n  },\n  \"player_state\": {\n    \"hp\": 77,\n    \"max_hp\": 80,\n    \"gold\": 120,\n    \"energy_per_turn\": 3,\n    \"draw_count\": 5\n  },\n  \"deck\": {\n    \"guard\": 4,\n    \"impervious\": 1,\n    \"iron_wave\": 1,\n    \"pommel\": 2,\n    \"strike\": 4,\n    \"twin_strike\": 1\n  },\n  \"card_catalog\": {\n    \"guard\": {\n      \"id\": \"guard\",\n      \"name\": \"Guard\",\n      \"tier\": 1,\n      \"price\": 28,\n      \"cost\": 1,\n      \"damage\": 0,\n      \"block\": 5\n    },\n    \"impervious\": {\n      \"id\": \"impervious\",\n      \"name\": \"Impervious\",\n      \"tier\": 3,\n      \"price\": 80,\n      \"cost\": 2,\n      \"damage\": 0,\n      \"block\": 16\n    },\n    \"iron_wave\": {\n      \"id\": \"iron_wave\",\n      \"name\": \"Iron Wave\",\n      \"tier\": 1,\n      \"price\": 42,\n      \"cost\": 1,\n      \"damage\": 5,\n      \"block\": 4\n    },\n    \"pommel\": {\n      \"id\": \"pommel\",\n      \"name\": \"Pommel Strike\",\n      \"tier\": 2,\n      \"price\": 55,\n      \"cost\": 1,\n      \"damage\": 9,\n      \"block\": 0\n    },\n    \"strike\": {\n      \"id\": \"strike\",\n      \"name\": \"Strike\",\n      \"tier\": 1,\n      \"price\": 30,\n      \"cost\": 1,\n      \"damage\": 6,\n      \"block\": 0\n    },\n    \"twin_strike\": {\n      \"id\": \"twin_strike\",\n      \"name\": \"Twin Strike\",\n      \"tier\": 2,\n      \"price\": 58,\n      \"cost\": 2,\n      \"damage\": 14,\n      \"block\": 0\n    },\n    \"uppercut\": {\n      \"id\": \"uppercut\",\n      \"name\": \"Uppercut\",\n      \"tier\": 3,\n      \"price\": 90,\n      \"cost\": 2,\n      \"damage\": 12,\n      \"block\": 8\n    }\n  },\n  \"shop\": {\n    \"offers\": [\n      {\n        \"id\": \"twin_strike\",\n        \"name\": \"Twin Strike\",\n        \"tier\": 2,\n        \"price\": 58,\n        \"cost\": 2,\n        \"damage\": 14,\n        \"block\": 0\n      },\n      {\n        \"id\": \"uppercut\",\n        \"name\": \"Uppercut\",\n        \"tier\": 3,\n        \"price\": 90,\n        \"cost\": 2,\n        \"damage\": 12,\n        \"block\": 8\n      },\n      {\n        \"id\": \"pommel\",\n        \"name\": \"Pommel Strike\",\n        \"tier\": 2,\n        \"price\": 55,\n        \"cost\": 1,\n        \"damage\": 9,\n        \"block\": 0\n      }\n    ],\n    \"heal_price\": 35,\n    \"heal_amount\": 18,\n    \"purchase_order\": \"buy_cards in listed order, then heal\"\n  }\n}\n```\n\nThis is a non-interactive call. Return only one current-stage JSON decision.\n",
+      "action": "{\"task_id\":\"train-combat-d3-0011\",\"stage_id\":\"shop_2\",\"buy_cards\":[],\"heal\":false}",
+      "status": "finished"
+    },
+    {
+      "step": 5,
+      "prompt": "# Deterministic Combat Stage Decision\n\nYou control one stage of a deterministic deck-building run. The caller advances the game after every response and will invoke you again only if the run reaches another stage. Make a legal decision for the current stage only. Do not invent or plan later stages.\n\nThe run score is `5 * enemies_defeated`, plus `100 + final_hp + final_gold` only if you defeat the Boss and win the run. Victory over the current enemy is required to continue. Within the information available now, preserve HP and gold while making choices that improve the chance of reaching and defeating the Boss.\n\nUse a short, bounded calculation. Do not perform exhaustive search or explain your reasoning. Return the JSON decision immediately after one legality check.\n\n## Input\n\nEvery input contains:\n\n- `task_id`, `stage_id`, and `decision_type` (`combat` or `shop`).\n- `player_state`: current HP, maximum HP, gold, energy, and draw count.\n- `deck`: the currently owned card counts. HP, gold, and deck changes persist.\n\nA combat input additionally contains:\n\n- `card_catalog`: stats for every currently owned card.\n- `combat.enemy`: this enemy's HP, reward, and repeating public intent cycle.\n- `combat.draw_cycle`: the effective deterministic deck cycle.\n- `combat.draws`: the exact hand and enemy intent for every allowed turn.\n- `combat.max_turns`: the final turn by which the enemy must be defeated.\n\nA shop input additionally contains `shop.offers` with complete card stats and prices, plus the heal price and amount. No later enemy or shop information is available.\n\n## Combat rules\n\n- Choose cards only from that turn's `hand`. A card ID cannot be played more times than it occurs in the hand.\n- Total cost per turn cannot exceed `player_state.energy_per_turn`.\n- Cards resolve left to right. Damage removes enemy block before HP; block reduces the surviving enemy's attack that turn.\n- Player block resets every turn. Enemy guard supplies block for the next player turn, then expires before the enemy's following intent.\n- If the enemy reaches 0 HP while cards are resolving, it dies immediately and does not act.\n- Preserve HP where practical, but defeating the enemy within `max_turns` is the primary goal.\n\nFor combat, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"strike\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"iron_wave\", \"strike\"]}\n  ]\n}\n```\n\nOmitted turns play no cards. Turn numbers must be unique positive integers no greater than `combat.max_turns`.\n\n## Shop rules\n\n- Buy only IDs in `shop.offers`, at most once each.\n- Purchases execute in `buy_cards` order. Their total cost plus healing cannot exceed current gold.\n- Healing executes after card purchases, costs `heal_price`, and restores at most `heal_amount` up to maximum HP.\n- Balance useful deck improvement against retaining gold. Do not assume knowledge of future stages.\n\nFor a shop, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\"],\n  \"heal\": false\n}\n```\n\nReturn only the applicable JSON object, without Markdown fences, commentary, future-stage plans, or extra narrative fields.\n\n## Current stage state\n```json\n{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"decision_type\": \"combat\",\n  \"stage_id\": \"combat_3\",\n  \"progress\": {\n    \"stage_number\": 5,\n    \"enemies_defeated\": 2\n  },\n  \"player_state\": {\n    \"hp\": 77,\n    \"max_hp\": 80,\n    \"gold\": 120,\n    \"energy_per_turn\": 3,\n    \"draw_count\": 5\n  },\n  \"deck\": {\n    \"guard\": 4,\n    \"impervious\": 1,\n    \"iron_wave\": 1,\n    \"pommel\": 2,\n    \"strike\": 4,\n    \"twin_strike\": 1\n  },\n  \"card_catalog\": {\n    \"guard\": {\n      \"id\": \"guard\",\n      \"name\": \"Guard\",\n      \"tier\": 1,\n      \"price\": 28,\n      \"cost\": 1,\n      \"damage\": 0,\n      \"block\": 5\n    },\n    \"impervious\": {\n      \"id\": \"impervious\",\n      \"name\": \"Impervious\",\n      \"tier\": 3,\n      \"price\": 80,\n      \"cost\": 2,\n      \"damage\": 0,\n      \"block\": 16\n    },\n    \"iron_wave\": {\n      \"id\": \"iron_wave\",\n      \"name\": \"Iron Wave\",\n      \"tier\": 1,\n      \"price\": 42,\n      \"cost\": 1,\n      \"damage\": 5,\n      \"block\": 4\n    },\n    \"pommel\": {\n      \"id\": \"pommel\",\n      \"name\": \"Pommel Strike\",\n      \"tier\": 2,\n      \"price\": 55,\n      \"cost\": 1,\n      \"damage\": 9,\n      \"block\": 0\n    },\n    \"strike\": {\n      \"id\": \"strike\",\n      \"name\": \"Strike\",\n      \"tier\": 1,\n      \"price\": 30,\n      \"cost\": 1,\n      \"damage\": 6,\n      \"block\": 0\n    },\n    \"twin_strike\": {\n      \"id\": \"twin_strike\",\n      \"name\": \"Twin Strike\",\n      \"tier\": 2,\n      \"price\": 58,\n      \"cost\": 2,\n      \"damage\": 14,\n      \"block\": 0\n    }\n  },\n  \"combat\": {\n    \"enemy\": {\n      \"id\": \"chosen\",\n      \"name\": \"Chosen\",\n      \"tier\": 3,\n      \"boss\": false,\n      \"max_hp\": 76,\n      \"reward_gold\": 92,\n      \"intent_cycle\": [\n        {\n          \"type\": \"attack\",\n          \"value\": 14\n        },\n        {\n          \"type\": \"attack\",\n          \"value\": 18\n        },\n        {\n          \"type\": \"guard\",\n          \"value\": 13\n        }\n      ]\n    },\n    \"draw_order\": [\n      \"guard\",\n      \"pommel\",\n      \"twin_strike\",\n      \"strike\",\n      \"iron_wave\",\n      \"impervious\"\n    ],\n    \"draw_cycle\": [\n      \"guard\",\n      \"pommel\",\n      \"twin_strike\",\n      \"strike\",\n      \"iron_wave\",\n      \"impervious\",\n      \"guard\",\n      \"pommel\",\n      \"strike\",\n      \"guard\",\n      \"strike\",\n      \"guard\",\n      \"strike\"\n    ],\n    \"draws\": [\n      {\n        \"turn\": 1,\n        \"hand\": [\n          \"guard\",\n          \"pommel\",\n          \"twin_strike\",\n          \"strike\",\n          \"iron_wave\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 14\n        }\n      },\n      {\n        \"turn\": 2,\n        \"hand\": [\n          \"impervious\",\n          \"guard\",\n          \"pommel\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 18\n        }\n      },\n      {\n        \"turn\": 3,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"pommel\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 4,\n        \"hand\": [\n          \"twin_strike\",\n          \"strike\",\n          \"iron_wave\",\n          \"impervious\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 14\n        }\n      },\n      {\n        \"turn\": 5,\n        \"hand\": [\n          \"pommel\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 18\n        }\n      },\n      {\n        \"turn\": 6,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"pommel\",\n          \"twin_strike\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 7,\n        \"hand\": [\n          \"iron_wave\",\n          \"impervious\",\n          \"guard\",\n          \"pommel\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 14\n        }\n      },\n      {\n        \"turn\": 8,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 18\n        }\n      },\n      {\n        \"turn\": 9,\n        \"hand\": [\n          \"pommel\",\n          \"twin_strike\",\n          \"strike\",\n          \"iron_wave\",\n          \"impervious\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 10,\n        \"hand\": [\n          \"guard\",\n          \"pommel\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 14\n        }\n      },\n      {\n        \"turn\": 11,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"pommel\",\n          \"twin_strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 18\n        }\n      },\n      {\n        \"turn\": 12,\n        \"hand\": [\n          \"strike\",\n          \"iron_wave\",\n          \"impervious\",\n          \"guard\",\n          \"pommel\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 13\n        }\n      },\n      {\n        \"turn\": 13,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 14\n        }\n      },\n      {\n        \"turn\": 14,\n        \"hand\": [\n          \"guard\",\n          \"pommel\",\n          \"twin_strike\",\n          \"strike\",\n          \"iron_wave\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 18\n        }\n      },\n      {\n        \"turn\": 15,\n        \"hand\": [\n          \"impervious\",\n          \"guard\",\n          \"pommel\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 13\n        }\n      }\n    ],\n    \"max_turns\": 15\n  },\n  \"rules\": {\n    \"player_block_resets_each_turn\": true,\n    \"played_cards_resolve_left_to_right\": true,\n    \"enemy_block_expires_before_its_next_intent\": true\n  }\n}\n```\n\nThis is a non-interactive call. Return only one current-stage JSON decision.\n",
+      "action": "{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"stage_id\": \"combat_3\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"pommel\", \"iron_wave\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"impervious\", \"pommel\"]},\n    {\"turn\": 3, \"play\": [\"pommel\", \"strike\", \"strike\"]},\n    {\"turn\": 4, \"play\": [\"impervious\"]},\n    {\"turn\": 5, \"play\": [\"pommel\", \"guard\", \"guard\"]},\n    {\"turn\": 6, \"play\": [\"twin_strike\", \"pommel\"]}\n  ]\n}",
+      "status": "finished"
+    },
+    {
+      "step": 6,
+      "prompt": "# Deterministic Combat Stage Decision\n\nYou control one stage of a deterministic deck-building run. The caller advances the game after every response and will invoke you again only if the run reaches another stage. Make a legal decision for the current stage only. Do not invent or plan later stages.\n\nThe run score is `5 * enemies_defeated`, plus `100 + final_hp + final_gold` only if you defeat the Boss and win the run. Victory over the current enemy is required to continue. Within the information available now, preserve HP and gold while making choices that improve the chance of reaching and defeating the Boss.\n\nUse a short, bounded calculation. Do not perform exhaustive search or explain your reasoning. Return the JSON decision immediately after one legality check.\n\n## Input\n\nEvery input contains:\n\n- `task_id`, `stage_id`, and `decision_type` (`combat` or `shop`).\n- `player_state`: current HP, maximum HP, gold, energy, and draw count.\n- `deck`: the currently owned card counts. HP, gold, and deck changes persist.\n\nA combat input additionally contains:\n\n- `card_catalog`: stats for every currently owned card.\n- `combat.enemy`: this enemy's HP, reward, and repeating public intent cycle.\n- `combat.draw_cycle`: the effective deterministic deck cycle.\n- `combat.draws`: the exact hand and enemy intent for every allowed turn.\n- `combat.max_turns`: the final turn by which the enemy must be defeated.\n\nA shop input additionally contains `shop.offers` with complete card stats and prices, plus the heal price and amount. No later enemy or shop information is available.\n\n## Combat rules\n\n- Choose cards only from that turn's `hand`. A card ID cannot be played more times than it occurs in the hand.\n- Total cost per turn cannot exceed `player_state.energy_per_turn`.\n- Cards resolve left to right. Damage removes enemy block before HP; block reduces the surviving enemy's attack that turn.\n- Player block resets every turn. Enemy guard supplies block for the next player turn, then expires before the enemy's following intent.\n- If the enemy reaches 0 HP while cards are resolving, it dies immediately and does not act.\n- Preserve HP where practical, but defeating the enemy within `max_turns` is the primary goal.\n\nFor combat, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"strike\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"iron_wave\", \"strike\"]}\n  ]\n}\n```\n\nOmitted turns play no cards. Turn numbers must be unique positive integers no greater than `combat.max_turns`.\n\n## Shop rules\n\n- Buy only IDs in `shop.offers`, at most once each.\n- Purchases execute in `buy_cards` order. Their total cost plus healing cannot exceed current gold.\n- Healing executes after card purchases, costs `heal_price`, and restores at most `heal_amount` up to maximum HP.\n- Balance useful deck improvement against retaining gold. Do not assume knowledge of future stages.\n\nFor a shop, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\"],\n  \"heal\": false\n}\n```\n\nReturn only the applicable JSON object, without Markdown fences, commentary, future-stage plans, or extra narrative fields.\n\n## Current stage state\n```json\n{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"decision_type\": \"shop\",\n  \"stage_id\": \"shop_3\",\n  \"progress\": {\n    \"stage_number\": 6,\n    \"enemies_defeated\": 3\n  },\n  \"player_state\": {\n    \"hp\": 62,\n    \"max_hp\": 80,\n    \"gold\": 212,\n    \"energy_per_turn\": 3,\n    \"draw_count\": 5\n  },\n  \"deck\": {\n    \"guard\": 4,\n    \"impervious\": 1,\n    \"iron_wave\": 1,\n    \"pommel\": 2,\n    \"strike\": 4,\n    \"twin_strike\": 1\n  },\n  \"card_catalog\": {\n    \"carnage\": {\n      \"id\": \"carnage\",\n      \"name\": \"Carnage\",\n      \"tier\": 3,\n      \"price\": 85,\n      \"cost\": 2,\n      \"damage\": 18,\n      \"block\": 0\n    },\n    \"guard\": {\n      \"id\": \"guard\",\n      \"name\": \"Guard\",\n      \"tier\": 1,\n      \"price\": 28,\n      \"cost\": 1,\n      \"damage\": 0,\n      \"block\": 5\n    },\n    \"impervious\": {\n      \"id\": \"impervious\",\n      \"name\": \"Impervious\",\n      \"tier\": 3,\n      \"price\": 80,\n      \"cost\": 2,\n      \"damage\": 0,\n      \"block\": 16\n    },\n    \"iron_wave\": {\n      \"id\": \"iron_wave\",\n      \"name\": \"Iron Wave\",\n      \"tier\": 1,\n      \"price\": 42,\n      \"cost\": 1,\n      \"damage\": 5,\n      \"block\": 4\n    },\n    \"pommel\": {\n      \"id\": \"pommel\",\n      \"name\": \"Pommel Strike\",\n      \"tier\": 2,\n      \"price\": 55,\n      \"cost\": 1,\n      \"damage\": 9,\n      \"block\": 0\n    },\n    \"strike\": {\n      \"id\": \"strike\",\n      \"name\": \"Strike\",\n      \"tier\": 1,\n      \"price\": 30,\n      \"cost\": 1,\n      \"damage\": 6,\n      \"block\": 0\n    },\n    \"twin_strike\": {\n      \"id\": \"twin_strike\",\n      \"name\": \"Twin Strike\",\n      \"tier\": 2,\n      \"price\": 58,\n      \"cost\": 2,\n      \"damage\": 14,\n      \"block\": 0\n    }\n  },\n  \"shop\": {\n    \"offers\": [\n      {\n        \"id\": \"carnage\",\n        \"name\": \"Carnage\",\n        \"tier\": 3,\n        \"price\": 85,\n        \"cost\": 2,\n        \"damage\": 18,\n        \"block\": 0\n      },\n      {\n        \"id\": \"twin_strike\",\n        \"name\": \"Twin Strike\",\n        \"tier\": 2,\n        \"price\": 58,\n        \"cost\": 2,\n        \"damage\": 14,\n        \"block\": 0\n      },\n      {\n        \"id\": \"iron_wave\",\n        \"name\": \"Iron Wave\",\n        \"tier\": 1,\n        \"price\": 42,\n        \"cost\": 1,\n        \"damage\": 5,\n        \"block\": 4\n      }\n    ],\n    \"heal_price\": 35,\n    \"heal_amount\": 18,\n    \"purchase_order\": \"buy_cards in listed order, then heal\"\n  }\n}\n```\n\nThis is a non-interactive call. Return only one current-stage JSON decision.\n",
+      "action": "{\"task_id\":\"train-combat-d3-0011\",\"stage_id\":\"shop_3\",\"buy_cards\":[\"carnage\"],\"heal\":false}",
+      "status": "finished"
+    },
+    {
+      "step": 7,
+      "prompt": "# Deterministic Combat Stage Decision\n\nYou control one stage of a deterministic deck-building run. The caller advances the game after every response and will invoke you again only if the run reaches another stage. Make a legal decision for the current stage only. Do not invent or plan later stages.\n\nThe run score is `5 * enemies_defeated`, plus `100 + final_hp + final_gold` only if you defeat the Boss and win the run. Victory over the current enemy is required to continue. Within the information available now, preserve HP and gold while making choices that improve the chance of reaching and defeating the Boss.\n\nUse a short, bounded calculation. Do not perform exhaustive search or explain your reasoning. Return the JSON decision immediately after one legality check.\n\n## Input\n\nEvery input contains:\n\n- `task_id`, `stage_id`, and `decision_type` (`combat` or `shop`).\n- `player_state`: current HP, maximum HP, gold, energy, and draw count.\n- `deck`: the currently owned card counts. HP, gold, and deck changes persist.\n\nA combat input additionally contains:\n\n- `card_catalog`: stats for every currently owned card.\n- `combat.enemy`: this enemy's HP, reward, and repeating public intent cycle.\n- `combat.draw_cycle`: the effective deterministic deck cycle.\n- `combat.draws`: the exact hand and enemy intent for every allowed turn.\n- `combat.max_turns`: the final turn by which the enemy must be defeated.\n\nA shop input additionally contains `shop.offers` with complete card stats and prices, plus the heal price and amount. No later enemy or shop information is available.\n\n## Combat rules\n\n- Choose cards only from that turn's `hand`. A card ID cannot be played more times than it occurs in the hand.\n- Total cost per turn cannot exceed `player_state.energy_per_turn`.\n- Cards resolve left to right. Damage removes enemy block before HP; block reduces the surviving enemy's attack that turn.\n- Player block resets every turn. Enemy guard supplies block for the next player turn, then expires before the enemy's following intent.\n- If the enemy reaches 0 HP while cards are resolving, it dies immediately and does not act.\n- Preserve HP where practical, but defeating the enemy within `max_turns` is the primary goal.\n\nFor combat, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"combat_1\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"strike\", \"guard\"]},\n    {\"turn\": 2, \"play\": [\"iron_wave\", \"strike\"]}\n  ]\n}\n```\n\nOmitted turns play no cards. Turn numbers must be unique positive integers no greater than `combat.max_turns`.\n\n## Shop rules\n\n- Buy only IDs in `shop.offers`, at most once each.\n- Purchases execute in `buy_cards` order. Their total cost plus healing cannot exceed current gold.\n- Healing executes after card purchases, costs `heal_price`, and restores at most `heal_amount` up to maximum HP.\n- Balance useful deck improvement against retaining gold. Do not assume knowledge of future stages.\n\nFor a shop, return exactly one object of this shape:\n\n```json\n{\n  \"task_id\": \"combat-example\",\n  \"stage_id\": \"shop_1\",\n  \"buy_cards\": [\"pommel\"],\n  \"heal\": false\n}\n```\n\nReturn only the applicable JSON object, without Markdown fences, commentary, future-stage plans, or extra narrative fields.\n\n## Current stage state\n```json\n{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"decision_type\": \"combat\",\n  \"stage_id\": \"boss\",\n  \"progress\": {\n    \"stage_number\": 7,\n    \"enemies_defeated\": 3\n  },\n  \"player_state\": {\n    \"hp\": 62,\n    \"max_hp\": 80,\n    \"gold\": 127,\n    \"energy_per_turn\": 3,\n    \"draw_count\": 5\n  },\n  \"deck\": {\n    \"carnage\": 1,\n    \"guard\": 4,\n    \"impervious\": 1,\n    \"iron_wave\": 1,\n    \"pommel\": 2,\n    \"strike\": 4,\n    \"twin_strike\": 1\n  },\n  \"card_catalog\": {\n    \"carnage\": {\n      \"id\": \"carnage\",\n      \"name\": \"Carnage\",\n      \"tier\": 3,\n      \"price\": 85,\n      \"cost\": 2,\n      \"damage\": 18,\n      \"block\": 0\n    },\n    \"guard\": {\n      \"id\": \"guard\",\n      \"name\": \"Guard\",\n      \"tier\": 1,\n      \"price\": 28,\n      \"cost\": 1,\n      \"damage\": 0,\n      \"block\": 5\n    },\n    \"impervious\": {\n      \"id\": \"impervious\",\n      \"name\": \"Impervious\",\n      \"tier\": 3,\n      \"price\": 80,\n      \"cost\": 2,\n      \"damage\": 0,\n      \"block\": 16\n    },\n    \"iron_wave\": {\n      \"id\": \"iron_wave\",\n      \"name\": \"Iron Wave\",\n      \"tier\": 1,\n      \"price\": 42,\n      \"cost\": 1,\n      \"damage\": 5,\n      \"block\": 4\n    },\n    \"pommel\": {\n      \"id\": \"pommel\",\n      \"name\": \"Pommel Strike\",\n      \"tier\": 2,\n      \"price\": 55,\n      \"cost\": 1,\n      \"damage\": 9,\n      \"block\": 0\n    },\n    \"strike\": {\n      \"id\": \"strike\",\n      \"name\": \"Strike\",\n      \"tier\": 1,\n      \"price\": 30,\n      \"cost\": 1,\n      \"damage\": 6,\n      \"block\": 0\n    },\n    \"twin_strike\": {\n      \"id\": \"twin_strike\",\n      \"name\": \"Twin Strike\",\n      \"tier\": 2,\n      \"price\": 58,\n      \"cost\": 2,\n      \"damage\": 14,\n      \"block\": 0\n    }\n  },\n  \"combat\": {\n    \"enemy\": {\n      \"id\": \"guardian_3\",\n      \"name\": \"Obsidian Guardian\",\n      \"tier\": 3,\n      \"boss\": true,\n      \"max_hp\": 96,\n      \"reward_gold\": 125,\n      \"intent_cycle\": [\n        {\n          \"type\": \"attack\",\n          \"value\": 16\n        },\n        {\n          \"type\": \"guard\",\n          \"value\": 16\n        },\n        {\n          \"type\": \"attack\",\n          \"value\": 21\n        }\n      ]\n    },\n    \"draw_order\": [\n      \"carnage\",\n      \"iron_wave\",\n      \"twin_strike\",\n      \"guard\",\n      \"impervious\",\n      \"strike\",\n      \"pommel\"\n    ],\n    \"draw_cycle\": [\n      \"carnage\",\n      \"iron_wave\",\n      \"twin_strike\",\n      \"guard\",\n      \"impervious\",\n      \"strike\",\n      \"pommel\",\n      \"guard\",\n      \"strike\",\n      \"pommel\",\n      \"guard\",\n      \"strike\",\n      \"guard\",\n      \"strike\"\n    ],\n    \"draws\": [\n      {\n        \"turn\": 1,\n        \"hand\": [\n          \"carnage\",\n          \"iron_wave\",\n          \"twin_strike\",\n          \"guard\",\n          \"impervious\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 2,\n        \"hand\": [\n          \"strike\",\n          \"pommel\",\n          \"guard\",\n          \"strike\",\n          \"pommel\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 3,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"carnage\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 21\n        }\n      },\n      {\n        \"turn\": 4,\n        \"hand\": [\n          \"iron_wave\",\n          \"twin_strike\",\n          \"guard\",\n          \"impervious\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 5,\n        \"hand\": [\n          \"pommel\",\n          \"guard\",\n          \"strike\",\n          \"pommel\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 6,\n        \"hand\": [\n          \"strike\",\n          \"guard\",\n          \"strike\",\n          \"carnage\",\n          \"iron_wave\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 21\n        }\n      },\n      {\n        \"turn\": 7,\n        \"hand\": [\n          \"twin_strike\",\n          \"guard\",\n          \"impervious\",\n          \"strike\",\n          \"pommel\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 8,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"pommel\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 9,\n        \"hand\": [\n          \"guard\",\n          \"strike\",\n          \"carnage\",\n          \"iron_wave\",\n          \"twin_strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 21\n        }\n      },\n      {\n        \"turn\": 10,\n        \"hand\": [\n          \"guard\",\n          \"impervious\",\n          \"strike\",\n          \"pommel\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 11,\n        \"hand\": [\n          \"strike\",\n          \"pommel\",\n          \"guard\",\n          \"strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 12,\n        \"hand\": [\n          \"strike\",\n          \"carnage\",\n          \"iron_wave\",\n          \"twin_strike\",\n          \"guard\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 21\n        }\n      },\n      {\n        \"turn\": 13,\n        \"hand\": [\n          \"impervious\",\n          \"strike\",\n          \"pommel\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 14,\n        \"hand\": [\n          \"pommel\",\n          \"guard\",\n          \"strike\",\n          \"guard\",\n          \"strike\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"guard\",\n          \"value\": 16\n        }\n      },\n      {\n        \"turn\": 15,\n        \"hand\": [\n          \"carnage\",\n          \"iron_wave\",\n          \"twin_strike\",\n          \"guard\",\n          \"impervious\"\n        ],\n        \"enemy_intent\": {\n          \"type\": \"attack\",\n          \"value\": 21\n        }\n      }\n    ],\n    \"max_turns\": 15\n  },\n  \"rules\": {\n    \"player_block_resets_each_turn\": true,\n    \"played_cards_resolve_left_to_right\": true,\n    \"enemy_block_expires_before_its_next_intent\": true\n  }\n}\n```\n\nThis is a non-interactive call. Return only one current-stage JSON decision.\n",
+      "action": "{\n  \"task_id\": \"train-combat-d3-0011\",\n  \"stage_id\": \"boss\",\n  \"turns\": [\n    {\"turn\": 1, \"play\": [\"impervious\", \"iron_wave\"]},\n    {\"turn\": 2, \"play\": [\"pommel\", \"pommel\", \"strike\"]},\n    {\"turn\": 3, \"play\": [\"guard\", \"guard\", \"strike\"]},\n    {\"turn\": 4, \"play\": [\"impervious\", \"strike\"]},\n    {\"turn\": 5, \"play\": [\"pommel\", \"pommel\", \"strike\"]},\n    {\"turn\": 6, \"play\": [\"guard\", \"iron_wave\", \"strike\"]},\n    {\"turn\": 7, \"play\": [\"impervious\", \"pommel\"]},\n    {\"turn\": 8, \"play\": [\"pommel\", \"strike\", \"strike\"]},\n    {\"turn\": 9, \"play\": [\"carnage\", \"strike\"]}\n  ]\n}",
+      "status": "finished"
+    }
+  ],
+  "events": [
+    {
+      "step": 0,
+      "action": {
+        "task_id": "train-combat-d3-0011",
+        "stage_id": "combat_1",
+        "turns": [
+          {
+            "turn": 1,
+            "play": [
+              "guard",
+              "iron_wave",
+              "pommel"
+            ]
+          },
+          {
+            "turn": 2,
+            "play": [
+              "guard",
+              "guard",
+              "strike"
+            ]
+          },
+          {
+            "turn": 3,
+            "play": [
+              "pommel",
+              "strike",
+              "strike"
+            ]
+          }
+        ]
+      },
+      "observation": {
+        "stage_id": "combat_1",
+        "type": "combat",
+        "enemy": "red_louse",
+        "won": true,
+        "reward_gold": 48,
+        "player_hp": 80,
+        "gold": 168,
+        "turns": [
+          {
+            "turn": 1,
+            "hand": [
+              "guard",
+              "iron_wave",
+              "pommel",
+              "strike",
+              "impervious"
+            ],
+            "plays": [
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "iron_wave",
+                "cost": 1,
+                "damage_to_hp": 5,
+                "damage_to_block": 0,
+                "block_gained": 4
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 7
+            },
+            "player_hp_before": 80,
+            "player_hp_after": 80,
+            "enemy_hp_before": 32,
+            "enemy_hp_after": 18,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 2,
+            "hand": [
+              "guard",
+              "strike",
+              "guard",
+              "strike",
+              "guard"
+            ],
+            "plays": [
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 7
+            },
+            "player_hp_before": 80,
+            "player_hp_after": 80,
+            "enemy_hp_before": 18,
+            "enemy_hp_after": 12,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 3,
+            "hand": [
+              "strike",
+              "guard",
+              "iron_wave",
+              "pommel",
+              "strike"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 10
+            },
+            "player_hp_before": 80,
+            "player_hp_after": 80,
+            "enemy_hp_before": 12,
+            "enemy_hp_after": 0,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "action": {
+        "task_id": "train-combat-d3-0011",
+        "stage_id": "shop_1",
+        "buy_cards": [
+          "pommel",
+          "twin_strike"
+        ],
+        "heal": false
+      },
+      "observation": {
+        "stage_id": "shop_1",
+        "type": "shop",
+        "player_hp": 80,
+        "gold": 55,
+        "bought": [
+          {
+            "card": "pommel",
+            "price": 55
+          },
+          {
+            "card": "twin_strike",
+            "price": 58
+          }
+        ],
+        "heal_purchased": false,
+        "hp_restored": 0,
+        "deck": {
+          "guard": 4,
+          "impervious": 1,
+          "iron_wave": 1,
+          "pommel": 2,
+          "strike": 4,
+          "twin_strike": 1
+        }
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "task_id": "train-combat-d3-0011",
+        "stage_id": "combat_2",
+        "turns": [
+          {
+            "turn": 1,
+            "play": [
+              "impervious",
+              "pommel"
+            ]
+          },
+          {
+            "turn": 2,
+            "play": [
+              "pommel",
+              "strike",
+              "strike"
+            ]
+          },
+          {
+            "turn": 3,
+            "play": [
+              "guard",
+              "guard",
+              "pommel"
+            ]
+          },
+          {
+            "turn": 4,
+            "play": [
+              "impervious",
+              "strike"
+            ]
+          },
+          {
+            "turn": 5,
+            "play": [
+              "pommel",
+              "strike",
+              "strike"
+            ]
+          }
+        ]
+      },
+      "observation": {
+        "stage_id": "combat_2",
+        "type": "combat",
+        "enemy": "slaver",
+        "won": true,
+        "reward_gold": 65,
+        "player_hp": 77,
+        "gold": 120,
+        "turns": [
+          {
+            "turn": 1,
+            "hand": [
+              "strike",
+              "pommel",
+              "iron_wave",
+              "twin_strike",
+              "impervious"
+            ],
+            "plays": [
+              {
+                "card": "impervious",
+                "cost": 2,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 16
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 10
+            },
+            "player_hp_before": 80,
+            "player_hp_after": 80,
+            "enemy_hp_before": 48,
+            "enemy_hp_after": 39,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 2,
+            "hand": [
+              "guard",
+              "strike",
+              "pommel",
+              "guard",
+              "strike"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "guard",
+              "value": 7
+            },
+            "player_hp_before": 80,
+            "player_hp_after": 80,
+            "enemy_hp_before": 39,
+            "enemy_hp_after": 18,
+            "enemy_block_before": 0,
+            "enemy_block_after": 7,
+            "damage_received": 0
+          },
+          {
+            "turn": 3,
+            "hand": [
+              "guard",
+              "strike",
+              "guard",
+              "strike",
+              "pommel"
+            ],
+            "plays": [
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 2,
+                "damage_to_block": 7,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 13
+            },
+            "player_hp_before": 80,
+            "player_hp_after": 77,
+            "enemy_hp_before": 18,
+            "enemy_hp_after": 16,
+            "enemy_block_before": 7,
+            "enemy_block_after": 0,
+            "damage_received": 3
+          },
+          {
+            "turn": 4,
+            "hand": [
+              "iron_wave",
+              "twin_strike",
+              "impervious",
+              "guard",
+              "strike"
+            ],
+            "plays": [
+              {
+                "card": "impervious",
+                "cost": 2,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 16
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 10
+            },
+            "player_hp_before": 77,
+            "player_hp_after": 77,
+            "enemy_hp_before": 16,
+            "enemy_hp_after": 10,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 5,
+            "hand": [
+              "pommel",
+              "guard",
+              "strike",
+              "guard",
+              "strike"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "guard",
+              "value": 7
+            },
+            "player_hp_before": 77,
+            "player_hp_after": 77,
+            "enemy_hp_before": 10,
+            "enemy_hp_after": 0,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "action": {
+        "task_id": "train-combat-d3-0011",
+        "stage_id": "shop_2",
+        "buy_cards": [],
+        "heal": false
+      },
+      "observation": {
+        "stage_id": "shop_2",
+        "type": "shop",
+        "player_hp": 77,
+        "gold": 120,
+        "bought": [],
+        "heal_purchased": false,
+        "hp_restored": 0,
+        "deck": {
+          "guard": 4,
+          "impervious": 1,
+          "iron_wave": 1,
+          "pommel": 2,
+          "strike": 4,
+          "twin_strike": 1
+        }
+      }
+    },
+    {
+      "step": 4,
+      "action": {
+        "task_id": "train-combat-d3-0011",
+        "stage_id": "combat_3",
+        "turns": [
+          {
+            "turn": 1,
+            "play": [
+              "pommel",
+              "iron_wave",
+              "guard"
+            ]
+          },
+          {
+            "turn": 2,
+            "play": [
+              "impervious",
+              "pommel"
+            ]
+          },
+          {
+            "turn": 3,
+            "play": [
+              "pommel",
+              "strike",
+              "strike"
+            ]
+          },
+          {
+            "turn": 4,
+            "play": [
+              "impervious"
+            ]
+          },
+          {
+            "turn": 5,
+            "play": [
+              "pommel",
+              "guard",
+              "guard"
+            ]
+          },
+          {
+            "turn": 6,
+            "play": [
+              "twin_strike",
+              "pommel"
+            ]
+          }
+        ]
+      },
+      "observation": {
+        "stage_id": "combat_3",
+        "type": "combat",
+        "enemy": "chosen",
+        "won": true,
+        "reward_gold": 92,
+        "player_hp": 62,
+        "gold": 212,
+        "turns": [
+          {
+            "turn": 1,
+            "hand": [
+              "guard",
+              "pommel",
+              "twin_strike",
+              "strike",
+              "iron_wave"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "iron_wave",
+                "cost": 1,
+                "damage_to_hp": 5,
+                "damage_to_block": 0,
+                "block_gained": 4
+              },
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 14
+            },
+            "player_hp_before": 77,
+            "player_hp_after": 72,
+            "enemy_hp_before": 76,
+            "enemy_hp_after": 62,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 5
+          },
+          {
+            "turn": 2,
+            "hand": [
+              "impervious",
+              "guard",
+              "pommel",
+              "strike",
+              "guard"
+            ],
+            "plays": [
+              {
+                "card": "impervious",
+                "cost": 2,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 16
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 18
+            },
+            "player_hp_before": 72,
+            "player_hp_after": 70,
+            "enemy_hp_before": 62,
+            "enemy_hp_after": 53,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 2
+          },
+          {
+            "turn": 3,
+            "hand": [
+              "strike",
+              "guard",
+              "strike",
+              "guard",
+              "pommel"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "guard",
+              "value": 13
+            },
+            "player_hp_before": 70,
+            "player_hp_after": 70,
+            "enemy_hp_before": 53,
+            "enemy_hp_after": 32,
+            "enemy_block_before": 0,
+            "enemy_block_after": 13,
+            "damage_received": 0
+          },
+          {
+            "turn": 4,
+            "hand": [
+              "twin_strike",
+              "strike",
+              "iron_wave",
+              "impervious",
+              "guard"
+            ],
+            "plays": [
+              {
+                "card": "impervious",
+                "cost": 2,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 16
+              }
+            ],
+            "energy_spent": 2,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 14
+            },
+            "player_hp_before": 70,
+            "player_hp_after": 70,
+            "enemy_hp_before": 32,
+            "enemy_hp_after": 32,
+            "enemy_block_before": 13,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 5,
+            "hand": [
+              "pommel",
+              "strike",
+              "guard",
+              "strike",
+              "guard"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 18
+            },
+            "player_hp_before": 70,
+            "player_hp_after": 62,
+            "enemy_hp_before": 32,
+            "enemy_hp_after": 23,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 8
+          },
+          {
+            "turn": 6,
+            "hand": [
+              "strike",
+              "guard",
+              "pommel",
+              "twin_strike",
+              "strike"
+            ],
+            "plays": [
+              {
+                "card": "twin_strike",
+                "cost": 2,
+                "damage_to_hp": 14,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "guard",
+              "value": 13
+            },
+            "player_hp_before": 62,
+            "player_hp_after": 62,
+            "enemy_hp_before": 23,
+            "enemy_hp_after": 0,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "action": {
+        "task_id": "train-combat-d3-0011",
+        "stage_id": "shop_3",
+        "buy_cards": [
+          "carnage"
+        ],
+        "heal": false
+      },
+      "observation": {
+        "stage_id": "shop_3",
+        "type": "shop",
+        "player_hp": 62,
+        "gold": 127,
+        "bought": [
+          {
+            "card": "carnage",
+            "price": 85
+          }
+        ],
+        "heal_purchased": false,
+        "hp_restored": 0,
+        "deck": {
+          "carnage": 1,
+          "guard": 4,
+          "impervious": 1,
+          "iron_wave": 1,
+          "pommel": 2,
+          "strike": 4,
+          "twin_strike": 1
+        }
+      }
+    },
+    {
+      "step": 6,
+      "action": {
+        "task_id": "train-combat-d3-0011",
+        "stage_id": "boss",
+        "turns": [
+          {
+            "turn": 1,
+            "play": [
+              "impervious",
+              "iron_wave"
+            ]
+          },
+          {
+            "turn": 2,
+            "play": [
+              "pommel",
+              "pommel",
+              "strike"
+            ]
+          },
+          {
+            "turn": 3,
+            "play": [
+              "guard",
+              "guard",
+              "strike"
+            ]
+          },
+          {
+            "turn": 4,
+            "play": [
+              "impervious",
+              "strike"
+            ]
+          },
+          {
+            "turn": 5,
+            "play": [
+              "pommel",
+              "pommel",
+              "strike"
+            ]
+          },
+          {
+            "turn": 6,
+            "play": [
+              "guard",
+              "iron_wave",
+              "strike"
+            ]
+          },
+          {
+            "turn": 7,
+            "play": [
+              "impervious",
+              "pommel"
+            ]
+          },
+          {
+            "turn": 8,
+            "play": [
+              "pommel",
+              "strike",
+              "strike"
+            ]
+          },
+          {
+            "turn": 9,
+            "play": [
+              "carnage",
+              "strike"
+            ]
+          }
+        ]
+      },
+      "observation": {
+        "stage_id": "boss",
+        "type": "combat",
+        "enemy": "guardian_3",
+        "won": true,
+        "reward_gold": 125,
+        "player_hp": 39,
+        "gold": 252,
+        "turns": [
+          {
+            "turn": 1,
+            "hand": [
+              "carnage",
+              "iron_wave",
+              "twin_strike",
+              "guard",
+              "impervious"
+            ],
+            "plays": [
+              {
+                "card": "impervious",
+                "cost": 2,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 16
+              },
+              {
+                "card": "iron_wave",
+                "cost": 1,
+                "damage_to_hp": 5,
+                "damage_to_block": 0,
+                "block_gained": 4
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 16
+            },
+            "player_hp_before": 62,
+            "player_hp_after": 62,
+            "enemy_hp_before": 96,
+            "enemy_hp_after": 91,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 2,
+            "hand": [
+              "strike",
+              "pommel",
+              "guard",
+              "strike",
+              "pommel"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "guard",
+              "value": 16
+            },
+            "player_hp_before": 62,
+            "player_hp_after": 62,
+            "enemy_hp_before": 91,
+            "enemy_hp_after": 67,
+            "enemy_block_before": 0,
+            "enemy_block_after": 16,
+            "damage_received": 0
+          },
+          {
+            "turn": 3,
+            "hand": [
+              "guard",
+              "strike",
+              "guard",
+              "strike",
+              "carnage"
+            ],
+            "plays": [
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 6,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 21
+            },
+            "player_hp_before": 62,
+            "player_hp_after": 51,
+            "enemy_hp_before": 67,
+            "enemy_hp_after": 67,
+            "enemy_block_before": 16,
+            "enemy_block_after": 0,
+            "damage_received": 11
+          },
+          {
+            "turn": 4,
+            "hand": [
+              "iron_wave",
+              "twin_strike",
+              "guard",
+              "impervious",
+              "strike"
+            ],
+            "plays": [
+              {
+                "card": "impervious",
+                "cost": 2,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 16
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 16
+            },
+            "player_hp_before": 51,
+            "player_hp_after": 51,
+            "enemy_hp_before": 67,
+            "enemy_hp_after": 61,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 5,
+            "hand": [
+              "pommel",
+              "guard",
+              "strike",
+              "pommel",
+              "guard"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "guard",
+              "value": 16
+            },
+            "player_hp_before": 51,
+            "player_hp_after": 51,
+            "enemy_hp_before": 61,
+            "enemy_hp_after": 37,
+            "enemy_block_before": 0,
+            "enemy_block_after": 16,
+            "damage_received": 0
+          },
+          {
+            "turn": 6,
+            "hand": [
+              "strike",
+              "guard",
+              "strike",
+              "carnage",
+              "iron_wave"
+            ],
+            "plays": [
+              {
+                "card": "guard",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 5
+              },
+              {
+                "card": "iron_wave",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 5,
+                "block_gained": 4
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 0,
+                "damage_to_block": 6,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 21
+            },
+            "player_hp_before": 51,
+            "player_hp_after": 39,
+            "enemy_hp_before": 37,
+            "enemy_hp_after": 37,
+            "enemy_block_before": 16,
+            "enemy_block_after": 0,
+            "damage_received": 12
+          },
+          {
+            "turn": 7,
+            "hand": [
+              "twin_strike",
+              "guard",
+              "impervious",
+              "strike",
+              "pommel"
+            ],
+            "plays": [
+              {
+                "card": "impervious",
+                "cost": 2,
+                "damage_to_hp": 0,
+                "damage_to_block": 0,
+                "block_gained": 16
+              },
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 16
+            },
+            "player_hp_before": 39,
+            "player_hp_after": 39,
+            "enemy_hp_before": 37,
+            "enemy_hp_after": 28,
+            "enemy_block_before": 0,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          },
+          {
+            "turn": 8,
+            "hand": [
+              "guard",
+              "strike",
+              "pommel",
+              "guard",
+              "strike"
+            ],
+            "plays": [
+              {
+                "card": "pommel",
+                "cost": 1,
+                "damage_to_hp": 9,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "guard",
+              "value": 16
+            },
+            "player_hp_before": 39,
+            "player_hp_after": 39,
+            "enemy_hp_before": 28,
+            "enemy_hp_after": 7,
+            "enemy_block_before": 0,
+            "enemy_block_after": 16,
+            "damage_received": 0
+          },
+          {
+            "turn": 9,
+            "hand": [
+              "guard",
+              "strike",
+              "carnage",
+              "iron_wave",
+              "twin_strike"
+            ],
+            "plays": [
+              {
+                "card": "carnage",
+                "cost": 2,
+                "damage_to_hp": 2,
+                "damage_to_block": 16,
+                "block_gained": 0
+              },
+              {
+                "card": "strike",
+                "cost": 1,
+                "damage_to_hp": 6,
+                "damage_to_block": 0,
+                "block_gained": 0
+              }
+            ],
+            "energy_spent": 3,
+            "enemy_intent": {
+              "type": "attack",
+              "value": 21
+            },
+            "player_hp_before": 39,
+            "player_hp_after": 39,
+            "enemy_hp_before": 7,
+            "enemy_hp_after": 0,
+            "enemy_block_before": 16,
+            "enemy_block_after": 0,
+            "damage_received": 0
+          }
+        ]
+      }
+    }
+  ]
+}

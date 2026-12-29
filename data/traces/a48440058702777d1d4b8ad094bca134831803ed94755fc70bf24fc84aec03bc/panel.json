@@ -1,0 +1,37 @@
+{
+  "raw": "a48440058702777d1d4b8ad094bca134831803ed94755fc70bf24fc84aec03bc",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-204002",
+  "parent_panel_sha256": "63263d078f83dfb8e33d84d0e1cdf73cb9b0c983a4f3729d4a1f06df1e707d5b",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-204002-7ebdae8094c57b29",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Zara_Dusthaven yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 10053306487887638087
+    }
+  }
+}

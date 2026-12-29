@@ -1,0 +1,788 @@
+{
+  "raw": "2fda127fd1c83c97b931656a5b350e9c213b8173d803ea82158a0b9bfa4e5986",
+  "suite": "AppWorld",
+  "task_id": "692c77d_2",
+  "instruction": "Give a 1-star rating to all songs in my Spotify song library which I have not liked. If I have already rated it higher, decrease it to 1.",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "metadata",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1046,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "spotify"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": true,
+        "characters": 32768,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "spotify",
+          "import",
+          "json",
+          "for",
+          "in"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 4828,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "other"
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 7373,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 746,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_active_task",
+          "supervisor.show_account_passwords"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 916,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 147,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 257,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1052,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_privates",
+          "spotify.show_song_reviews",
+          "spotify.show_song"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1988,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.show_song_reviews"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 596,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.update_song_review",
+          "spotify.review_song"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 469,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_privates",
+          "spotify.show_song_reviews",
+          "spotify.show_song"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 668,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 92,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/active_task"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "patch",
+      "route": "spotify/song_reviews/{value}"
+    },
+    {
+      "verb": "patch",
+      "route": "spotify/song_reviews/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/privates"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}/reviews"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "metadata",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 5,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 6,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 7,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 8,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 9,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 10,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 11,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 12,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 13,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

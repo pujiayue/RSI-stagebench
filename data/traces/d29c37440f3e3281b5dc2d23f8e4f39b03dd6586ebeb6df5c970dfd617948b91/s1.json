@@ -1,0 +1,80 @@
+{
+  "raw": "d29c37440f3e3281b5dc2d23f8e4f39b03dd6586ebeb6df5c970dfd617948b91",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The suite failed overall but earned explicit partial credit: one of five sub-episodes achieved its goal, with official raw_score 0.1 and completion_rate about 0.77.",
+      "evidence": [
+        "verdict",
+        "step:131"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports success=false but a nonzero raw score and completion rate; step:131 records defeat of one target and MAIN GOAL ACHIEVED."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest evidenced weakness is in planning the prerequisite buff/ritual set and budget allocation before the defeat attempts, not in travel, purchasing, or output formatting.",
+      "evidence": [
+        "step:17",
+        "step:38",
+        "step:56",
+        "step:72"
+      ],
+      "primary": "PLAN",
+      "why": "The first sequence exhausts its budget yet both defeat attempts report unmet requirements, and two later sequences terminate after a failed defeat with substantial budget unused. The exact missing prerequisite is not exposed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The plan made invalid prerequisite and resource-allocation inferences: it repeated an undemonstrated rite many times while leaving out demonstrated potion classes, and some sequences stopped short after an unmet-requirement failure.",
+      "evidence": [
+        "step:5",
+        "step:17",
+        "step:38",
+        "step:56"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The trace shows repeated blood_rite actions, repeated unmet-requirement failures, and an early sequence end after failure. The hidden defeat prerequisites are not stated, so which exact requirement was missed remains uncertain."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Most required target defeats were not completed; only the final target was defeated while earlier targets remained unbeaten.",
+      "evidence": [
+        "verdict",
+        "step:38",
+        "step:72",
+        "step:97"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The official verdict is unsuccessful, and multiple defeat attempts explicitly return that requirements are not met; only step:131 records success."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve prerequisite inference and budget allocation: derive the complete required preparation set from demonstrations, avoid excessive repeated actions, and plan recovery within the remaining budget before attacking.",
+      "evidence": [
+        "step:17",
+        "step:38",
+        "step:56",
+        "step:97"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated unmet-requirement defeats and short unfinished sequences indicate that better pre-execution decomposition and prerequisite checking would target the observed weakness."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 17,
+    "unit": "interaction",
+    "length": 131,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

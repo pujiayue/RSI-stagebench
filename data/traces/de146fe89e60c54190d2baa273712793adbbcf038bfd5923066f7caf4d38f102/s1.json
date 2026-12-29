@@ -1,0 +1,71 @@
+{
+  "raw": "de146fe89e60c54190d2baa273712793adbbcf038bfd5923066f7caf4d38f102",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务完全失败：未创建 /app/invoices 和 /app/other，17 个文件仍留在 /app/documents，summary.csv 不存在；奖励为 0.0 而非部分得分。",
+      "evidence": [
+        "verdict",
+        "step:1"
+      ],
+      "why": "verdict 显示 7 项测试全部失败（目录不存在、summary.csv FileNotFoundError、/app/documents 仍有 17 个文件），step:1 确认初始 17 个文件，最终自述也承认未做任何移动。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可见的相关偏差在环境探查阶段：发现缺少 python3/PDF 工具后，未利用已存在的 apt 安装工具链，转而自行实现解析。",
+      "evidence": [
+        "step:2",
+        "step:3"
+      ],
+      "why": "step:2 显示 python3 不存在，step:3 的 /usr/bin 列表中含 apt/apt-get，说明有可用安装途径；此后未出现任何 apt 安装动作。是否属主动选择为推断，因为动作序列中只看到探查与手写解码。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "机制推断：agent 选择用 Perl 手写 ASCII85+DEFLATE 解码而非安装工具，其自写解码器仅处理存储块（type 0/1），遇到动态 Huffman 块（type 2）即中止，导致全部轮次耗在 PDF 解析上，未留给分类、移动与 CSV 生成。",
+      "evidence": [
+        "step:17",
+        "step:18",
+        "step:3",
+        "verdict"
+      ],
+      "why": "step:17/18 明确输出 type 2 即退出解析循环，step:3 显示 apt 可用，verdict 的 stdout 显示评测环境 apt 网络可达并可安装包，支持\"可安装却未安装\"的因果链；但\"若安装即成功\"未在 agent 轮次内被验证。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "下游影响：/app/invoices、/app/other 未创建，/app/invoices/summary.csv 缺失，17 个源文件未被移动，7 项输出校验全部失败，得分 0.0。",
+      "evidence": [
+        "verdict",
+        "step:1"
+      ],
+      "why": "verdict 列出目录不存在、summary.csv 打开失败、/app/documents 仍含 17 个文件的三类断言错误；step:1 的初始清单与之一致，未观察其他副作用。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升\"尽早通过包管理获取缺失依赖并在时限内优先保证交付产物（目录、文件移动、CSV）\"的工程策略，而非在缺少工具时长期自写解压器。",
+      "evidence": [
+        "step:2",
+        "step:3",
+        "verdict"
+      ],
+      "why": "step:2/3 显示工具缺失但 apt 可用，verdict 显示评测时 apt 下载可用；因此建议为推断性改进，需在任务内实际验证安装路径是否可行。"
+    }
+  },
+  "fault": {
+    "scope": "cascading",
+    "type": "planning",
+    "depth": "early",
+    "root": 5,
+    "unit": "action",
+    "length": 20,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "raw": "fa41aeb29afd8fde1180225a58f82d55d18419c9da410f564e908cdd6c7a36b9",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict records raw_score 0.0 and success false despite completion_rate 0.947; the target defeat attempts failed.",
+      "evidence": [
+        "verdict",
+        "step:18"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict explicitly reports no score and unsuccessful status; step:18 records the first defeat rejection."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The action sequence was planned without required ordering/prerequisites: target-location rituals were performed early at the shop, and no final chant preceded the defeat attempt.",
+      "evidence": [
+        "step:5",
+        "step:17",
+        "step:18"
+      ],
+      "primary": "PLAN",
+      "why": "Demonstrations place secondary rituals after travel to the target and include a final chant; the agent performed ash_covenant at smithy, traveled later, then attacked without that chant."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred an incomplete or incorrect prerequisite recipe from the demonstrations, leaving requirements unmet at defeat.",
+      "evidence": [
+        "step:5",
+        "step:14",
+        "step:18"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The sequence adds undocumented drinks and omits demonstrated steps, and the environment rejects the defeat only as 'Requirements not met'; no tool, format, or environment fault is evidenced."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting game state leaves Cress_Ravenmoor and the other targets undefeated because defeat actions are rejected.",
+      "evidence": [
+        "verdict",
+        "step:18",
+        "step:55",
+        "step:84"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The official verdict is unsuccessful, and multiple targets receive 'Cannot defeat ... yet' responses rather than being defeated."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve prerequisite decomposition and ordering by deriving the full action recipe from demonstrations before committing the sequence.",
+      "evidence": [
+        "step:5",
+        "step:18"
+      ],
+      "primary": "PLAN",
+      "why": "The recurring mismatches occur in how demonstrated actions and ordering are translated into the plan, not in tool invocation or final formatting."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 18,
+    "unit": "interaction",
+    "length": 88,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

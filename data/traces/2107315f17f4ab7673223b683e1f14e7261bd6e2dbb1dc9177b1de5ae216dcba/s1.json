@@ -1,0 +1,72 @@
+{
+  "raw": "2107315f17f4ab7673223b683e1f14e7261bd6e2dbb1dc9177b1de5ae216dcba",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official outcome is a full failure with score 0 and no partial credit.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict records success=false and raw_score 0.0, and the final event reports that the step budget was exhausted."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The agent acts without first deriving forced mines from the revealed number constraints.",
+      "evidence": [
+        "step:4",
+        "step:19"
+      ],
+      "primary": "PLAN",
+      "why": "Before step 4, the clue at (0,5) leaves (1,6) as its only hidden neighbor, so (1,6) must be a mine; the agent clicks it and restarts. The same failure recurs at step 19 with forced mine (1,2)."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Unsound clue deduction and ordering cause the agent to click cells that are already forced to be mines instead of marking them.",
+      "evidence": [
+        "step:4",
+        "step:19"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Local number constraints uniquely identify the mine in both cited events, yet the agent chooses a click that triggers a restart; this repeated inference failure explains the lack of progress. Alternative explanations such as API misunderstanding are not needed."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Execution exhausted its step budget without completing a board or producing a usable result.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "EXECUTION_FAILURE",
+      "why": "The official verdict is unsuccessful, and the last event explicitly states that the step budget is exhausted; no mine-marking completion was reached."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve prerequisite deduction and action ordering so forced mines are identified and marked before any risky click.",
+      "evidence": [
+        "step:4",
+        "step:19"
+      ],
+      "primary": "PLAN",
+      "why": "Both events show a missed forced-mine deduction followed by an immediately losing click; a deduction-first plan would avoid such resets."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 4,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

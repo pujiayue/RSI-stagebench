@@ -1,0 +1,81 @@
+{
+  "raw": "efce97586efe4934cc302c0cec6883438154ad5ddacc7271dbd09a24f734e7da",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite verdict is failure with measurable partial completion: success=false, raw_score=0.13, and completion_rate≈0.644. Some progress was credited, including one later defeated target, but earlier defeat attempts failed.",
+      "evidence": [
+        "verdict",
+        "step:15",
+        "step:47",
+        "step:67"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly records nonzero partial score/completion despite success=false. Steps 15 and 47 show rejected defeat attempts, while step 67 shows one completed defeat."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The earliest supported deviation is in prerequisite planning: the seed-1 sequence ended preparation, moved to the target, and attempted defeat without satisfying all inferred requirements.",
+      "evidence": [
+        "step:13",
+        "step:14",
+        "step:15"
+      ],
+      "primary": "PLAN",
+      "why": "Step 13 is the last preparation action, step 14 travels to the target, and step 15 immediately attempts defeat but is rejected for unmet requirements. This shows an under-specified preparation plan rather than a bad travel action."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent failed to infer and schedule the complete hidden prerequisite set from the demonstrations, omitting needed repeated ritual or potion preparation before attempting defeat.",
+      "evidence": [
+        "step:15",
+        "step:21",
+        "step:47",
+        "step:67"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Several short or incomplete preparation sequences end with 'Requirements not met' at steps 15, 21, and 47, whereas step 67 succeeds after a longer ritual-and-potion sequence. The exact requirement mapping is not observable, so this mechanism is inferred."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Most required target defeats were not achieved; rejected attempts left multiple targets undefeated, although the final seed reached its goal.",
+      "evidence": [
+        "verdict",
+        "step:15",
+        "step:21",
+        "step:67"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict reports success=false, steps 15 and 21 show defeated-attempt rejections leaving targets unresolved, and step 67 confirms only one observed goal completion."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference and planning of hidden prerequisite sequences from demonstrations, including repetition counts and potion requirements, before attempting the final goal action.",
+      "evidence": [
+        "step:15",
+        "step:21",
+        "step:47",
+        "step:67"
+      ],
+      "primary": "PLAN",
+      "why": "Failures occur at defeat after incomplete preparation, while success at step 67 follows a fuller preparation sequence; this is an inferred transferable improvement target."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 15,
+    "unit": "interaction",
+    "length": 67,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "raw": "be38a662e223f8501685fc3278e9998f7e00f7ecd9127163874865b317ba7069",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务完全失败：预期在 /app/move.txt 写入白方最佳/获胜着法；实际未创建该文件，得分为 0.0，且无部分奖励。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "final 自述未完成且未写文件；verdict 显示 FileNotFoundError 且 reward=0.0。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可证实的偏离在收尾/判分：代理到 final 仍未写出 /app/move.txt；此前只有图像分析，没有更早的写文件失败或明确放弃证据。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "final 明确说未创建文件；verdict 的 FileNotFoundError 确认产物缺失；早期步骤无更早的失败产物记录。"
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "机制：代理把时间花在阈值分割和 ASCII 图案辨子，未将棋局结构化并搜索合法着法，也未执行落盘，导致无输出。",
+      "evidence": [
+        "step:10",
+        "step:20",
+        "final"
+      ],
+      "why": "step:10 仅输出色块 bbox/area，step:20 仍是 ASCII 片段；final 承认棋子类型和合法着法未验证且未写文件。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "下游影响：/app/move.txt 缺失，测试读取该路径时抛 FileNotFoundError，最终奖励 0.0，无可评分着法内容。",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "why": "verdict 明确报 FileNotFoundError 且 reward=0.0；final 确认未创建或修改文件。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升端到端任务闭环能力：从图像得到可验证棋局，用棋引擎或规则库计算着法，写入 /app/move.txt 并校验文件存在与内容。",
+      "evidence": [
+        "step:10",
+        "step:20",
+        "final",
+        "verdict"
+      ],
+      "why": "步骤显示缺少结构化棋局与落盘校验，判分显示产物缺失；该改进方向为推断建议。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "middle",
+    "root": 11,
+    "unit": "action",
+    "length": 20,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

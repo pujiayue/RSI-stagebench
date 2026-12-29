@@ -1,0 +1,72 @@
+{
+  "raw": "46106d4020fd48d1d1b36e75aaf4e5fef58c46536fd9e2f0a710d924c168e24e",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict records a successful execution with numeric partial credit but not full task success.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports status 'ok', raw_score 349, relative_score 0.8154, and success false; step:7 shows the Boss was defeated at 52 HP and 177 gold, so partial rather than zero credit is verified."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No earliest relevant process deviation is established by the trace.",
+      "evidence": [
+        "step:7",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Every stage response reports success true, and the closest evidence is the completed Boss stage followed by a partial verdict. No individual decision is shown to be illegal or failed, so an interpretation, plan, action, check, or report deviation cannot be isolated."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "Several possible explanations for the sub-target score remain unresolved.",
+      "evidence": [
+        "step:6",
+        "step:7",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The trace shows purchases and Boss combat ending below full success, but does not establish whether optional shop spending, Boss tactics, unavoidable damage, or the scoring threshold caused the gap. Truncated inputs and absent counterfactual outcomes prevent selecting a mechanism."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The run completed and defeated the Boss but produced a score officially judged not fully successful.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Step:7 shows run completion with Boss victory, 52 HP, and 177 gold; the verdict then assigns raw_score 349 and success false. This is a suboptimal result rather than an incomplete stage or execution failure."
+    },
+    "T": {
+      "basis": "unknown",
+      "claim": "No specific improvement target is supported strongly enough to select.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "A scored shortfall alone does not identify whether planning, state tracking, validation, or executable choices should change. Evidence showing which decision was suboptimal or which resource tradeoff was missed is absent."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

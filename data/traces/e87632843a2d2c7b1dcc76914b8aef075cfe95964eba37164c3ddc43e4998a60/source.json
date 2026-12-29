@@ -1,0 +1,70 @@
+{
+  "raw": "e87632843a2d2c7b1dcc76914b8aef075cfe95964eba37164c3ddc43e4998a60",
+  "suite": "Terminal-Bench",
+  "task_id": "extract-moves-from-video",
+  "capture": "tools_observed",
+  "task_checksum": "605fb166c0af666150b184a6ca50f1ca1c2221a5b93e44efd21c7ea40d746d54",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "timeout": 30,
+        "programs": [
+          "ls",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 127,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "not found"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "timeout": 30,
+        "programs": [
+          "pip",
+          "curl",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 127,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "not found"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls",
+          "env",
+          "grep",
+          "which",
+          "curl"
+        ]
+      },
+      "observation": {
+        "exit_code": 35,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

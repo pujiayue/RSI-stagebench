@@ -1,0 +1,50 @@
+{
+  "raw": "aca07b8dc8c17543786dc5cb669f675bbfae830aa598157452a1e1998eade370",
+  "suite": "Terminal-Bench",
+  "source": "large-scale-text-editing",
+  "parent_panel_sha256": "1011ccfb1d47e303df90edef31394691aa3b221f990a33e298926c3d16754c1f",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "large-scale-text-editing",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:4ca0b429596fd62b9fab0a787e276ee7ee3faf2761b56473232327218c462c56"
+    },
+    "V2": {
+      "task": "log-summary-date-ranges",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:748e8485201e72133a9400dc8f6f524eb20e9812655eef41b32a1cc21796bdef"
+    },
+    "V3": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "APPLY_SCRIPT.exists()",
+    "assertion_lines": [
+      125,
+      125
+    ],
+    "establishes_lines": [
+      126,
+      125
+    ],
+    "precedes_lines": [
+      123,
+      124
+    ],
+    "test": "test_apply_macros_exists"
+  }
+}

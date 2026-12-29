@@ -1,0 +1,42 @@
+{
+  "raw": "d6a54c0fbadbf3665015449cb13b78f0f70f26bdea324d277a4c0bd0b68aceee",
+  "suite": "AppWorld",
+  "source": "afc0fce_2",
+  "parent_panel_sha256": "09671052e2ea5b29bcf35f3553a87d40486e866a2f772edab16aa2900cfd74ce",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "afc0fce_2",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "afc0fce_1",
+      "trials": 1,
+      "parent": 1.0
+    },
+    "V3": {
+      "task": "2a163ab_1",
+      "trials": 1,
+      "parent": 1.0
+    },
+    "V4": {
+      "task": "23cf851_3",
+      "trials": 1,
+      "parent": 1.0
+    }
+  },
+  "target": {
+    "kind": "ORIGINAL_PREFIX",
+    "predicate": {
+      "action": "post comment and like",
+      "failure_type": "venmo_social_graph_substituted_for_phone_relationship_v1",
+      "incorrect_directory": "/venmo/friends",
+      "relationship_source": "/phone/contacts",
+      "version": 1
+    },
+    "prefix_events": 2,
+    "prefix_origin": "archived_proof",
+    "proof_sha256": "a7710abdff0bdf9d7c462b24f5697810a4bd5566e169ef47ee99d59c86a08171"
+  }
+}

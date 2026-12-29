@@ -1,0 +1,37 @@
+{
+  "raw": "67a13c538ed09dfd23afc02a9a248a37a2b2e8269ac113df42159d18f96db6d7",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0013",
+  "parent_panel_sha256": "3cf28613258cc69cb2cd5ece56e09264f9c6376e1d0475d32e219fb7b9bdb200",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0013-16915e678803fab5",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.5268398268398269
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Oren_Silverbranch yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 15367304018953679454
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "raw": "caba6ada716bd8eb347c88dcd1fdd35022fcd06c16914cf1f05bc92f64e22d8e",
+  "suite": "Terminal-Bench",
+  "source": "gpt2-codegolf",
+  "parent_panel_sha256": "64b8ddab2d3d4b67bc340427f558fa0ff7a14631b192d482123f41bc20024c43",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "gpt2-codegolf",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:f4771870b08b96c63feb567c49bcc2c2b4deefd0fc3acab5ccb781ed4fc492a6"
+    },
+    "V2": {
+      "task": "gcode-to-text",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:174ac52b2c4ae7e2bad19ae1f5e61ee91b1344c8ab1bf57bed5333c15249a402"
+    },
+    "V3": {
+      "task": "build-pmars",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:7b5bae6c1dea946c16c088a0f254182013f7040298420d0021612fe1b1a2e5ee"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "gpt2_path.exists()",
+    "assertion_lines": [
+      14,
+      14
+    ],
+    "establishes_lines": [
+      15,
+      46
+    ],
+    "precedes_lines": [
+      7,
+      13
+    ],
+    "test": "test_gpt2_implementation"
+  }
+}

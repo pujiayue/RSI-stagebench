@@ -1,0 +1,78 @@
+{
+  "raw": "31e0e3fd63cd3310e8bbf01550d52e8901bd03da1066d35406a55ecdcc66e27c",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict reports partial credit: raw_score 0.6 with success false; three target defeats succeeded and two failed.",
+      "evidence": [
+        "verdict",
+        "step:21",
+        "step:35",
+        "step:50"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly gives a 0.6 raw score and success=false, while the trace shows Finn_Dusthaven and Fenn_Thornfield undefeated and later targets defeated."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The agent submitted planned action sequences that did not satisfy the first two targets' implicit defeat prerequisites.",
+      "evidence": [
+        "step:21",
+        "step:35"
+      ],
+      "primary": "PLAN",
+      "why": "All preceding actions in those episodes executed successfully, but the planned final defeats failed with 'Requirements not met.' No pre-execution plan text is separately exposed, so the planning-phase characterization is inferred."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "An invalid inference about the hidden defeat prerequisites left the planned sequences missing required effects or counts.",
+      "evidence": [
+        "step:21",
+        "step:35",
+        "step:50"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Both failures explicitly report unmet requirements after otherwise valid actions, while another sequence reached the goal. The evidence does not reveal which ritual, potion, count, or ordering was wrong."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Finn_Dusthaven and Fenn_Thornfield remained undefeated, while three other targets were defeated, producing partial rather than full success.",
+      "evidence": [
+        "verdict",
+        "step:21",
+        "step:35",
+        "step:50"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The defeat attempts returned 'Requirements not met,' and the verdict records success=false with 0.6 credit despite later goal-achieved observations."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve pre-execution inference of implicit prerequisites and counts from demonstrations before committing a fixed action sequence.",
+      "evidence": [
+        "verdict",
+        "step:21",
+        "step:35"
+      ],
+      "primary": "PLAN",
+      "why": "The failures occurred in planned prerequisite satisfaction rather than malformed tool calls or recovery mistakes; the exact corrective recipe is not established."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 85,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

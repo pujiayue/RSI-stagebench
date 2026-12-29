@@ -1,0 +1,81 @@
+{
+  "raw": "7d278b7bac7f3a807ee39e8e732bf5a7b9aa08990fedcc8652b4d564e9cd6538",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The suite did not achieve any target defeat; verdict reports success=false and raw_score=0.0 despite partial progress.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:22",
+        "step:49"
+      ],
+      "primary": "FAIL",
+      "why": "The official verdict explicitly marks failure with zero raw score, and multiple defeat attempts ended with 'Requirements not met.'"
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The action sequences were planned with incomplete prerequisites, attempting the final defeat after only a partial buff sequence.",
+      "evidence": [
+        "step:5",
+        "step:6",
+        "step:21",
+        "step:22"
+      ],
+      "primary": "PLAN",
+      "why": "Observed sequences reach the target and attempt defeat after limited or mismatched rituals and potions; the missing preparation occurs in the pre-execution plan."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent made an invalid inference from the demonstrations, omitting necessary prerequisite rituals or repetitions before attempting defeat.",
+      "evidence": [
+        "step:6",
+        "step:22",
+        "step:28",
+        "step:49"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Repeated failures explicitly cite unmet requirements after superficially similar sequences, indicating missing prerequisite reasoning rather than a tool or environment error."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required target defeats are missing, leaving the objectives unfinished while earlier purchases and buffs succeeded.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:34",
+        "step:49"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict reports no success, and the final defeat actions fail with requirements unmet, so the target objectives remain incomplete."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of the full prerequisite set and repetition counts from demonstrations before ordering the final defeat.",
+      "evidence": [
+        "step:6",
+        "step:22",
+        "step:49"
+      ],
+      "primary": "PLAN",
+      "why": "The recurring unmet-requirements failures suggest planning and prerequisite extraction as the main transferable weakness."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 49,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

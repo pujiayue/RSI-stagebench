@@ -1,0 +1,50 @@
+{
+  "raw": "5747c6bf10ec7d83aa80832936a283b6290576f75adaf4ee05cea9bccfcc5114",
+  "suite": "Terminal-Bench",
+  "source": "code-from-image",
+  "parent_panel_sha256": "e0eda217c1de2f2977a5c89f36ff5485e4f0e9424f3fcb6b0974b8dd100dafaf",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V2": {
+      "task": "extract-moves-from-video",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:2c864464739e8dae1f4176727835ace7201402fb9dbdff25d177740e04ec05a3"
+    },
+    "V3": {
+      "task": "raman-fitting",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:64fc1c6d2f3db01a8defcf978d3a9dc2d3f0a71c536b0baf5155b24e3a092284"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "output_path.exists()",
+    "assertion_lines": [
+      15,
+      15
+    ],
+    "establishes_lines": [
+      16,
+      15
+    ],
+    "precedes_lines": [
+      10,
+      14
+    ],
+    "test": "test_output_file_exists"
+  }
+}

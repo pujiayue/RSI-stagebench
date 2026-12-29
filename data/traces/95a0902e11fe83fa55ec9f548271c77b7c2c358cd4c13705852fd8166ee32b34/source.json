@@ -1,0 +1,1717 @@
+{
+  "raw": "95a0902e11fe83fa55ec9f548271c77b7c2c358cd4c13705852fd8166ee32b34",
+  "suite": "AppWorld",
+  "task_id": "ce359b5_2",
+  "instruction": "Remove all songs from my Spotify song library and playlists that were released after 2021 year.",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "metadata",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1046,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_app_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1540,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 10228,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 746,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_doc"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 6828,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_active_task",
+          "spotify.show_account"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 374,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_active_task",
+          "supervisor.show_account_passwords"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 874,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 253,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library",
+          "spotify.show_playlist_library"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 132,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library",
+          "spotify.show_playlist_library"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1717,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library",
+          "spotify.show_playlist_library",
+          "spotify.show_song"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 3775,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library",
+          "spotify.show_playlist_library",
+          "spotify.show_song"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 643,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library",
+          "spotify.show_playlist_library",
+          "spotify.show_song",
+          "spotify.remove_song_from_library",
+          "spotify.remove_song_from_playlist"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1758,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "spotify.login",
+          "spotify.show_song_library",
+          "spotify.show_playlist_library",
+          "spotify.show_song"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 164,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 92,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "api_docs/app_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_doc"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_doc"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_doc"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_doc"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_doc"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_doc"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/active_task"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/account"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/active_task"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/library/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/library/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/library/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/library/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/library/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/library/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/library/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "delete",
+      "route": "spotify/playlists/{value}/songs/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "spotify/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/songs"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/library/playlists"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "spotify/songs/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "metadata",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 5,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 6,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 7,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 8,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 9,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 10,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 11,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 12,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 13,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 14,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 15,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

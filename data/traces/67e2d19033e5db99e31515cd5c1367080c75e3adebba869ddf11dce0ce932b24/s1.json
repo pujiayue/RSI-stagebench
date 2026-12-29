@@ -1,0 +1,75 @@
+{
+  "raw": "67e2d19033e5db99e31515cd5c1367080c75e3adebba869ddf11dce0ce932b24",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluation failed the task with zero reward and no partial credit (one of two checks failed).",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "Verdict reports success=false, reward=0.0, failed=1, and partial_success=false."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest plausible deviation is the final answer submission, after a coherent filtering and summation run.",
+      "evidence": [
+        "step:7",
+        "step:8",
+        "verdict"
+      ],
+      "primary": "REPORT",
+      "why": "Step 7 computes 1068.0 from a consistent filter, and step 8 submits a formatted currency string; the verdict lacks assertion detail, so this location is inferred."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The submitted answer used currency punctuation ('$1,068.00') rather than a canonical numeric representation, likely failing the answer check.",
+      "evidence": [
+        "step:8",
+        "verdict"
+      ],
+      "primary": "CONSTRAINT_FORMAT",
+      "why": "Step 8 was accepted and marked task completed, but the official one failed check is plausibly due to answer-string normalization; no failure detail confirms the expected format."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The official evaluator did not accept the delivered amount as a correct result.",
+      "evidence": [
+        "verdict",
+        "step:8"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict reports one failed check and success=false despite the task being marked completed."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Validate the answer value and the evaluator-compatible answer representation before completing the task.",
+      "evidence": [
+        "step:7",
+        "step:8",
+        "verdict"
+      ],
+      "primary": "VALIDATION",
+      "why": "The calculation was internally consistent but official evaluation failed, so checking the expected answer format or contract would address the likely failure mode; uncertainty remains because the verdict omits check details."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 8,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

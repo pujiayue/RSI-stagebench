@@ -1,0 +1,50 @@
+{
+  "raw": "e218d17e52a388f5addef32ef2a7483b5c08e60d76340d00d3ec2d094a2304a0",
+  "suite": "Terminal-Bench",
+  "source": "configure-git-webserver",
+  "parent_panel_sha256": "530b9900357aba4d1138db6ee37a253e1c492116a41c8dc2d82fbbdbc18ddb6e",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "configure-git-webserver",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:ec4bd4a5223850005caf80b223cbd98adb8999dbc5326786169d7998db53b65f"
+    },
+    "V2": {
+      "task": "git-multibranch",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:ec6eeb02cecf35faf5badd75646ab0dd2e02cab484638b413ccd4606a2e2ef7d"
+    },
+    "V3": {
+      "task": "fix-ocaml-gc",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:64b43d0dbddfbc0291d03486954c3def53d5d19c67426c8f758631d5dd9d7d85"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "'TEST PASSED' in result.stdout",
+    "assertion_lines": [
+      13,
+      13
+    ],
+    "establishes_lines": [
+      14,
+      13
+    ],
+    "precedes_lines": [
+      9,
+      12
+    ],
+    "test": "test_hello_html_exists"
+  }
+}

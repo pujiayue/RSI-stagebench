@@ -1,0 +1,69 @@
+{
+  "raw": "d666507a4cea9dc6264d129208ccb07103431d455d6464879d59e9f92f2b97dd",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务未完全达成：官方结果为 partial（success=false，4 项检查通过3项、失败1项，reward=0.0）；尽管已创建四笔表面匹配的请求，仍有用例未通过，因此不是完全成功，也不等同于完全失败。",
+      "evidence": [
+        "verdict",
+        "step:18"
+      ],
+      "why": "verdict 明确给出 partial_success=true、success=false、3/4 通过且 reward=0.0；step:18 显示四笔请求已存在，说明是部分达成而非完全失败，但具体失败检查未披露。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可观察到的相关偏差只出现在最终评分阶段，现有操作轨迹中没有可定位的早期错误动作。",
+      "evidence": [
+        "verdict"
+      ],
+      "why": "verdict 显示一项目检查失败；此前创建与核验步骤均显示成功且内容相符，日志未给出失败项名称，不能据此虚构更早的出错时刻。"
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "失败机制无法确定：已观察到的请求接收人、金额、描述及对已付款者的排除均与清单和流水一致，但官方未说明是哪项检查失败，因此不能归因于特定错误。",
+      "evidence": [
+        "verdict",
+        "step:18",
+        "step:13"
+      ],
+      "why": "step:13 列出四笔已付款记录，step:18 列出四笔新请求且数据匹配清单；verdict 仅显示一项失败，缺少失败断言和期望值，故具体因果机制不可观测。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "数据库状态已新增四笔“Friends Dinner”请求（合计129美元）且任务被标记完成，但最终评测仍判失败并给出0.0奖励，未观察到其他附带影响。",
+      "evidence": [
+        "step:18",
+        "verdict"
+      ],
+      "why": "step:18 可确认四笔请求的实际创建结果；verdict 确认最终 success=false、失败1项和 reward=0.0，未报告 collateral_damage。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "可为这类多源对账任务增强提交前的逐项验收自检：同时核对收款人、金额、描述、应排除的已付款者、请求总数及重复项，并确认所有官方验收维度后再完成任务；具体缺口的修复方向因失败检查未知只能视为推断。",
+      "evidence": [
+        "verdict",
+        "step:18"
+      ],
+      "why": "step:18 表明主要请求数据已齐备，但 verdict 仍有一项失败，提示需要更细的验收条件复核；由于未披露失败项，不能断言应修改哪一笔请求。"
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 20,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

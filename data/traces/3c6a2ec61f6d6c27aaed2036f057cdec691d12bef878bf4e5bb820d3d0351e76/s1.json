@@ -1,0 +1,71 @@
+{
+  "raw": "3c6a2ec61f6d6c27aaed2036f057cdec691d12bef878bf4e5bb820d3d0351e76",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict records success=false with a nonzero relative score of 0.848 (raw 364), establishing partial credit.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports partial relative score rather than full success or zero credit."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "At shop_3 the agent chose heal=true, spending 35 gold for only 17 HP.",
+      "evidence": [
+        "step:6"
+      ],
+      "primary": "ACTION",
+      "why": "The submitted shop action and its environment result directly show the heal choice, cost, and restored HP."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The heal exchanged about twice as much gold as HP despite the later run surviving without that margin.",
+      "evidence": [
+        "step:6",
+        "step:7",
+        "verdict"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The shop result shows a 35-gold cost for 17 HP, while the boss outcome leaves 59 HP; this suggests a poor cost-benefit allocation, though ex ante survival insurance cannot be ruled out from the shop information alone."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The run defeated the Boss but finished at raw score 364 and relative score 0.848 with success=false.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict marks the final outcome unsuccessful, while the boss event shows the run still completed with 59 HP and 185 gold."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve resource-allocation reasoning by comparing gold cost with HP benefit and reserving spending for survival-critical situations.",
+      "evidence": [
+        "step:6",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The recorded purchase/h heal trade and final score shortfall point to better pre-action cost-benefit planning rather than an execution or tooling issue."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

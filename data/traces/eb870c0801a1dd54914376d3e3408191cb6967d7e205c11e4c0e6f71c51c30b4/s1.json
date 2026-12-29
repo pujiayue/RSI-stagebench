@@ -1,0 +1,74 @@
+{
+  "raw": "eb870c0801a1dd54914376d3e3408191cb6967d7e205c11e4c0e6f71c51c30b4",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict records partial success: 5 of 6 checks passed, but success=false with reward 0, so the task did not fully succeed.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports partial_success=true, passed=5, failed=1, and success=false."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No specific earliest deviation is established; the observable trace shows album lookup, play-count comparison, playback, and confirmation.",
+      "evidence": [
+        "step:8",
+        "step:14",
+        "step:15",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The verdict does not identify which check failed or what delivery requirement was unmet, so the deviation cannot be assigned to interpretation, planning, action, checking, or reporting."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "The causal mechanism remains unresolved between an unobserved final-answer issue and another unstated verifier-state condition.",
+      "evidence": [
+        "step:14",
+        "step:15",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Playback is confirmed and completion is accepted, but one hidden check failed; the evidence does not establish an API, logic, state, format, implementation, or environment defect."
+    },
+    "I": {
+      "basis": "unknown",
+      "claim": "The verdict establishes only partial success with one failed check; whether this is a wrong result or a missing requirement is not specified.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Five checks passed and one failed, but the failed check and its expected-versus-actual result are absent."
+    },
+    "T": {
+      "basis": "unknown",
+      "claim": "No specific transferable improvement target is evidenced beyond the opaque failed check; more detailed failure feedback would be needed.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Without identifying the failed check or a demonstrated process defect, recommending a particular tool, state, validation, planning, or reporting change would be speculative."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 15,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

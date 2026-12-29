@@ -1,0 +1,75 @@
+{
+  "raw": "1869548066454633b6b269aad11b7c56c0c45a0e9bc6b46b1e7816ebbd07062f",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluation scored 0.0 and all seven output tests failed, so there is no verified partial credit.",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports reward 0.0 with seven test failures, while the final states that no required moves or CSV were produced."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The agent treated resolution of the one ambiguous image as a prerequisite and never scheduled the required filesystem and CSV execution.",
+      "evidence": [
+        "step:12",
+        "step:20",
+        "final"
+      ],
+      "primary": "PLAN",
+      "why": "After starting OCR analysis of F0oZMhSUm2dO.jpg, the agent continued probing it through step:20 and then only wrote a status report; no fallback execution plan was followed. The phase is inferred from the sequence rather than an explicit plan statement."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Requiring confident classification of every document blocked all attainable work, leaving the directories, moves, and summary.csv undone.",
+      "evidence": [
+        "step:12",
+        "step:20",
+        "final"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The final says the agent did not want to guess the unreadable image's class and consequently omitted the 16 already classified items and the CSV. This indicates a missing fallback or ordering inference."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Required outputs are absent: the invoices and other directories, summary.csv, and an emptied /app/documents directory.",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict shows missing directories and CSV plus 17 source files still present; the final confirms no files were moved and no summary was created."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Plan ordered execution with a fallback for unresolved documents so one ambiguous item cannot block the remaining moves and CSV generation.",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "Proceeding with confidently classified items, documenting fallback handling for uncertain ones, and then checking all deliverables would avoid the observed total failure; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 20,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

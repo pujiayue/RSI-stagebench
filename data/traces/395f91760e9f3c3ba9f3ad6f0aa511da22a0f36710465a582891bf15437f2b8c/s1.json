@@ -1,0 +1,79 @@
+{
+  "raw": "395f91760e9f3c3ba9f3ad6f0aa511da22a0f36710465a582891bf15437f2b8c",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluation records success=false with a nonzero raw/relative score of 0.24545; two episodes reached MAIN GOAL ACHIEVED while later episodes failed.",
+      "evidence": [
+        "verdict",
+        "step:22",
+        "step:52",
+        "step:80"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports partial credit rather than a zero-score failure, and the observations show both successful and failed target defeats."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in planning the hidden prerequisite actions and counts for the third target before its final defeat attempt.",
+      "evidence": [
+        "step:80",
+        "step:113",
+        "step:134"
+      ],
+      "primary": "PLAN",
+      "why": "Each later episode reaches a defeat attempt with 'Requirements not met'; this points to incomplete prerequisite planning, although the exact missing requirement is not revealed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred an incomplete or incorrect prerequisite set from the demonstrations, so later preparation sequences failed to satisfy the defeat conditions.",
+      "evidence": [
+        "step:80",
+        "step:113",
+        "step:134"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Repeated unmet requirements after numerous perform/drink actions support invalid prerequisite inference or missing prerequisites; the observations do not identify which specific prerequisite was omitted."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Three later targets remain undefeated because their final defeat actions are rejected for unmet requirements.",
+      "evidence": [
+        "verdict",
+        "step:80",
+        "step:113",
+        "step:134"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict is unsuccessful and the environment directly reports 'Cannot defeat ... yet. Requirements not met' for those targets."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve systematic derivation and completeness checking of hidden prerequisites from target attributes and demonstration action counts before issuing defeat actions.",
+      "evidence": [
+        "step:80",
+        "step:113",
+        "step:134"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated unmet-requirement outcomes indicate that better prerequisite planning and completeness validation are needed; this improvement recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 80,
+    "unit": "interaction",
+    "length": 134,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

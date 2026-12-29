@@ -1,0 +1,74 @@
+{
+  "raw": "2fda127fd1c83c97b931656a5b350e9c213b8173d803ea82158a0b9bfa4e5986",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluation reports partial success: 6 of 7 checks passed, 1 failed, with reward 0 and success false.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly records passed 6, failed 1, partial_success true, and success false."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No earliest process deviation is evidenced; the visible actions and post-change verification appear to satisfy the stated requirement.",
+      "evidence": [
+        "step:12",
+        "step:13",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Step 12 updates or creates the seven expected 1-star reviews, and step 13 shows each non-liked library song at 1 star for the user while liked songs are unchanged. The verdict does not identify the failed check or a prior deviation."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "The mechanism behind the single official check failure cannot be established from the supplied evidence.",
+      "evidence": [
+        "step:12",
+        "step:13",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The mutation responses succeeded and the direct post-state inspection appears complete; no tool, state, constraint, implementation, or environment defect linked to the failed check is observed."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The official resulting state is only partially correct: one of seven required checks failed.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The official verifier explicitly records one failed check and success false, though the trace alone does not show which part of the resulting state is wrong."
+    },
+    "T": {
+      "basis": "unknown",
+      "claim": "No specific transferable improvement target is supported without knowing which check failed.",
+      "evidence": [
+        "step:13",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The final verification already covers the seven not-liked songs and liked-song preservation; without details of the failed assertion, a validation, code, tool, or other improvement recommendation would be speculative."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 14,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

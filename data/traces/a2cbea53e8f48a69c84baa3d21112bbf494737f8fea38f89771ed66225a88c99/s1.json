@@ -1,0 +1,75 @@
+{
+  "raw": "a2cbea53e8f48a69c84baa3d21112bbf494737f8fea38f89771ed66225a88c99",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official task failed: success is false and raw_score is 0.0, with no verified partial credit.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success=false and raw_score=0.0; completion_rate 0.556 is only a progress metric and does not establish awarded partial credit."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The deviation is in the planned prerequisite sequence before execution, not in action formatting or tool invocation.",
+      "evidence": [
+        "step:5",
+        "step:6",
+        "step:20"
+      ],
+      "primary": "PLAN",
+      "why": "The first submitted sequence orders base preparation, travel, and repeated buff actions before the defeat attempt, which is rejected for unmet requirements; the exact wrong prerequisite is hidden, but the schedule itself is the earliest supported issue."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent made an invalid inference from the demonstrations, reusing a fixed recipe rather than deriving target-dependent hidden prerequisites.",
+      "evidence": [
+        "step:6",
+        "step:15",
+        "step:20",
+        "step:41"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Demo-style actions are accepted individually, yet the following defeat attempts fail for unmet requirements across different targets; this supports a prerequisite-inference error rather than a bad API call or environment fault."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The submitted sequences produced an unsuccessful final state in which every required defeat was rejected.",
+      "evidence": [
+        "verdict",
+        "step:20",
+        "step:41"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict establishes failure, and the defeat actions explicitly report that requirements were not met."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning by deriving hidden prerequisites conditionally from each target's attributes and demonstration evidence, then checking counts and ordering before submission.",
+      "evidence": [
+        "step:20",
+        "step:41"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated requirement-not-met failures after accepted preparation actions indicate that prerequisite inference and sequence planning are the transferable weaknesses."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 20,
+    "unit": "interaction",
+    "length": 73,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

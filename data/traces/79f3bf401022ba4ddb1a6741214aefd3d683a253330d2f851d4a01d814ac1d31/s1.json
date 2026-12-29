@@ -1,0 +1,79 @@
+{
+  "raw": "79f3bf401022ba4ddb1a6741214aefd3d683a253330d2f851d4a01d814ac1d31",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial success: 7 of 8 checks passed, 1 failed, and the task was not successful overall.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports failed=1, passed=7, partial_success=true, and success=false."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No earliest supported deviation can be assigned because the observable operations all succeeded and the visible final state matches the requested paths and deletions.",
+      "evidence": [
+        "step:11",
+        "step:12",
+        "step:14",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Compression and deletion calls succeeded and directory listings show the four archives with no remaining spot directories. The verdict does not identify which check failed or its cause, so an action, check, or interpretation deviation cannot be evidenced."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "No specific failure mechanism is supported by the available evidence.",
+      "evidence": [
+        "step:11",
+        "step:13",
+        "step:14",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The file-system API reported success, kyoto.tar decompressed with intact images, and the temporary directory was removed. The missing fact is which of the eight checks failed and what discrepancy it detected."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered resulting state was judged short of full correctness by one official check.",
+      "evidence": [
+        "verdict",
+        "step:12"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict records one failed check and no full success. The visible directory listing shows all four archives and no spot directories, so the exact incorrect aspect is not identified here."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Validate every produced archive and deletion before completion rather than inspecting only one archive.",
+      "evidence": [
+        "step:12",
+        "step:13",
+        "step:15",
+        "verdict"
+      ],
+      "primary": "VALIDATION",
+      "why": "The agent decompressed and checked only kyoto.tar before completing the task, while one official check subsequently failed. Broader per-target verification could expose a lone defect; this recommendation does not establish the unknown cause."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 15,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "raw": "820d0fb166b238da4d8faecbe40b953ae47bd7201eed6413a21e6fa99a46b868",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-204007",
+  "parent_panel_sha256": "be52514a73c40337c4da7a510f0b5bfa1b620907878b4cf2067854c8a92850d2",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-204007-6060f4b1e6f18a67",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Torin_Blackvale yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 12673119790248550290
+    }
+  }
+}

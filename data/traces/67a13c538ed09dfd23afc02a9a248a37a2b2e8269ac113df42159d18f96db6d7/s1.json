@@ -1,0 +1,76 @@
+{
+  "raw": "67a13c538ed09dfd23afc02a9a248a37a2b2e8269ac113df42159d18f96db6d7",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict records success=false and raw_score=0.0, so the task failed without verified partial credit.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports raw_score 0.0, relative_score 0.0, and success false; completion_rate 0.513 is a progress metric, not established credit."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is an incomplete pre-execution plan that omitted required prerequisite actions before attempting the defeat.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "In the first run the agent travels to the target after only five preliminary actions and immediately attempts defeat, which is rejected for unmet requirements; the exact missing recipe is not shown."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent under-inferred the target's prerequisite recipe, treating the exposed shop actions as sufficient rather than deriving the full attribute-dependent preparation sequence from the demonstrations.",
+      "evidence": [
+        "step:2",
+        "step:3",
+        "step:4",
+        "step:6"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The Oren attempt buys one weapon, performs one ritual, drinks one tonic, then fails with 'Requirements not met,' while demonstrations show multi-action preparations; the hidden requirement mapping is not directly visible."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The intended defeats were not achieved; every attempted target defeat was rejected and the official outcome is failure.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:12",
+        "step:60"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict marks success false with zero score, and observed defeat attempts return 'Requirements not met' instead of achieving the goal."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve prerequisite inference and sequence planning from demonstrations and target attributes before committing to the action plan.",
+      "evidence": [
+        "step:6",
+        "step:32",
+        "step:54"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated unmet-requirement rejections after short preparation sequences support a transferable planning improvement; the exact corrective recipe is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 5,
+    "unit": "interaction",
+    "length": 60,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

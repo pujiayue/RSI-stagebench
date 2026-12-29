@@ -1,0 +1,37 @@
+{
+  "raw": "90590df84a3e6347b576f6a312841bb074c841dbef5284d62c2616551a1ca6f1",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205017",
+  "parent_panel_sha256": "38bec768df564198f0ad0b69c9a6227ca8c21893bb2588abb8bb982935ae4465",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205017-06877a47cf05ebbc",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.6
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Corvin_Stonehall yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 18198370086511511127
+    }
+  }
+}

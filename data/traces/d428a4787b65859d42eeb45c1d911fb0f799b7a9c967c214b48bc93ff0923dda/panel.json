@@ -1,0 +1,37 @@
+{
+  "raw": "d428a4787b65859d42eeb45c1d911fb0f799b7a9c967c214b48bc93ff0923dda",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0018",
+  "parent_panel_sha256": "dd869768924a93d3473dd25cacde8649d8c0331e2f2feee46c013604b5687104",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0018-a581232c9724f80a",
+      "trials": 1,
+      "parent": 0.10344827586206898
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.5268398268398269
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dax_Pinehearth yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 40899179427809823
+    }
+  }
+}

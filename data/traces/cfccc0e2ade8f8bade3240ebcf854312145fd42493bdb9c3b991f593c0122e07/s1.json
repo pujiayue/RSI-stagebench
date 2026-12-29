@@ -1,0 +1,74 @@
+{
+  "raw": "cfccc0e2ade8f8bade3240ebcf854312145fd42493bdb9c3b991f593c0122e07",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "失败：目标是在单局内标出且仅标出全部雷；实际多次重开后第30步因步数耗尽失败，success=false、raw_score=0.0，无部分奖励。",
+      "evidence": [
+        "verdict",
+        "step:30",
+        "step:11"
+      ],
+      "why": "verdict给出success=false和0分；step:30为预算耗尽，step:11显示第三次重开。"
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "最早可证相关偏差在第7步：把(0,6)标为雷；第8步点击(1,6)触发重开，结合(0,5)=1可知该相邻二格恰有一雷，故(0,6)实际为安全格。",
+      "evidence": [
+        "step:7",
+        "step:8"
+      ],
+      "why": "step:7棋盘显示(0,5)=1且相邻仅(0,6)、(1,6)隐藏；step:8点击(1,6)触发重开，支持(1,6)为雷、(0,6)为安全格的推断。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "推断机制：局部约束误判使第7步把安全格(0,6)标雷，随后第8步点击相邻雷格(1,6)导致重开；第10、11步又点击到雷连续重开，消耗有限步数并使后续推导不足。",
+      "evidence": [
+        "step:7",
+        "step:8",
+        "step:10",
+        "step:11"
+      ],
+      "why": "第7-8步显示错误标记后踩雷，第10、11步均为restart；预算耗尽是后续事实，未观察到显式推理过程。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "第8、10、11步重开将棋盘重置为全?并清空已揭示/标记进度，同时消耗有限步数；最终第30步棋盘仍有多个隐藏格时预算耗尽，按verdict计0分且未完成。",
+      "evidence": [
+        "step:8",
+        "step:11",
+        "step:30",
+        "verdict"
+      ],
+      "why": "重开事件直接显示全?棋盘和restart_count递增；step:30显示remaining_steps=0且仍有隐藏格；verdict确认失败0分。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升局部数字约束推理与点击前校验能力：在标记/点击前依据相邻已开数字判定候选，避免把唯一候选中的安全格标雷后点击另一雷，并在重开后优先确定性推理；同时增强有限步数预算意识。",
+      "evidence": [
+        "step:7",
+        "step:8",
+        "step:10",
+        "step:11"
+      ],
+      "why": "该能力建议由错误标记后踩雷及连续重开推断，非直接观测；未涉及固定答案或隐藏测试。"
+    }
+  },
+  "fault": {
+    "scope": "cascading",
+    "type": "planning",
+    "depth": "early",
+    "root": 7,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

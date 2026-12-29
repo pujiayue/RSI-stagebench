@@ -1,0 +1,76 @@
+{
+  "raw": "bd54bf4d8caa99f4731dbc422bbc84d2521a5d4b5d4be292dd3d9d22550cb1b2",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict is 0.0 with all seven tests failing because no output directories, moved files, or summary.csv were produced.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports /app/invoices missing, 17 files remaining in /app/documents, and summary.csv absent; no partial credit is established."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest relevant deviation is work ordering: OCR and edge-case inspection continued instead of executing the mandatory moves and CSV creation.",
+      "evidence": [
+        "step:15",
+        "step:20",
+        "final"
+      ],
+      "primary": "PLAN",
+      "why": "After the main OCR passes, steps 15-20 focus on one unreadable scan, while the final admits no files were moved and no CSV was created; no explicit plan text is present."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Poor prioritization and ordering deferred the required output actions until the turn budget was exhausted.",
+      "evidence": [
+        "step:15",
+        "step:19",
+        "step:20",
+        "final"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The agent repeatedly refined OCR for F0oZMhSUm2dO.jpg rather than creating directories, moving files, and writing summary.csv; the mechanism is inferred from the action sequence."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "All mandatory deliverables are missing: no /app/invoices or /app/other directories, no moved files, and no summary.csv; all 17 source files remain.",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict reports missing directories and summary.csv with 17 files still present, and the final explicitly confirms neither the moves nor the CSV were completed."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Prioritize required output creation early and cap unproductive OCR investigation so mandatory moves and CSV completion are secured first.",
+      "evidence": [
+        "step:15",
+        "step:20",
+        "final"
+      ],
+      "primary": "PLAN",
+      "why": "The trace shows extended follow-up OCR on an unreadable file while required outputs remained undone; this recommendation is inferred from that sequencing."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 20,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

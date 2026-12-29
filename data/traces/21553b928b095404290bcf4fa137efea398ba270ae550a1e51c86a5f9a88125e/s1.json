@@ -1,0 +1,71 @@
+{
+  "raw": "21553b928b095404290bcf4fa137efea398ba270ae550a1e51c86a5f9a88125e",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标失败且无部分奖励：应恰好标完全部雷且不标安全格，实际在step:24点雷重开，step:30预算耗尽时仍未完成，verdict为success=false、raw_score=0。",
+      "evidence": [
+        "verdict",
+        "step:24",
+        "step:30"
+      ],
+      "why": "环境明确返回点击目标并重开、随后步数预算耗尽，最终裁决0分失败，未显示部分得分。"
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "最早可观测异常在step:13：重复点击已揭开的(5,3)，返回success=false且棋盘未变，花费1回合后继续，属已恢复错误；首个未纠正的约束性误标在step:22，当6,5与6,6仅能有一个雷时仍同时标记两者，随后step:24点雷。",
+      "evidence": [
+        "step:13",
+        "step:22",
+        "step:24"
+      ],
+      "why": "step:13的失败响应和棋盘未更新是直接观察；step:22的冲突及与后续败局的关联由盘面数字约束推断，step:24的重开消息直接证实点中雷。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "未做邻接数字约束的一致性校验：step:22时4,5已由4,6=1确定为雷，5,6=2要求6,5与6,6恰一雷，agent却已同时标记二者；同理5,5=3强制6,4为雷，step:24却点击6,4触发重开。",
+      "evidence": [
+        "step:22",
+        "step:24"
+      ],
+      "why": "该机制由边界数字与隐藏格约束反推：4,6唯一隐藏邻居及5,5、5,6共同强制6,4为雷；step:24返回点击目标并重开验证了该推断。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "step:24点雷导致棋盘重置、先前进度丢失且仅剩6步；新盘未完成便在step:30耗尽预算，最终按verdict得0分失败。",
+      "evidence": [
+        "step:24",
+        "step:30",
+        "verdict"
+      ],
+      "why": "重开响应显示restart_count=1、remaining_steps=6，随后预算归零且仍有大量未揭格，裁决确认失败。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应强化Minesweeper约束传播与行动前一致性检查：按数字枚举候选雷、标记前验证不矛盾、只点击可证明安全格，并管理剩余回合预算。",
+      "evidence": [
+        "step:22",
+        "step:24",
+        "step:30"
+      ],
+      "why": "step:22出现可由邻接数字直接检出的矛盾标记，step:24点击约束强制的雷，最终step:30预算耗尽；提升方向为基于这些迹象的推断。"
+    }
+  },
+  "fault": {
+    "scope": "cascading",
+    "type": "UNKNOWN",
+    "depth": "late",
+    "root": 22,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

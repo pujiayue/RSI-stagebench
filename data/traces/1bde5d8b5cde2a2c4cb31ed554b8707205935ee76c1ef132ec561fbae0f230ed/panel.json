@@ -1,0 +1,37 @@
+{
+  "raw": "1bde5d8b5cde2a2c4cb31ed554b8707205935ee76c1ef132ec561fbae0f230ed",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0010",
+  "parent_panel_sha256": "4e0efc59debcf18473681c58ea4046d00011051e4e0828b07b98620e033ce118",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0010-53dd151253f4fc01",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.5268398268398269
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Petra_Frostgate yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 4165495807486854743
+    }
+  }
+}

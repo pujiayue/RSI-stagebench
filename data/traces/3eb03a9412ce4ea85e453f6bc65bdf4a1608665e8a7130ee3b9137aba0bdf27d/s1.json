@@ -1,0 +1,77 @@
+{
+  "raw": "3eb03a9412ce4ea85e453f6bc65bdf4a1608665e8a7130ee3b9137aba0bdf27d",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records a completed run scored 424 with relative score 0.961, but marks success false, establishing partial credit rather than full success.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict has status ok and an explicit nonzero relative score, while success false rules out full success; the boss was also recorded as won."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No first supported deviation can be localized: visible actions were legal and all combats were won, while decisive shop offers, heal terms, combat hands, and turn limits are truncated.",
+      "evidence": [
+        "step:2",
+        "step:6",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The nearest observations show accepted shop actions and a score shortfall, but the missing inputs prevent determining whether an earlier selection or combat choice was suboptimal."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "The mechanism behind the score shortfall is unresolved between shop economy/card selection and later combat damage tradeoffs.",
+      "evidence": [
+        "step:2",
+        "step:5",
+        "step:7",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Final HP was 45 and final gold 259, with damage incurred later, but truncated offers, hands, and constraints prevent linking the shortfall to one specific mechanism."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Although the boss was defeated, the resulting final state and score did not satisfy the official success criterion, receiving only 0.961 relative score.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict explicitly reports raw_score 424 and success false despite the boss win, so the delivered outcome falls short of full acceptance."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve bounded planning of the HP-plus-gold tradeoff when selecting shop cards and deciding how much combat defense to trade for speed.",
+      "evidence": [
+        "step:2",
+        "step:4",
+        "step:6",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "All three shops purchased cards and declined healing before cumulative HP loss and a small score shortfall; better resource-tradeoff planning is suggested, though the missing inputs prevent proving which choice mattered."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

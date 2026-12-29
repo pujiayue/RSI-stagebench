@@ -1,0 +1,74 @@
+{
+  "raw": "372bf78c818e35881ad1107b91557eac34f10ada82513d72756f2841a3521dc1",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluation marked the task partially successful with four of five checks passed and overall success false.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports partial_success true, failed 1, passed 4, total 5, reward 0.0, and success false."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No earliest supported deviation is identifiable; the logged search, follow, and verification actions appear consistent with the stated goal.",
+      "evidence": [
+        "step:9",
+        "step:10",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Step 9 enumerated five reggae artists and only [person] met the threshold, while step 10 confirmed the follow persisted. The verdict records one failed check but does not identify a corresponding agent-side deviation."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "The mechanism causing the single failed official check is not established by the available observations.",
+      "evidence": [
+        "step:10",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The visible Spotify state shows [person] followed, so an API, planning, or state mistake is not evidenced. The failed assertion or any verifier-side cause remains unidentified."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state was not fully accepted by the official evaluator because one of five checks failed.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict establishes partial success with one failed check and overall failure. Execution completed and no collateral impact is reported, so the observed impact is an officially rejected result rather than an execution failure."
+    },
+    "T": {
+      "basis": "unknown",
+      "claim": "No specific transferable improvement is supported because no concrete agent-side defect is evidenced.",
+      "evidence": [
+        "step:9",
+        "step:10",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Without the identity of the failed check or another observed deviation, recommending changes to interpretation, planning, tooling, state handling, validation, or code would be speculative."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "state",
+    "depth": "late",
+    "root": 11,
+    "unit": "action",
+    "length": 11,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

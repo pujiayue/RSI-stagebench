@@ -1,0 +1,399 @@
+{
+  "raw": "5c475d9995bf0be2f1da8c88431eee029a6bcdbb0737b5980955f6bf8e023458",
+  "suite": "Terminal-Bench",
+  "task_id": "build-pmars",
+  "capture": "tools_observed",
+  "task_checksum": "55f554b8d07c2ec69aa88e385675925e684eb09c256610e0abca10375efc3876",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls",
+          "cat",
+          "which",
+          "ls",
+          "cat"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {},
+      "observation": {
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cat",
+          "which",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "apt-get",
+          "tail"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "apt-get",
+          "tail",
+          "cd",
+          "apt-get",
+          "tail",
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "not found"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "tail",
+          "dpkg-source",
+          "tail",
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": -9,
+        "timed_out": true,
+        "truncated": false
+      }
+    },
+    {
+      "step": 7,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "ls",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "timeout": 330,
+        "programs": [
+          "cd",
+          "timeout",
+          "echo",
+          "tail"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "sleep",
+          "ps",
+          "grep",
+          "tail",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "not found"
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "timeout": 120,
+        "programs": [
+          "ls",
+          "head",
+          "sleep",
+          "ls",
+          "head",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "no such file or directory"
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "timeout": 420,
+        "programs": [
+          "cd",
+          "timeout",
+          "echo",
+          "tail",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "timeout": 420,
+        "programs": [
+          "cd",
+          "timeout",
+          "echo",
+          "tail",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "timeout": 420,
+        "programs": [
+          "cd",
+          "timeout",
+          "echo",
+          "tail",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "dpkg-source",
+          "tail",
+          "ls",
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 14,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "ls",
+          "cat",
+          "head",
+          "cat",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 16,
+      "turn": 15,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "grep",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 17,
+      "turn": 16,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "grep",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 18,
+      "turn": 17,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "sed",
+          "sed"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 19,
+      "turn": 18,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "grep",
+          "sed",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 20,
+      "turn": 19,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "sed",
+          "sed",
+          "sed"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

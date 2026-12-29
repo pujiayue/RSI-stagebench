@@ -1,0 +1,75 @@
+{
+  "raw": "2b0ecbd04cd2ffcde8b0b3d71164f36658d660b64787389b0b7ffd08d3a48ec3",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "All five evaluation attempts ended without defeating the assigned target, and the official verdict reports success=false with raw_score 0.0.",
+      "evidence": [
+        "verdict",
+        "step:28",
+        "step:165"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict explicitly records zero score and unsuccessful status; later defeat attempts also returned requirements-not-met."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is the pre-execution buff-stack plan, first manifested by the undemonstrated blood_rite at step 5, rather than a misreading of the target.",
+      "evidence": [
+        "step:5",
+        "step:28"
+      ],
+      "primary": "PLAN",
+      "why": "Steps 1-4 go to the correct location, buy the listed mace, and perform and drink the listed ritual and brew, matching the demonstrations. Step 5 then starts spending budget on actions absent from both demonstrations and the task inventory, and the final defeat is rejected; the exact hidden prerequisite is not observable."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent selected an unsupported combination and allocation of buffs and potions instead of deriving the necessary prerequisite counts from the demonstrations, exhausting the budget before the defeat requirement was satisfied.",
+      "evidence": [
+        "step:5",
+        "step:28"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The Sora task exposes only the mace, ash_covenant and dawn_brew while the demonstrations establish additional strength_brew, ember_rite and ember_flask actions. The sequence spends many of its 28 steps on blood_rite, thunder_essence and silver_ward, none shown and none listed, then receives 'requirements not met'; the precise required combination remains hidden."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The principal observed impact is an incorrect final state: the target remains undefeated and the goal is unachieved.",
+      "evidence": [
+        "verdict",
+        "step:28",
+        "step:165"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The official verdict marks failure, and the final defeat attempts for the assigned targets are rejected because requirements are not met rather than producing the required defeat."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden prerequisites from demonstrations and budget allocation toward the demonstrated buff lines rather than broad undemonstrated guesses.",
+      "evidence": [
+        "step:5",
+        "step:28",
+        "step:165"
+      ],
+      "primary": "PLAN",
+      "why": "Unsupported actions consume scarce steps and repeated defeat attempts still fail across trials. A better-justified prerequisite plan is the transferable target; no simple validation check is shown to reveal the hidden requirement."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 5,
+    "unit": "interaction",
+    "length": 165,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

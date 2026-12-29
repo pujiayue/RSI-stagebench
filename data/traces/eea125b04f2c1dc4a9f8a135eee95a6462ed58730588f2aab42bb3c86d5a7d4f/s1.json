@@ -1,0 +1,75 @@
+{
+  "raw": "eea125b04f2c1dc4a9f8a135eee95a6462ed58730588f2aab42bb3c86d5a7d4f",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verifier expected a working SSH-backed clone/push that publishes hello.html on port 8080, but the test failed and curl returned HTTP 404.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The pytest verdict records reward 0.0, a failed hello-html test, an expect/SSH error, and an explicit HTTP 404 response from the web server."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported gap is missing prerequisite planning for the SSH-accessible [account] transport before finalizing the git and web-server configuration.",
+      "evidence": [
+        "step:6",
+        "step:7"
+      ],
+      "primary": "PLAN",
+      "why": "Step 6 configured the user, bare repository, hook, and Nginx, while step 7 validated only a local filesystem clone; no step provisions an SSH daemon/listener. The verifier's expect error and 404 are consistent with that missing transport, though the exact SSH authentication expectation is not shown."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The configuration omitted the prerequisite SSH service needed for the required remote clone and push, so the verifier could not populate the web root.",
+      "evidence": [
+        "step:4",
+        "step:6",
+        "step:7",
+        "verdict"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The package output shows git and openssh-client but no SSH server setup, and the only end-to-end test used local path access rather than [account] The verdict then shows an expect failure and HTTP 404; exact package presence before step 4 and verifier setup details remain unknown."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required hello.html was not published on the web server, leaving the user-visible curl target absent and returning HTTP 404.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The official verdict explicitly reports that the web server returned HTTP 404, and step 7 deliberately left hello.html unreviewed locally after removing the verification commit; the remote push path was the intended way to recreate it."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Treat every user-visible prerequisite, including the SSH service needed for [account] access, as part of the setup plan and verify through that actual access path.",
+      "evidence": [
+        "step:6",
+        "step:7",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The local-path test passed but did not exercise the required SSH transport used by the task and verifier; ensuring that prerequisite and testing end to end would expose the gap earlier."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 7,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

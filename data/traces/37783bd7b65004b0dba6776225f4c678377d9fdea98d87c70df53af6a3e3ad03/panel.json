@@ -1,0 +1,37 @@
+{
+  "raw": "37783bd7b65004b0dba6776225f4c678377d9fdea98d87c70df53af6a3e3ad03",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205011",
+  "parent_panel_sha256": "3469b30cb2f0e7330e2afe27b97d5f236a68f022745179ecb97db89467849b70",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205011-05a6a0726b230ece",
+      "trials": 1,
+      "parent": 0.3888888888888889
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Aldric_Ashholm yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 5983894670515250135
+    }
+  }
+}

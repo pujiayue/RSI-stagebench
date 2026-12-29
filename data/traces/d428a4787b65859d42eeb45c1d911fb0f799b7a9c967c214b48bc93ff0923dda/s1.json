@@ -1,0 +1,82 @@
+{
+  "raw": "d428a4787b65859d42eeb45c1d911fb0f799b7a9c967c214b48bc93ff0923dda",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records success=false but nonzero raw and relative scores of 0.1; one episode achieved its main goal while four failed the defeat requirement.",
+      "evidence": [
+        "verdict",
+        "step:30",
+        "step:52",
+        "step:157"
+      ],
+      "primary": "PARTIAL",
+      "why": "Step 30 reports MAIN GOAL ACHIEVED, while later episodes report requirements not met and the verdict gives partial numeric credit rather than a failing zero."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The supported deviation is in pre-execution planning: the agent repeatedly allocated buff and potion actions without assembling the prerequisite set needed for later enemies.",
+      "evidence": [
+        "step:35",
+        "step:46",
+        "step:52",
+        "step:64"
+      ],
+      "primary": "PLAN",
+      "why": "After the required-location setup, the sequence fills many slots with repeated known effects, yet two subsequent defeat attempts still report unmet requirements. Exact missing prerequisites are not exposed, so phase attribution is inferred from the pattern."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent's prerequisite inference and budget allocation are invalid: individually accepted actions are combined in quantities that do not satisfy the enemy's defeat requirements.",
+      "evidence": [
+        "step:52",
+        "step:64",
+        "step:95",
+        "step:157"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Each cited defeat returns 'Requirements not met' after valid actions, supporting an incomplete prerequisite plan rather than a tool or environment failure. The hidden requirements are not shown, so the exact missing condition remains uncertain."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state is wrong: four target enemies remain undefeated after unmet-requirement failures, and the official verdict is success=false.",
+      "evidence": [
+        "verdict",
+        "step:52",
+        "step:95",
+        "step:157"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The environment explicitly rejects defeat attempts and the final verdict does not establish task success."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve enemy-specific prerequisite inference and budget allocation before committing the ordered sequence, instead of repeating broad selections of known buffs.",
+      "evidence": [
+        "step:35",
+        "step:52",
+        "step:157",
+        "step:164"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated actions consume budget while final defeat checks still fail, so a more systematic planning strategy is the transferable improvement; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 52,
+    "unit": "interaction",
+    "length": 164,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

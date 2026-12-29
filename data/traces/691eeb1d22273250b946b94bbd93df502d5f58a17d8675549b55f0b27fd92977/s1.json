@@ -1,0 +1,76 @@
+{
+  "raw": "691eeb1d22273250b946b94bbd93df502d5f58a17d8675549b55f0b27fd92977",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict marks the overall task unsuccessful while assigning a nonzero partial raw score of 0.3778.",
+      "evidence": [
+        "verdict",
+        "step:51",
+        "step:99"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict has success=false but raw_score and relative_score are 0.3778, and two later defeat attempts explicitly failed with unmet requirements."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The first supported deviation is in pre-execution planning: the planned action sets did not satisfy the prerequisites before the defeat attempts.",
+      "evidence": [
+        "step:51",
+        "step:90",
+        "step:99"
+      ],
+      "primary": "PLAN",
+      "why": "Defeat was attempted only after long sequences of accepted buff actions, but the environment reported unmet requirements; the missing-precondition issue therefore arose in planning before execution."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent did not derive or fulfill the hidden prerequisite set for the two class-baron targets, padding the plans with assorted rituals and potions instead.",
+      "evidence": [
+        "step:51",
+        "step:90",
+        "step:99"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Both class-baron attempts ended with 'Requirements not met' despite many accepted precursor actions, and the added actions for Elys still did not resolve it. The environment never identifies the exact missing requirement, so this mechanism is inferred."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Required defeats of Mira_Frostgate and Elys_Saltmere were not completed, leaving parts of the overall objective unmet.",
+      "evidence": [
+        "verdict",
+        "step:51",
+        "step:99"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict reports overall failure, and the environment explicitly rejected the defeat actions for those targets."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve derivation and budgeting of target-specific prerequisite coverage, ensuring required rituals, potions, and counts are completed before scheduling the defeat action.",
+      "evidence": [
+        "step:51",
+        "step:99"
+      ],
+      "primary": "PLAN",
+      "why": "The failures occurred at defeat checks after substantial but apparently mismatched action spending; better prerequisite planning is the inferred transferable fix."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 51,
+    "unit": "interaction",
+    "length": 127,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "raw": "6a7ae9bdf2f33327b7e0ed6e447e048b88267960263fe9c54106e21a346c6a19",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-206008",
+  "parent_panel_sha256": "f4d03acd3796c95aa3588e64dd211d05625d6529544f648f4cadda53632383d3",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-206008-0c7a8babbad3e210",
+      "trials": 1,
+      "parent": 0.6
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Veric_Cloverhill yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 4231286996952629825
+    }
+  }
+}

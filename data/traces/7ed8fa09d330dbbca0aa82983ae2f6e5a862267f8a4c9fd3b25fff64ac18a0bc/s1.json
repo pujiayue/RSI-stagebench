@@ -1,0 +1,72 @@
+{
+  "raw": "7ed8fa09d330dbbca0aa82983ae2f6e5a862267f8a4c9fd3b25fff64ac18a0bc",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "失败：要求创建仅含允许命令的 /app/apply_macros.vim，并在 1M 行上无头退出 0 且输出与 expected 逐字节一致；实际未创建该文件，全量临时运行超时(-9)，verdict 为 0.0。",
+      "evidence": [
+        "final",
+        "step:7",
+        "verdict"
+      ],
+      "why": "final 明确承认未创建交付文件；step:7 全量运行 exit -9/timed_out；verdict reward=0.0。其 stderr 另显示 uvx 缺失、评分可能异常，但交付缺失已独立成立。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早相关偏差在 step:7：全量 1M 行运行超时并以 exit -9 终止；step:6 的 time 命令缺失是随后绕过的已恢复错误，并非根因。",
+      "evidence": [
+        "step:7",
+        "step:6"
+      ],
+      "why": "step:6 因 shell 无 time 失败，step:7 已改用 date 计时却发生全量超时；更早步骤为检查与验证。"
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "机制是方案性能不足且未交付：脚本对每行串联执行三次 %normal! 宏，逐行开销在 1M 行上放大；100k 已需约 12–15 秒，全量超时，随后反复重测同类 /tmp 脚本而未写出规定文件。",
+      "evidence": [
+        "step:7",
+        "step:13",
+        "step:14",
+        "final"
+      ],
+      "why": "step:13 的 100k 运行耗时 15 秒且 SAME；step:14 仍测试同一三宏脚本；step:7 全量超时；final 确认 /app/apply_macros.vim 未创建。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "最终状态是 /app/apply_macros.vim 不存在、/app/input.csv 未按要求转换，仅 /tmp 保留测试产物，评测得分 0.0。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "final 说明所有测试均在 /tmp 且未创建交付文件；verdict 记录 reward=0.0，但 uvx 缺失提示评分环境本身也可能异常。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升在严格命令与性能约束下先做小规模基准并外推、选择合规批量化 Ex 方案，以及尽快把已验证产物落到指定路径并端到端验收的能力。",
+      "evidence": [
+        "step:13",
+        "step:14",
+        "final"
+      ],
+      "why": "100k 基准已暴露线性耗时，step:14 起仍重复同类测试，最终未形成交付；改进方向是基于这些迹象的复盘推断。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "middle",
+    "root": 7,
+    "unit": "action",
+    "length": 19,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

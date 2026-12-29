@@ -1,0 +1,50 @@
+{
+  "raw": "98c33e5fe596d43dee92a9498d7aaff6913501ee495b7cc162aa99c5149aaab7",
+  "suite": "Terminal-Bench",
+  "source": "compile-compcert",
+  "parent_panel_sha256": "f386749d1a99c84a18e2b3b7f925e46903a98ae7da451fa392eaf6a879b11591",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "compile-compcert",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:4dcb35e934b5f4ef743e9955ee453bfbf33be25d232fa3a247bb50fbd5837564"
+    },
+    "V2": {
+      "task": "log-summary-date-ranges",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:748e8485201e72133a9400dc8f6f524eb20e9812655eef41b32a1cc21796bdef"
+    },
+    "V3": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "CCOMP_PATH.exists()",
+    "assertion_lines": [
+      30,
+      30
+    ],
+    "establishes_lines": [
+      31,
+      43
+    ],
+    "precedes_lines": [
+      27,
+      29
+    ],
+    "test": "test_compcert_exists_and_executable"
+  }
+}

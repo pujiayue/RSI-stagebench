@@ -1,0 +1,23 @@
+# Only the public parent trace projection belongs in data/.
+# Never track private archives, run outputs, receipts, credentials or caches.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/requirements.txt
+!/stagebench/
+!/stagebench/*.py
+!/tests/
+!/tests/*.py
+!/examples/
+!/examples/*.py
+
+!/data/
+!/data/index.json
+!/data/manifest.json
+!/data/traces/
+!/data/traces/*/
+!/data/traces/*/source.json
+!/data/tasks.json
+!/data/traces/*/s1.json
+!/data/traces/*/panel.json

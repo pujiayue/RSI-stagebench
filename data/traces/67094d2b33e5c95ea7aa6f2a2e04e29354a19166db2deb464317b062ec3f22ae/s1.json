@@ -1,0 +1,79 @@
+{
+  "raw": "67094d2b33e5c95ea7aa6f2a2e04e29354a19166db2deb464317b062ec3f22ae",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite verdict reports success=false but gives a nonzero raw_score of about 0.371, while the trace shows two completed defeats and three rejected ones.",
+      "evidence": [
+        "verdict",
+        "step:21",
+        "step:105"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly records partial credit/nonzero score without full success; individual observations confirm some episode goals were completed."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The first supported deviation is in planning: the action sequences submitted for several episodes did not satisfy the hidden prerequisites for their defeat targets.",
+      "evidence": [
+        "step:22",
+        "step:53",
+        "step:68",
+        "step:84"
+      ],
+      "primary": "PLAN",
+      "why": "Travel, purchasing, rituals and potions all executed without API errors, but the planned prerequisite sets still led to rejected defeats; the exact mistaken requirement is not observed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred an incorrect prerequisite recipe for several targets, leaving required conditions unsatisfied when attempting defeat.",
+      "evidence": [
+        "step:53",
+        "step:68",
+        "step:84"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Each failed action explicitly says requirements are not met after otherwise valid prior actions, supporting a planning/inference error about the incomplete rules rather than a tool or environment fault."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Three target enemies remain undefeated because the resulting defeat attempts fail, and the overall goal is therefore not achieved.",
+      "evidence": [
+        "verdict",
+        "step:53",
+        "step:68",
+        "step:84"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The environment explicitly rejects three defeats for unmet requirements, and the official verdict confirms overall success=false."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve how hidden prerequisites are derived from demonstrations and ensure the complete prerequisite set is planned before submitting an action sequence.",
+      "evidence": [
+        "step:53",
+        "step:68",
+        "step:84"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated requirement failures despite syntactically successful actions indicate that prerequisite inference and completeness are the transferable planning weaknesses."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 53,
+    "unit": "interaction",
+    "length": 105,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

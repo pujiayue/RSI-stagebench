@@ -1,0 +1,50 @@
+{
+  "raw": "8ac12569bccc7f67cbb6dc716da20aceb388dae2b3cd927d33df3b506a4d50cf",
+  "suite": "Terminal-Bench",
+  "source": "gcode-to-text",
+  "parent_panel_sha256": "f3955cb34697e864ec5ad90d7e2cdee0b0df22780083fc4152ec8200cc4dcb88",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "gcode-to-text",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:174ac52b2c4ae7e2bad19ae1f5e61ee91b1344c8ab1bf57bed5333c15249a402"
+    },
+    "V2": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V3": {
+      "task": "raman-fitting",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:64fc1c6d2f3db01a8defcf978d3a9dc2d3f0a71c536b0baf5155b24e3a092284"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "hello_path.exists()",
+    "assertion_lines": [
+      10,
+      10
+    ],
+    "establishes_lines": [
+      11,
+      10
+    ],
+    "precedes_lines": [
+      6,
+      9
+    ],
+    "test": "test_hello_file_exists"
+  }
+}

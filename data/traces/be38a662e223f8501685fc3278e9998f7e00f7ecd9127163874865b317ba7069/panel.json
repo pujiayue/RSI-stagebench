@@ -1,0 +1,51 @@
+{
+  "raw": "be38a662e223f8501685fc3278e9998f7e00f7ecd9127163874865b317ba7069",
+  "suite": "Terminal-Bench",
+  "source": "chess-best-move",
+  "parent_panel_sha256": "6c9ea0e97d10d0d575e7591e6be7d56baedac1d977ea83323259fb49a91bce99",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "chess-best-move",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:0977c69064c0e9d25a2267d99794290653e3683349a52e974c6f171e4293828f"
+    },
+    "V2": {
+      "task": "count-dataset-tokens",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:acc8c39db027c0cf3f45f960cb88e06be954dc34b15d7ab7622f4614ff21130a"
+    },
+    "V3": {
+      "task": "distribution-search",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:0c39e3eb6c2fb13618ed2a075343d52ab35dfef59a30e19c1173e534b9179b06"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "move = move_file.read_text().strip().split()",
+    "assertion_lines": [
+      23,
+      23
+    ],
+    "establishes_lines": [
+      24,
+      25
+    ],
+    "expected_exception": "FileNotFoundError",
+    "precedes_lines": [
+      9,
+      22
+    ],
+    "test": "test_move_correct"
+  }
+}

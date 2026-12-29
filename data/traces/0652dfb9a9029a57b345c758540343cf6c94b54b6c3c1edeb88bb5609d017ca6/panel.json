@@ -1,0 +1,37 @@
+{
+  "raw": "0652dfb9a9029a57b345c758540343cf6c94b54b6c3c1edeb88bb5609d017ca6",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205010",
+  "parent_panel_sha256": "c1bd96fb09bc98519c841df71abde5af8b4e4dff6893e04963dad9cdfd313bc9",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205010-67df88698b9f67a7",
+      "trials": 1,
+      "parent": 0.2
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Nell_Dunmere yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 15177942630608895001
+    }
+  }
+}

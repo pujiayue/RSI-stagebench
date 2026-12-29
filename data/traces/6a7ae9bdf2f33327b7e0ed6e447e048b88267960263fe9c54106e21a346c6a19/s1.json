@@ -1,0 +1,80 @@
+{
+  "raw": "6a7ae9bdf2f33327b7e0ed6e447e048b88267960263fe9c54106e21a346c6a19",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict is unsuccessful but records a nonzero raw score (0.20) and high completion rate; one target was defeated while most target defeats failed.",
+      "evidence": [
+        "verdict",
+        "step:33"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly gives success=false with raw_score 0.20 and completion_rate about 0.937, while step:33 shows one main-goal completion, indicating partial rather than zero-credit failure."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The planned preconditions for defeating the targets were inadequate, producing defeat attempts with unmet requirements.",
+      "evidence": [
+        "step:17",
+        "step:47",
+        "step:83",
+        "step:101"
+      ],
+      "primary": "PLAN",
+      "why": "Several defeat calls occur only after many speculative buffs and still report that requirements are not met, pointing to prerequisite selection or ordering in the upfront plan; the hidden requirements are not exposed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent used invalid prerequisite inference, adding guessed potions and rituals without reliably including all requirements implied by the demonstrations.",
+      "evidence": [
+        "step:17",
+        "step:47",
+        "step:83",
+        "step:101"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Defeat failures after varied speculative action stacks support missing or incorrect prerequisite reasoning rather than a malformed call, but the exact omitted requirement cannot be determined from the observations."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required goal state remained incomplete because most target enemies were not defeated and overall suite success was not achieved.",
+      "evidence": [
+        "verdict",
+        "step:17",
+        "step:47",
+        "step:83"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict states success=false, and multiple defeat observations explicitly report that the target cannot yet be defeated because requirements are not met."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve upfront inference of required actions and precondition planning from demonstrations before committing the one-shot sequence.",
+      "evidence": [
+        "step:17",
+        "step:47",
+        "step:83",
+        "step:101"
+      ],
+      "primary": "PLAN",
+      "why": "Failures recur at the defeat action after speculative preparation, so more systematic requirement deduction before submission is the main transferable improvement; the exact hidden recipe is not observed."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 17,
+    "unit": "interaction",
+    "length": 101,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

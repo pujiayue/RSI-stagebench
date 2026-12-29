@@ -1,0 +1,75 @@
+{
+  "raw": "959aeb592752027c4064a930f082c54fe92c83e07826a752273bf19d60868484",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite outcome is failure with partial score: success is false and raw_score is 0.103448, while the trace shows the first target defeated but later targets not defeated.",
+      "evidence": [
+        "verdict",
+        "step:29"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports completion_rate 1.0, nonzero raw_score, and success false; step:29 confirms one successful defeat."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The first supported deviation is in pre-execution ordering and prerequisites: the second episode performs ember_rite at the shop rather than completing the demonstrated repeated rite at the target location before defeat.",
+      "evidence": [
+        "step:32",
+        "step:55"
+      ],
+      "primary": "PLAN",
+      "why": "Step:32 places ember_rite at smithy, and the mill defeat at step:55 fails for unmet requirements without a target-location ember_rite sequence; the exact prerequisite pattern is inferred from demonstrations."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "An invalid prerequisite/order inference explains the failures: subsequent plans diverge from the demonstrated target-location preparation pattern and attempt defeat before the needed conditions are established.",
+      "evidence": [
+        "step:32",
+        "step:55",
+        "step:87"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "After the first success, ember_rite is misplaced or absent before later defeat attempts, which return 'Requirements not met'; the precise hidden requirements remain unverified."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting states are wrong: multiple target defeats fail with unmet requirements, leaving the overall goal unachieved despite one earlier success and partial credit.",
+      "evidence": [
+        "verdict",
+        "step:55",
+        "step:87",
+        "step:145"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Each cited defeat attempt reports requirements not met, and the final verdict records success false."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden preconditions, repetition counts, and action ordering from demonstrations—especially the final target-location rite—before submitting a one-shot sequence.",
+      "evidence": [
+        "step:32",
+        "step:55"
+      ],
+      "primary": "PLAN",
+      "why": "The evidence supports a planning-prerequisite weakness, though the exact hidden recipe cannot be determined; this is a recommended improvement."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 145,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "raw": "1e1b4a5f29e5d8a1c77c27647f1a1f51525df4802deebae9498c77b644cab61f",
+  "suite": "AppWorld",
+  "task_id": "34d9492_3",
+  "instruction": "Arrange my \"~/photographs/vacations/\" directory by organizing the photos from three vacations. The files created in January and April of this year correspond to Athens and Seoul, respectively, while the others are from Paris. Move them into sub-directories named after their respective vacation spots, maintaining the original file names.",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "file_system"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 23166,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "other"
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 174,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_account_passwords"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 685,
+        "errors": [
+          "nKeyError"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 110,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 471,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 140,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/file"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/move"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 5,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 6,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "raw": "0891d5d651af6006ac2d4311fe17f4e8e2adbfa3537d3822a10b6d11b0b483e8",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official task failed: no board was completed, and the verdict gives a zero score with no partial credit.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success=false and raw_score=0.0; step:30 reports that the step budget was exhausted while the task was still unfinished."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "At step 10 the agent clicked a cell that was already logically known to be a mine instead of marking it, causing a restart.",
+      "evidence": [
+        "step:10",
+        "step:9"
+      ],
+      "primary": "ACTION",
+      "why": "On the board before step:10, the opened 1 at (0,1) had only one hidden neighbor, (0,2), so (0,2) was necessarily a mine; the agent nevertheless called click on it, and the response was a restart."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "The agent missed a forced-mine deduction from an adjacent number and consequently chose an unsafe click rather than marking the mine.",
+      "evidence": [
+        "step:10",
+        "step:9"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The revealed 1 at (0,1) forced (0,2) to be a mine because all its other neighbors were already open, yet the agent clicked (0,2) and restarted. This directly indicates a missed constraint inference rather than an API or environment fault."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "No mines were marked and no board was completed before the run exhausted its step budget.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The recorded play consists only of clicks, with repeated restarts and no marking; step:30 says the budget is exhausted and the verdict confirms failure."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve deduction from revealed numbers and plan actions so that forced mines are marked and known mines are never clicked.",
+      "evidence": [
+        "step:10",
+        "step:9"
+      ],
+      "primary": "PLAN",
+      "why": "The forced-mine situation at step:10 suggests strengthening constraint-based deduction and precondition planning before selecting each action."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 10,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

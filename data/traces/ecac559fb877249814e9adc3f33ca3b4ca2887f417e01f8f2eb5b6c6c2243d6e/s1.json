@@ -1,0 +1,78 @@
+{
+  "raw": "ecac559fb877249814e9adc3f33ca3b4ca2887f417e01f8f2eb5b6c6c2243d6e",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial credit: raw_score 0.2 with success false, after one episode achieved its goal while later episodes failed.",
+      "evidence": [
+        "verdict",
+        "step:14",
+        "step:28"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports raw_score 0.2 and success false; step14 explicitly achieved the main goal, whereas step28 returned 'Requirements not met', establishing partial rather than full or zero success."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The first evidenced relevant deviation is at step19, where the sequence introduces an ungrounded potion choice (blood_elixir) instead of a prerequisite supported by the demonstrations or task listing.",
+      "evidence": [
+        "step:19",
+        "step:28"
+      ],
+      "primary": "ACTION",
+      "why": "Steps17-18 use the task-listed blood_rite and swiftness_tonic, but step19 first selects blood_elixir, which appears in neither the demonstrations nor this task's listing; the episode later fails with unmet requirements."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Invalid prerequisite inference: after one success, the agent substituted unsupported potion and ritual names and counts for unseen enemy attribute combinations, leaving defeat requirements unmet.",
+      "evidence": [
+        "step:19",
+        "step:28",
+        "step:50",
+        "step:71"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The first episode succeeds using actions grounded in the demonstrations, while later episodes introduce undemonstrated buffs and repeatedly end with 'Requirements not met'; this supports faulty prerequisite planning, although the hidden requirement formula is not visible."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Four episode defeat attempts failed with unmet requirements, so the resulting states did not achieve their targets and the official task was not successful.",
+      "evidence": [
+        "verdict",
+        "step:28",
+        "step:50",
+        "step:71"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Steps28, 50 and 71 explicitly state that the respective targets cannot yet be defeated, and the verdict confirms success false with raw_score 0.2."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve derivation and completeness of required prerequisites from the demonstrations before emitting the one-shot action sequence.",
+      "evidence": [
+        "step:19",
+        "step:28",
+        "step:50"
+      ],
+      "primary": "PLAN",
+      "why": "Failures cluster after unsupported buff substitutions, so better planning of required effects and counts is the principal transferable improvement; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 28,
+    "unit": "interaction",
+    "length": 89,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

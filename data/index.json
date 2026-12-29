@@ -1,0 +1,1652 @@
+[
+  {
+    "raw": "0198cf6e884bf737f9941ee63a413c85fbb6a561b6115bae768f5e15629e3929",
+    "suite": "Terminal-Bench",
+    "task": "adaptive-rejection-sampler",
+    "steps": 5
+  },
+  {
+    "raw": "01a9321883ec89efb5548d88af926e49d0ae0386415fb766c0f02449faeb1e00",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0005",
+    "steps": 5
+  },
+  {
+    "raw": "030bc009c9fe3ac86f5d6f8d20089613dace3b463b007f19b00e8943af910605",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0011",
+    "steps": 5
+  },
+  {
+    "raw": "041dfca382a669e9097eba66cc3dfe499129aea1d4938d7d5e987d14e41bf00d",
+    "suite": "AppWorld",
+    "task": "07b42fd_1",
+    "steps": 15
+  },
+  {
+    "raw": "0652dfb9a9029a57b345c758540343cf6c94b54b6c3c1edeb88bb5609d017ca6",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205010",
+    "steps": 5
+  },
+  {
+    "raw": "0891d5d651af6006ac2d4311fe17f4e8e2adbfa3537d3822a10b6d11b0b483e8",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0020",
+    "steps": 30
+  },
+  {
+    "raw": "0933ea00792d8048daaaaf5907da5f6f70a20e9c9aefc0940ff221316414a380",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0008",
+    "steps": 7
+  },
+  {
+    "raw": "0967941890e9089672a3bf4c6bc66bdc032da26fae79572e8c8b55c497cda8ae",
+    "suite": "AppWorld",
+    "task": "771d8fc_2",
+    "steps": 11
+  },
+  {
+    "raw": "09d525f87c34e139d83a473ed9f550d9934a0fccb19edf3a87b8d65e9d55d1e5",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0014",
+    "steps": 5
+  },
+  {
+    "raw": "0b5811088742c7ba07b8d57725f7e0ba4827eeecd1c77bd5df45cf69e922e1cb",
+    "suite": "AppWorld",
+    "task": "07b42fd_1",
+    "steps": 13
+  },
+  {
+    "raw": "0c4172cf11fbc035c421e426b4faff23771dcc5a785c1681705aad7c73a03b8a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0010",
+    "steps": 5
+  },
+  {
+    "raw": "0c90d2772072f9071cd6796740a9dc16bd0832e1560152152d770dc7778b7110",
+    "suite": "AppWorld",
+    "task": "afc0fce_2",
+    "steps": 4
+  },
+  {
+    "raw": "0cff5610dc4e524e9fc234b117b991a56f36ecf34b7262636ca7f006ae929f6b",
+    "suite": "Terminal-Bench",
+    "task": "compile-compcert",
+    "steps": 0
+  },
+  {
+    "raw": "1062558adb1c9ca23bfbe0760614312fe7ccc1aec8117af812e55fb6674b082a",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0015",
+    "steps": 7
+  },
+  {
+    "raw": "1162cfaa4aa8379d8364ddfa8fec62cc83dae5fc002f2f5aaea3e1fd4d1d5b87",
+    "suite": "AppWorld",
+    "task": "e3d6c94_3",
+    "steps": 13
+  },
+  {
+    "raw": "13782adff800f649be99cc213473ac512240d1fb6957005184c9f6c0794c7710",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0007",
+    "steps": 1
+  },
+  {
+    "raw": "14c43b13ae3e379fa0eff51a97f385cbda97b7dff4d254ec8e6f1171a1cfcb81",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0011",
+    "steps": 7
+  },
+  {
+    "raw": "15f4db5c852d063b413633a277bdef4eeb9b28609858139ebfcb2d86171835bf",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206005",
+    "steps": 5
+  },
+  {
+    "raw": "16135bb2ca4f3b6e9f4ff0899a9eaaa23c71e5670607bef7b9604566e9351f9f",
+    "suite": "Terminal-Bench",
+    "task": "git-multibranch",
+    "steps": 20
+  },
+  {
+    "raw": "184c83b4df25475425c6e0fd7a2ba827a95217ac322f35b2353505e0c1cbe084",
+    "suite": "Terminal-Bench",
+    "task": "configure-git-webserver",
+    "steps": 11
+  },
+  {
+    "raw": "1869548066454633b6b269aad11b7c56c0c45a0e9bc6b46b1e7816ebbd07062f",
+    "suite": "Terminal-Bench",
+    "task": "financial-document-processor",
+    "steps": 20
+  },
+  {
+    "raw": "192d1934a0fd3b092c1b44820f5f50353c5532368da233146c4f645d9a92ef64",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0018",
+    "steps": 5
+  },
+  {
+    "raw": "1bde5d8b5cde2a2c4cb31ed554b8707205935ee76c1ef132ec561fbae0f230ed",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0010",
+    "steps": 5
+  },
+  {
+    "raw": "1c1c3499ff1d13620b5fb703b66fcf7b7345b544d1487445b94915bf77be9bd6",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0018",
+    "steps": 5
+  },
+  {
+    "raw": "1c6ecf1ca5eed0dcfad58c4a636bc18a2a1acd3f5ea80c82ef36782c46a3fc37",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0011",
+    "steps": 5
+  },
+  {
+    "raw": "1cc895a84ba97c72b6c0cc18b7ff68c0e0a8e15cb92571281e6756063bbd6080",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0018",
+    "steps": 7
+  },
+  {
+    "raw": "1d00f6c3ec5eff735146a07378bd54fa22631c939080f51e6d88d5e9f7f452bb",
+    "suite": "Terminal-Bench",
+    "task": "caffe-cifar-10",
+    "steps": 0
+  },
+  {
+    "raw": "1d1fc13d29237558e68f324de675cd3275d74e52719a525e72c1f33d750dc01e",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0013",
+    "steps": 5
+  },
+  {
+    "raw": "1d940dedcc6641f1a0ae2bedc18e4c9d73c8b365bbf925b43597a704f53d6130",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0020",
+    "steps": 5
+  },
+  {
+    "raw": "1dbc30743a8469c7393743a459f46c569a5955e26ae0ba5ed27a5f806c593a2f",
+    "suite": "Terminal-Bench",
+    "task": "make-mips-interpreter",
+    "steps": 26
+  },
+  {
+    "raw": "1e1b4a5f29e5d8a1c77c27647f1a1f51525df4802deebae9498c77b644cab61f",
+    "suite": "AppWorld",
+    "task": "34d9492_3",
+    "steps": 6
+  },
+  {
+    "raw": "1e5cc9a8a9c1e0dc2631a23c83164bbe177fca3142c9837129ac0dbd479ce079",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0005",
+    "steps": 7
+  },
+  {
+    "raw": "1eb5c44c203d0c8877b435e12fb3f00b1447e0715a67e80f073455b00026c768",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0001",
+    "steps": 30
+  },
+  {
+    "raw": "1ef51b4146b5e87566772ff736f7e2fa8aca9f3a9ca098a843ccfdbabfbfabe7",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206017",
+    "steps": 5
+  },
+  {
+    "raw": "1f1df16358a7efa2bed06c877046089c9f47b670c2dd73cc3f93bd4b26257a5e",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0018",
+    "steps": 30
+  },
+  {
+    "raw": "20371cd8f77b958d12ae0661b12d5f14c232811fb1a26b18d792f315ac2089c4",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0014",
+    "steps": 1
+  },
+  {
+    "raw": "2107315f17f4ab7673223b683e1f14e7261bd6e2dbb1dc9177b1de5ae216dcba",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0012",
+    "steps": 30
+  },
+  {
+    "raw": "21553b928b095404290bcf4fa137efea398ba270ae550a1e51c86a5f9a88125e",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0001",
+    "steps": 30
+  },
+  {
+    "raw": "229a641be20e590eac1f9437f6402fd02dbd5fb368deca545e98bb1a72233b0b",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0017",
+    "steps": 5
+  },
+  {
+    "raw": "26dad80fec433ff6f7f1cd7ffa1a95e6d8c212569f005fc78180a41c62ab1c03",
+    "suite": "Terminal-Bench",
+    "task": "configure-git-webserver",
+    "steps": 4
+  },
+  {
+    "raw": "2863afcf59a91dcf7461ab2c2ebdb092a5b703d43eba22408b538b272063b13b",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0006",
+    "steps": 5
+  },
+  {
+    "raw": "286cd0007dd0c5933e5f0b13581de24934415c28047b91caf0d82fa7e22e8330",
+    "suite": "AppWorld",
+    "task": "07b42fd_2",
+    "steps": 13
+  },
+  {
+    "raw": "291f4d9234451ff2c8998607b4521755b2406d7ff0a7aae6c04ee10f4fe03678",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0020",
+    "steps": 7
+  },
+  {
+    "raw": "2938322e1244daba59b9f223c2acd034fab5f5966021e0ea347e260c413c87a4",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0005",
+    "steps": 5
+  },
+  {
+    "raw": "2b0ecbd04cd2ffcde8b0b3d71164f36658d660b64787389b0b7ffd08d3a48ec3",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0008",
+    "steps": 5
+  },
+  {
+    "raw": "2bc3ad1446ef8c2021d4d80884d2b94bf3ad53b6cc788ae1d0e1fa1312b09a49",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0006",
+    "steps": 30
+  },
+  {
+    "raw": "2c699f0f2c86dccbc3529fb90a299109b105738a6a0be4815eeb41d570d59186",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0016",
+    "steps": 5
+  },
+  {
+    "raw": "2d2cfe2e49042f218476ddaeaf3ed0b25307fa4e5296b2735d8c7024d6360380",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0016",
+    "steps": 7
+  },
+  {
+    "raw": "2e56e456edf526366ce827f0de446187993cbfb8a4255f81c2ba5c927867665c",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204009",
+    "steps": 5
+  },
+  {
+    "raw": "2fda127fd1c83c97b931656a5b350e9c213b8173d803ea82158a0b9bfa4e5986",
+    "suite": "AppWorld",
+    "task": "692c77d_2",
+    "steps": 14
+  },
+  {
+    "raw": "2ff13b69267429c85e7363e33e95bd9ab5ce35ce0103c751affa9fc60a96308c",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0013",
+    "steps": 7
+  },
+  {
+    "raw": "300412bf62951df1969f9c0a49871a8a14f4fd5fef47838d33245a72f82c0866",
+    "suite": "AppWorld",
+    "task": "22cc237_3",
+    "steps": 19
+  },
+  {
+    "raw": "311bcc3183520afa40d3a399649471209549c10cc84f1b18c129e31766f81952",
+    "suite": "Terminal-Bench",
+    "task": "db-wal-recovery",
+    "steps": 20
+  },
+  {
+    "raw": "31e0e3fd63cd3310e8bbf01550d52e8901bd03da1066d35406a55ecdcc66e27c",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206020",
+    "steps": 5
+  },
+  {
+    "raw": "3244b1a358943edcc3b84a8bbf936a767296705b0d48056d1940cea08b028970",
+    "suite": "AppWorld",
+    "task": "2a163ab_1",
+    "steps": 17
+  },
+  {
+    "raw": "32631e10bc14a1bb818d8ad0725746751cd61f3f77d1d7dfd11ff19c006d28cf",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0012",
+    "steps": 30
+  },
+  {
+    "raw": "33f155f93ec7933204c103779660f17a3b036d3e048067ac53a7bcdfb1e4bca1",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0007",
+    "steps": 1
+  },
+  {
+    "raw": "361768aee396b67267c2b7e44cab781fc2ad3e40b7758a206029599c992c1dd7",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0015",
+    "steps": 30
+  },
+  {
+    "raw": "372bf78c818e35881ad1107b91557eac34f10ada82513d72756f2841a3521dc1",
+    "suite": "AppWorld",
+    "task": "07b42fd_3",
+    "steps": 11
+  },
+  {
+    "raw": "37783bd7b65004b0dba6776225f4c678377d9fdea98d87c70df53af6a3e3ad03",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205011",
+    "steps": 5
+  },
+  {
+    "raw": "395f91760e9f3c3ba9f3ad6f0aa511da22a0f36710465a582891bf15437f2b8c",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0012",
+    "steps": 5
+  },
+  {
+    "raw": "3b51b553091db4eb0a30784c5592cdcc48c6b6d2e106c1931c55e591252423e1",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0012",
+    "steps": 5
+  },
+  {
+    "raw": "3c6a2ec61f6d6c27aaed2036f057cdec691d12bef878bf4e5bb820d3d0351e76",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0005",
+    "steps": 7
+  },
+  {
+    "raw": "3d4e1ca40a22138357e5b584d6c8a85e741b0bc9126e4d11dc4dec110e662a3a",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0009",
+    "steps": 7
+  },
+  {
+    "raw": "3e1c17604ef1bfb40a9310e6d72a744042539fce9f87845027af7c9b87c8991d",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205018",
+    "steps": 5
+  },
+  {
+    "raw": "3e656f1f6653d4435333534ce1d0ed26ead63d4766a99fb98cea33eb84bf3e97",
+    "suite": "Terminal-Bench",
+    "task": "llm-inference-batching-scheduler",
+    "steps": 21
+  },
+  {
+    "raw": "3eb03a9412ce4ea85e453f6bc65bdf4a1608665e8a7130ee3b9137aba0bdf27d",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0004",
+    "steps": 7
+  },
+  {
+    "raw": "3f8608af394a3760ae9afc5b5fac10422e86b36657717f955bc3cb0025075887",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0015",
+    "steps": 5
+  },
+  {
+    "raw": "3fe159612d059c2640bb47ca046badd646532cac8c41256e5b27534c5bc9e573",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0020",
+    "steps": 5
+  },
+  {
+    "raw": "3fe4f336e9c55ee98f027145da234c65c9c7999b101739dab4efcca2f4069490",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0013",
+    "steps": 5
+  },
+  {
+    "raw": "419fa3f41a863acde557f04dd68db72388a3f96da0438a95132c2c1f25273e7c",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0001",
+    "steps": 30
+  },
+  {
+    "raw": "4403283b473028f4e62c3fb516711ce4931e46acfa369d216096884b16b8fa29",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205002",
+    "steps": 5
+  },
+  {
+    "raw": "4536699ad8695f729f508e168c310c5ead74e484ff32ebe0c2f8977cfb9173cb",
+    "suite": "AppWorld",
+    "task": "2a163ab_1",
+    "steps": 9
+  },
+  {
+    "raw": "455e29d8c4be733270eb7373a69fb2d235ded82c72077845e2a18f4fe2d3cda3",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0011",
+    "steps": 5
+  },
+  {
+    "raw": "457d9f67326886fe923e771c16bc1d326c90d9d6e33f69d488e8c7af9c057577",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205005",
+    "steps": 5
+  },
+  {
+    "raw": "46106d4020fd48d1d1b36e75aaf4e5fef58c46536fd9e2f0a710d924c168e24e",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0014",
+    "steps": 7
+  },
+  {
+    "raw": "46f206a396d34c6599b6a764b3db1528e83be9148224baed07e303ed0ac1047d",
+    "suite": "Terminal-Bench",
+    "task": "caffe-cifar-10",
+    "steps": 19
+  },
+  {
+    "raw": "47717429f40fef45a236c2e3b19b7bdcc53bbd49c89430d6afce8662a1d29c7b",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0011",
+    "steps": 5
+  },
+  {
+    "raw": "490a231fd4e1cec3f88c1e1eaddcd05ac33911444a42c1c3068fee76a7624d92",
+    "suite": "AppWorld",
+    "task": "aa8502b_3",
+    "steps": 16
+  },
+  {
+    "raw": "4aeabdb189d1188d0886e0cfc4839ae810d3a459df236b2125c2d0474b9e86c6",
+    "suite": "Terminal-Bench",
+    "task": "compile-compcert",
+    "steps": 0
+  },
+  {
+    "raw": "4bdcb7a620d6adb17abca38e5d0d889a64faaf7833ddfb9bf495be74a7345734",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0009",
+    "steps": 5
+  },
+  {
+    "raw": "4d946e340f8701e76a9f74ab9fd605561e3fa951529c67ad4c88c9f0f4c2c575",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0013",
+    "steps": 5
+  },
+  {
+    "raw": "4e649acc12e9b09839e01888ad6995ba63f32fc0f3b87eb0d208c718690a7e44",
+    "suite": "AppWorld",
+    "task": "7d7fbf6_1",
+    "steps": 12
+  },
+  {
+    "raw": "4face28a3d40454389bb2f0809b0e0daa840ea065ccb8f9832e79776050ebf4c",
+    "suite": "Terminal-Bench",
+    "task": "cobol-modernization",
+    "steps": 21
+  },
+  {
+    "raw": "529d04be827c77af3797f40f86757f00742589c08b869bde9195116b0750db3c",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205001",
+    "steps": 5
+  },
+  {
+    "raw": "534f07e733aa0fb48dc964f4e7ac2e88fe73dc0d90312212aa5cda31f0d0d920",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205014",
+    "steps": 5
+  },
+  {
+    "raw": "54d431d60b59649688cde7d89dcc40144ebe0bc474b966521d10731a9b5fd172",
+    "suite": "AppWorld",
+    "task": "771d8fc_1",
+    "steps": 10
+  },
+  {
+    "raw": "55d5aa753e2f75611d52252be0a0d95167742998eb172718640d90493cfed7e5",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0014",
+    "steps": 30
+  },
+  {
+    "raw": "560ade9561ece23aa8db858153d622798ca7dab505c6d6de686649e2784bcc81",
+    "suite": "Terminal-Bench",
+    "task": "polyglot-c-py",
+    "steps": 19
+  },
+  {
+    "raw": "5747c6bf10ec7d83aa80832936a283b6290576f75adaf4ee05cea9bccfcc5114",
+    "suite": "Terminal-Bench",
+    "task": "code-from-image",
+    "steps": 20
+  },
+  {
+    "raw": "59069a89a36fda38a17e4a4b471d8f4b94ec7150c540e8874c0b535e9a9b60ff",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206011",
+    "steps": 5
+  },
+  {
+    "raw": "596809e2b31a943eddc93858dbd02e7423081ff263f2d8d40632639be6a1d588",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0010",
+    "steps": 5
+  },
+  {
+    "raw": "59b2a41c241a69cfbdceda40b55b7902e826ebf325028c683a98768276b0b6f2",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0015",
+    "steps": 30
+  },
+  {
+    "raw": "5a2bac303f066a15a22b04fd789a6b899f53ee0491194a7f594c6242a9fcf0f3",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0002",
+    "steps": 30
+  },
+  {
+    "raw": "5c475d9995bf0be2f1da8c88431eee029a6bcdbb0737b5980955f6bf8e023458",
+    "suite": "Terminal-Bench",
+    "task": "build-pmars",
+    "steps": 20
+  },
+  {
+    "raw": "5f8f37a952dbffe25c4f00097857a7cdc94e9a8d4e749cc1f2bcf01cc84a4c3a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0012",
+    "steps": 5
+  },
+  {
+    "raw": "605d6e34aaa10340de231e09893ecf4a482409852ffe79ff9c96b9130d1fd01d",
+    "suite": "Terminal-Bench",
+    "task": "code-from-image",
+    "steps": 20
+  },
+  {
+    "raw": "60d7efa3455b22fab9132f9e7954077e91b62ecaa065a99a4f201f4ec602d888",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0009",
+    "steps": 7
+  },
+  {
+    "raw": "60e53d969559da6420f6e808f34299d253d4381eb22a6ffa0540d094e68af3d2",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0017",
+    "steps": 30
+  },
+  {
+    "raw": "63474242d69708d4c0ac26a262487b3b311ba0c4c452158b79564e6c1879a323",
+    "suite": "AppWorld",
+    "task": "07b42fd_1",
+    "steps": 11
+  },
+  {
+    "raw": "63c38e6630e60b420a2f18079eddfcbb850b961f9f021af41a4d06d69a09f028",
+    "suite": "AppWorld",
+    "task": "ce359b5_3",
+    "steps": 18
+  },
+  {
+    "raw": "63c669cb23de05d5979628f88a170261629f27af8632a2585735bc3f75fe5812",
+    "suite": "AppWorld",
+    "task": "29caf6f_2",
+    "steps": 12
+  },
+  {
+    "raw": "6415525b411c4c6645a0e4f8c90e117169a7dab64242959dd0e374a63fc8ca92",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0015",
+    "steps": 30
+  },
+  {
+    "raw": "646d6364d522f2a323304ef8cc966d7ffd72a4f77577c9319058f1f04a7f545f",
+    "suite": "AppWorld",
+    "task": "34d9492_1",
+    "steps": 12
+  },
+  {
+    "raw": "657f133a692ebe1d6baf2b6e726dd9d4872427bce98846b9d3b59d5bc7af8fd6",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0006",
+    "steps": 7
+  },
+  {
+    "raw": "6581fdaec8dcb3ad477c8d5cff61cc01e0f0eedb032f69760420c3bac080b3ea",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206002",
+    "steps": 5
+  },
+  {
+    "raw": "65d12d24c8ab9ac9e2285c3c1c67bb4efb652c6b27c85b6d2343f297ca63a71c",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205012",
+    "steps": 5
+  },
+  {
+    "raw": "67094d2b33e5c95ea7aa6f2a2e04e29354a19166db2deb464317b062ec3f22ae",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206007",
+    "steps": 5
+  },
+  {
+    "raw": "677c8d125a5a6fa7febb7da2b07b04e8662ed33564988e56e354d4b81bc9f533",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0018",
+    "steps": 5
+  },
+  {
+    "raw": "67a13c538ed09dfd23afc02a9a248a37a2b2e8269ac113df42159d18f96db6d7",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0013",
+    "steps": 5
+  },
+  {
+    "raw": "67e2d19033e5db99e31515cd5c1367080c75e3adebba869ddf11dce0ce932b24",
+    "suite": "AppWorld",
+    "task": "d0b1f43_1",
+    "steps": 8
+  },
+  {
+    "raw": "6841e0f6f1dd12e5c5d0f8142bd04864a26a0f63aeced123e08f4b9df895223a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204003",
+    "steps": 5
+  },
+  {
+    "raw": "6864523b899b0932672dd36bc820b285a4e085d5c21c0d821b3726a796269914",
+    "suite": "AppWorld",
+    "task": "ce359b5_1",
+    "steps": 20
+  },
+  {
+    "raw": "691eeb1d22273250b946b94bbd93df502d5f58a17d8675549b55f0b27fd92977",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0017",
+    "steps": 5
+  },
+  {
+    "raw": "6a7ae9bdf2f33327b7e0ed6e447e048b88267960263fe9c54106e21a346c6a19",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206008",
+    "steps": 5
+  },
+  {
+    "raw": "6a8d906c386ce8b475687e746417a4618b62c06b4350ef564c65336699270671",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0011",
+    "steps": 30
+  },
+  {
+    "raw": "6c430ea3dd91eb1a7009e94de9de0f16fb18aca90e591693e5a08ebeb9c692bf",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205024",
+    "steps": 5
+  },
+  {
+    "raw": "6f4be252cb95fb1e76c70d6861d88dd9cd72524233e145f22e1759731782a5e2",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206006",
+    "steps": 5
+  },
+  {
+    "raw": "6fce3b3bc28b3e9ae297987ff69ec8e5b2c348211159848728b92343d503c01d",
+    "suite": "Terminal-Bench",
+    "task": "extract-moves-from-video",
+    "steps": 2
+  },
+  {
+    "raw": "6ff65a1a751a2b86f88272dcdb9d54215627e67fb8f0aa99af745fb255011344",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0015",
+    "steps": 7
+  },
+  {
+    "raw": "712c330904bcb6eb220ff5ed2741370abdd1ff6fa69aee321ffd9af29a89476e",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0001",
+    "steps": 5
+  },
+  {
+    "raw": "733b85c7359fefa88f8b7cac9f8ace61ab5e83058bf927961ecb3a8b222a4bcc",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0014",
+    "steps": 5
+  },
+  {
+    "raw": "7563553e592b42df11bc4c355b3e79823595856d49bbd415b03aec9d0f537a72",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205006",
+    "steps": 5
+  },
+  {
+    "raw": "7657f03e3087b99cd42eba213b99bf0a7cf89325a3b44fefe5bc7d3558854e3d",
+    "suite": "Terminal-Bench",
+    "task": "compile-compcert",
+    "steps": 0
+  },
+  {
+    "raw": "77b3a0c3514d021bf430fe5c79afd9279c10e95d77cd9818933510cc81df2100",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0010",
+    "steps": 5
+  },
+  {
+    "raw": "78c6feb578eccde274d2195f8078d23270e12dfdec53c4e0633cfe52b4b168db",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206001",
+    "steps": 5
+  },
+  {
+    "raw": "797e40741de2967b2cfcbee1416917e1d1743f43e59beea8599a21373b22d4bd",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0007",
+    "steps": 5
+  },
+  {
+    "raw": "79f3bf401022ba4ddb1a6741214aefd3d683a253330d2f851d4a01d814ac1d31",
+    "suite": "AppWorld",
+    "task": "7d7fbf6_2",
+    "steps": 15
+  },
+  {
+    "raw": "7a69605e95d9fb65ea95a717b11a7b6b672672b8e79276216415eb6d34cc8320",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0018",
+    "steps": 5
+  },
+  {
+    "raw": "7ccdf0193db7505a78e788e45fc2a80d380c2f85b64215a1e379ab98603ad793",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0012",
+    "steps": 5
+  },
+  {
+    "raw": "7d1bbdad0770fc45be4fa7c999d0dcda0d1bdd934297235cf75b7a4b121a8148",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0008",
+    "steps": 30
+  },
+  {
+    "raw": "7d1bee4d9503e0ae98fb60841ab5fe9d497be19e964be9e8df3274aa42c6a3c3",
+    "suite": "Terminal-Bench",
+    "task": "build-pmars",
+    "steps": 8
+  },
+  {
+    "raw": "7d278b7bac7f3a807ee39e8e732bf5a7b9aa08990fedcc8652b4d564e9cd6538",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0007",
+    "steps": 5
+  },
+  {
+    "raw": "7ed8fa09d330dbbca0aa82983ae2f6e5a862267f8a4c9fd3b25fff64ac18a0bc",
+    "suite": "Terminal-Bench",
+    "task": "large-scale-text-editing",
+    "steps": 19
+  },
+  {
+    "raw": "7efb8bdbda7d7adedadfceacb0e4990d8842f76f882fa2dc56f22614e4454ea5",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0001",
+    "steps": 5
+  },
+  {
+    "raw": "7f72cc47ff78f42a8a0e8d273e88833c2aa05870d736bfa0f30662a6ba8b1700",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0020",
+    "steps": 5
+  },
+  {
+    "raw": "7faa758435516169b32d75147e2e4ef2ced602d532a1958804b7a0d8b248f979",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0003",
+    "steps": 5
+  },
+  {
+    "raw": "8097df56b00b87b0bce98344bbefa4375261c3588269445c376cefbbcb8debf1",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206014",
+    "steps": 5
+  },
+  {
+    "raw": "80aed0cd96e521cbe720a5756a179616bdcdd4a198d10d859f9fff54913a2ab3",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0007",
+    "steps": 30
+  },
+  {
+    "raw": "8204a73ade3c89286fdee9721ec9263b9f41c3c7852ee5f67b83f2db72756f33",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0016",
+    "steps": 30
+  },
+  {
+    "raw": "820d0fb166b238da4d8faecbe40b953ae47bd7201eed6413a21e6fa99a46b868",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204007",
+    "steps": 5
+  },
+  {
+    "raw": "8249567f5aa432cccf506b029ecd16872270d567852c10c15cb1419b38e6ee3b",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0019",
+    "steps": 7
+  },
+  {
+    "raw": "83bad6660aaeb2b882ccff052b135f7823f0077f751f4cfe872ac42f45e6316f",
+    "suite": "Terminal-Bench",
+    "task": "compile-compcert",
+    "steps": 0
+  },
+  {
+    "raw": "85efb4384f3cddc5a459101cc6e5d5ba8e2c9a44a3208e173c35624b7fbdae99",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0008",
+    "steps": 5
+  },
+  {
+    "raw": "86218b09a05259951331d53d29b663ff39d671413792c7b70ed51d03bb092e79",
+    "suite": "Terminal-Bench",
+    "task": "caffe-cifar-10",
+    "steps": 0
+  },
+  {
+    "raw": "87be234111243179b588791e130472a00140231bfe40a5fecdf17e82ee1b4030",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0018",
+    "steps": 30
+  },
+  {
+    "raw": "883efe7367d0d124ffbb8f8dea142dcede3a56b3f0ea5486a1de416210d80126",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0009",
+    "steps": 1
+  },
+  {
+    "raw": "887b41e3e316ca4278312b7fec7d07386fef487ddb65db6c509ed1ebaea82b49",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0005",
+    "steps": 30
+  },
+  {
+    "raw": "88f80ff7832028cb31444fb19b241bee3ab62abdce17a0334e760402d14b76a6",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206003",
+    "steps": 5
+  },
+  {
+    "raw": "89fd525993a695540d4bfc3de5d98801aa064d82b7243d18d555b6af090f72b2",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0017",
+    "steps": 7
+  },
+  {
+    "raw": "8ac12569bccc7f67cbb6dc716da20aceb388dae2b3cd927d33df3b506a4d50cf",
+    "suite": "Terminal-Bench",
+    "task": "gcode-to-text",
+    "steps": 20
+  },
+  {
+    "raw": "8d13c920f896d7a4080d7a009bfceb8fc22834140e80a36678aaa55e6154c244",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0015",
+    "steps": 5
+  },
+  {
+    "raw": "8ef2c024c5a046b2818d431239a016ace89eeccd017cbd8c8395298491af0750",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205013",
+    "steps": 5
+  },
+  {
+    "raw": "8f588c7605685a75ec26fd1cdd2f511cf773e06e86477f3cf544c8527bc58a44",
+    "suite": "AppWorld",
+    "task": "cf6abd2_1",
+    "steps": 9
+  },
+  {
+    "raw": "90590df84a3e6347b576f6a312841bb074c841dbef5284d62c2616551a1ca6f1",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205017",
+    "steps": 5
+  },
+  {
+    "raw": "90c35500f56af9d5cbe66ec8a0eccb8b8e33332694c5b8b541c208ec2d6c7020",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206004",
+    "steps": 5
+  },
+  {
+    "raw": "9294de10a8d24ea30ee8a60db159afbfb284242ecd94cc8c8dd89b559c39696a",
+    "suite": "AppWorld",
+    "task": "aa8502b_1",
+    "steps": 13
+  },
+  {
+    "raw": "950f2d6e2e8e8e5c989818deab7d5017bd5911bb7f15de47a3827c12934c681a",
+    "suite": "Terminal-Bench",
+    "task": "chess-best-move",
+    "steps": 20
+  },
+  {
+    "raw": "959935140bb12cbf0744ff0223a4e2674ff016dc6df2a3ee9d2612f8c58bfdc0",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0010",
+    "steps": 5
+  },
+  {
+    "raw": "959aeb592752027c4064a930f082c54fe92c83e07826a752273bf19d60868484",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0007",
+    "steps": 5
+  },
+  {
+    "raw": "95a0902e11fe83fa55ec9f548271c77b7c2c358cd4c13705852fd8166ee32b34",
+    "suite": "AppWorld",
+    "task": "ce359b5_2",
+    "steps": 15
+  },
+  {
+    "raw": "986e77d0c0a0c5f3c2d771f856638b616c13f60788119b595f45ef55c774a97d",
+    "suite": "Terminal-Bench",
+    "task": "gcode-to-text",
+    "steps": 20
+  },
+  {
+    "raw": "989f5d4bf9d440906538f9a7667bc0d398fd5feba2b88c6e816ad2af882b7727",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0012",
+    "steps": 1
+  },
+  {
+    "raw": "98a239211cedd2a8eea80f3f473b91e6a4fa9697ef4b8330b5f18c29671f345c",
+    "suite": "AppWorld",
+    "task": "692c77d_3",
+    "steps": 17
+  },
+  {
+    "raw": "98c33e5fe596d43dee92a9498d7aaff6913501ee495b7cc162aa99c5149aaab7",
+    "suite": "Terminal-Bench",
+    "task": "compile-compcert",
+    "steps": 0
+  },
+  {
+    "raw": "99c4d7c9aaaefc906359fa95d052d09a082a0b8a22cdf764d2972fac842506db",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0010",
+    "steps": 30
+  },
+  {
+    "raw": "9bc2171ce4df60a148fbec9e000409ae42e2223563dcb7dce1d24e7be0a167ff",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0020",
+    "steps": 5
+  },
+  {
+    "raw": "9bfb97d636c31f59d34f089f4f591055b715ed7f344c4ff936ddd07f7585f68d",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0014",
+    "steps": 5
+  },
+  {
+    "raw": "9c07d922fa41331e06e2cbcd3e1c39cb206161673c872a3684b2f53d7cbf6c25",
+    "suite": "Terminal-Bench",
+    "task": "extract-moves-from-video",
+    "steps": 20
+  },
+  {
+    "raw": "9cdfecf7662ae0a42cabcbcc5eda71568b795433872ac31467fc4f4b295e8f64",
+    "suite": "Terminal-Bench",
+    "task": "gcode-to-text",
+    "steps": 20
+  },
+  {
+    "raw": "9dd6323fa37ccccd2817d149e6a56ecf92aa759e22d9c78b23c0605e1c9e6639",
+    "suite": "Terminal-Bench",
+    "task": "code-from-image",
+    "steps": 20
+  },
+  {
+    "raw": "9e7afe0bae000f14fb30d0f2f62fd44ccf0779143e237fa0ca73738e2f0b8e30",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0014",
+    "steps": 5
+  },
+  {
+    "raw": "9f531e3b27971c21eb29cd9e349999847712b4e1f858ea212f64a21fc0f8c9ef",
+    "suite": "AppWorld",
+    "task": "22cc237_1",
+    "steps": 20
+  },
+  {
+    "raw": "9faf57b48d09aac657765df23283cb17063970fe874e740ccbb82670582474f4",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0010",
+    "steps": 5
+  },
+  {
+    "raw": "a0546622fafbd198b14133116a65effc604f248d34ee43ddec82744917b6089b",
+    "suite": "AppWorld",
+    "task": "ccb4494_2",
+    "steps": 11
+  },
+  {
+    "raw": "a149a8eaf291f5600f9af1278735e8748bbb79942afae695ec4f25f601a06572",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0011",
+    "steps": 5
+  },
+  {
+    "raw": "a1e54772d5d5b2926fece1ccb37537e80b778f7e12551c1162c74b5f4b285caf",
+    "suite": "Terminal-Bench",
+    "task": "git-multibranch",
+    "steps": 20
+  },
+  {
+    "raw": "a2a434f6eccb3c3d0b3ddd2752171011948e651d647b8af42b20fef37b9a559d",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0003",
+    "steps": 5
+  },
+  {
+    "raw": "a2cbea53e8f48a69c84baa3d21112bbf494737f8fea38f89771ed66225a88c99",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0008",
+    "steps": 5
+  },
+  {
+    "raw": "a3853c89457fc4550de26d32e1034c6978198cc9ff6009ef1277f20228e1b756",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205007",
+    "steps": 5
+  },
+  {
+    "raw": "a48440058702777d1d4b8ad094bca134831803ed94755fc70bf24fc84aec03bc",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204002",
+    "steps": 5
+  },
+  {
+    "raw": "a5a23e2d7eb8db2e0a5eff26db32b2bc283ba156fe9443a04f6ce60e02e0b803",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0003",
+    "steps": 5
+  },
+  {
+    "raw": "a68ee4ba109e068880f30bb4bb4a751d86b6f0bcebfcd0a74ee9043af64823e2",
+    "suite": "AppWorld",
+    "task": "ce359b5_2",
+    "steps": 17
+  },
+  {
+    "raw": "a70bb74630c4fdd03aa6fcd49528e1621b04b09af40f7d21b8df585f583d1fa1",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204001",
+    "steps": 5
+  },
+  {
+    "raw": "a787b29ed4d99e964d9090d5fd9534c505082b646bdb0945fab850e929da749c",
+    "suite": "Terminal-Bench",
+    "task": "mteb-retrieve",
+    "steps": 17
+  },
+  {
+    "raw": "ab487c8229712ce1101a9307059eede29fc6d468ef8adef9725aa3e10e943cc9",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0001",
+    "steps": 5
+  },
+  {
+    "raw": "abf60478c7c544c4eb2d7b764030bb6593be7043d71b0fccd5799265c99d7612",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0013",
+    "steps": 7
+  },
+  {
+    "raw": "ac90b8f75b1a869a1b04b1d1b2a9c3578baf961d62a22f8726c3a94ba0a6d7d8",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205020",
+    "steps": 5
+  },
+  {
+    "raw": "aca07b8dc8c17543786dc5cb669f675bbfae830aa598157452a1e1998eade370",
+    "suite": "Terminal-Bench",
+    "task": "large-scale-text-editing",
+    "steps": 19
+  },
+  {
+    "raw": "aeb88795319fd76a552ffa8a7296ed0c5afd1fb94587454035ae34a8aaebcb08",
+    "suite": "Terminal-Bench",
+    "task": "cobol-modernization",
+    "steps": 21
+  },
+  {
+    "raw": "afccd841fb9ab6a892db701fde64d3dce16bf5f659072c0c12bfa0efc9c15241",
+    "suite": "Terminal-Bench",
+    "task": "extract-moves-from-video",
+    "steps": 2
+  },
+  {
+    "raw": "b038f318c035c04a87742e04c1c1a7264438142ce54265025edccef4b589f4a6",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0013",
+    "steps": 5
+  },
+  {
+    "raw": "b14f5fd0010fa6d26f4f48d397af2aee769270d3bcfb631f6e90158d7448fc95",
+    "suite": "Terminal-Bench",
+    "task": "extract-moves-from-video",
+    "steps": 0
+  },
+  {
+    "raw": "b1a25a0a8c7ee980022135622d82107891ec87a4609c8933977d2b2ee6e8807a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0012",
+    "steps": 5
+  },
+  {
+    "raw": "b1bede6bfe1ecc4377469221f66939360161a986daaefe5f2514299eaef22e93",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205015",
+    "steps": 5
+  },
+  {
+    "raw": "b33247cbb4af092f2380b353f0ffd1e3b5f5512a383d41ab970b358633e28846",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0007",
+    "steps": 7
+  },
+  {
+    "raw": "b34ba3166cd55ba567e0e11670db656d9a8098e849b5b26e5354ebc7d16852e6",
+    "suite": "AppWorld",
+    "task": "cf6abd2_2",
+    "steps": 11
+  },
+  {
+    "raw": "b548d1adc763f516f5ac454dee22db4e7a77c0cccaf8ab488c8b3ab22abc3bf2",
+    "suite": "AppWorld",
+    "task": "d0b1f43_3",
+    "steps": 16
+  },
+  {
+    "raw": "b76fb0017db50026f987c016803d9d10d7a516fb4e5870768de80a5f71106ce3",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205008",
+    "steps": 5
+  },
+  {
+    "raw": "b7a207d277480824cbf8e85619d00ffcb17c5378f30537c235507c2437da25e9",
+    "suite": "Terminal-Bench",
+    "task": "chess-best-move",
+    "steps": 20
+  },
+  {
+    "raw": "b96b8099ef6a3399d30b5f9111db7df7db3d51d7aaf443b2a736ca820800a838",
+    "suite": "Terminal-Bench",
+    "task": "adaptive-rejection-sampler",
+    "steps": 4
+  },
+  {
+    "raw": "b972c32eaf83bd9f83874b45275404b19ddb140bea91d99b8e8ac96f41a26962",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0020",
+    "steps": 1
+  },
+  {
+    "raw": "bb96640cb75175218fcf39c1b3be66469dbc4bc3d9bd4a43c17e395b24fde7ce",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0016",
+    "steps": 5
+  },
+  {
+    "raw": "bbedf8a8feeee9d9217e56a0a2d3835497986bf60dae86ffb1ffecda23ef4373",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0017",
+    "steps": 1
+  },
+  {
+    "raw": "bcf76276b332fde0884619dbecc3638b8f56b25af2e7786af10c726a7cde668e",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0009",
+    "steps": 30
+  },
+  {
+    "raw": "bcffeb1b8a76d70dfc3f55a3611c404c67261e3c2db52fe41d2a942acf9b31a4",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0011",
+    "steps": 5
+  },
+  {
+    "raw": "bd4023d24612aab9cc2eca1c813df383829d5921da5db91574764083dc8b79d3",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0020",
+    "steps": 5
+  },
+  {
+    "raw": "bd54bf4d8caa99f4731dbc422bbc84d2521a5d4b5d4be292dd3d9d22550cb1b2",
+    "suite": "Terminal-Bench",
+    "task": "financial-document-processor",
+    "steps": 20
+  },
+  {
+    "raw": "be38a662e223f8501685fc3278e9998f7e00f7ecd9127163874865b317ba7069",
+    "suite": "Terminal-Bench",
+    "task": "chess-best-move",
+    "steps": 20
+  },
+  {
+    "raw": "be666ab6eb3c60e3f3be0e841a1ced0f848fb1ac0a258fcd8cb11b0a2e5c2789",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205022",
+    "steps": 5
+  },
+  {
+    "raw": "c039b81ca912bac65ae2960ac27d4c29b7f875493b7ed016c5cd3ad395768c8f",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0019",
+    "steps": 30
+  },
+  {
+    "raw": "c0b380bebfd2d3f91c16d34a51359ab832ddc05adffcec97a31896b27ce801af",
+    "suite": "AppWorld",
+    "task": "d0b1f43_2",
+    "steps": 10
+  },
+  {
+    "raw": "c12a699afad14249a221073945910631dfd4fd4079dbe8edf4b73dfbafb2cf00",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0014",
+    "steps": 7
+  },
+  {
+    "raw": "c18774a50691cd9bf5da42de6b3d374aa0e77fbf2e73e4d36783d1a9c7e2a4d7",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0005",
+    "steps": 1
+  },
+  {
+    "raw": "c23a8bb8c8371bc10e142d4f2d2ff06cafa206140d7a01644d298b2fced7ace9",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0012",
+    "steps": 5
+  },
+  {
+    "raw": "c3e764c7b1e8cbe512ccfddc1f6031fe27878be37c0f647d11b5d72ca4b6a55a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0001",
+    "steps": 5
+  },
+  {
+    "raw": "c5e9a68a75fdecd7edd670742567a12bd03bd810acaa6f2fbb6bb700eaf3722f",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0009",
+    "steps": 5
+  },
+  {
+    "raw": "c80a06d1e77a836c05424ec68be87aeb0d6e5373bb7885584b9803bfc59dc826",
+    "suite": "AppWorld",
+    "task": "692c77d_3",
+    "steps": 16
+  },
+  {
+    "raw": "c8c49e31df29ae588797c418840029deebbbabb5cf04ed6b45c15be86763684a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0010",
+    "steps": 5
+  },
+  {
+    "raw": "caba6ada716bd8eb347c88dcd1fdd35022fcd06c16914cf1f05bc92f64e22d8e",
+    "suite": "Terminal-Bench",
+    "task": "gpt2-codegolf",
+    "steps": 20
+  },
+  {
+    "raw": "cb653ac7fa305bb5158f2993dfa0200b6d6c569d867a37c0eda6baedea60ee30",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0010",
+    "steps": 1
+  },
+  {
+    "raw": "cfccc0e2ade8f8bade3240ebcf854312145fd42493bdb9c3b991f593c0122e07",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0012",
+    "steps": 30
+  },
+  {
+    "raw": "d1b2696c6a25cd83e4423bbacc75c2b9c5f678f6d294a4efe0bec40f37cf460e",
+    "suite": "AppWorld",
+    "task": "2a163ab_1",
+    "steps": 8
+  },
+  {
+    "raw": "d29c37440f3e3281b5dc2d23f8e4f39b03dd6586ebeb6df5c970dfd617948b91",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204012",
+    "steps": 5
+  },
+  {
+    "raw": "d3a318c19fe243e001f8c81f9f9427979c188b229678c9d40d53d3c52b638b47",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205009",
+    "steps": 5
+  },
+  {
+    "raw": "d428a4787b65859d42eeb45c1d911fb0f799b7a9c967c214b48bc93ff0923dda",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0018",
+    "steps": 5
+  },
+  {
+    "raw": "d635f33cda0b683ed413d1b9bdfa1c80073e04bdf57b66e0d4aff991e9b5d316",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204006",
+    "steps": 5
+  },
+  {
+    "raw": "d666507a4cea9dc6264d129208ccb07103431d455d6464879d59e9f92f2b97dd",
+    "suite": "AppWorld",
+    "task": "22cc237_2",
+    "steps": 20
+  },
+  {
+    "raw": "d6a54c0fbadbf3665015449cb13b78f0f70f26bdea324d277a4c0bd0b68aceee",
+    "suite": "AppWorld",
+    "task": "afc0fce_2",
+    "steps": 4
+  },
+  {
+    "raw": "d6cdc77545ba208dd3299dab062154c1503f721e6334c617fa4764d89d5c6708",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206023",
+    "steps": 5
+  },
+  {
+    "raw": "d906b52a6fc98a445b40a80f7ea92700ecfcbabe26d38b27dae62cd8b56b8b86",
+    "suite": "AppWorld",
+    "task": "ccb4494_3",
+    "steps": 17
+  },
+  {
+    "raw": "dc13a872ac072b33ea65bb2dfe72d5fcaef8660a623d3096eeabb4580af1c563",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0003",
+    "steps": 5
+  },
+  {
+    "raw": "dc3c86e2bde604ab6580b6f04b8b15de02bccf201a83a0c3a6b18ba23b34c9ee",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0013",
+    "steps": 30
+  },
+  {
+    "raw": "dc6d907ab573d99851512ac858c21316db0751e748b7c3cf42e172dd9ed2d72b",
+    "suite": "AppWorld",
+    "task": "29caf6f_2",
+    "steps": 15
+  },
+  {
+    "raw": "dd35dc08f128e43d7773d97281b4e6f9921cee7b92c5aabc2dbd77304cba3fa2",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-206010",
+    "steps": 5
+  },
+  {
+    "raw": "dd637ee586ea0bb0e455dcb94e3247b978076aeb6caca8ca788729e85a58bfa6",
+    "suite": "AppWorld",
+    "task": "afc0fce_2",
+    "steps": 13
+  },
+  {
+    "raw": "dda70eb3f3f4d3ee1763c8c6dc31ab322a2b7a15e3a137e2abee47930b355e60",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0018",
+    "steps": 5
+  },
+  {
+    "raw": "de146fe89e60c54190d2baa273712793adbbcf038bfd5923066f7caf4d38f102",
+    "suite": "Terminal-Bench",
+    "task": "financial-document-processor",
+    "steps": 20
+  },
+  {
+    "raw": "dfe05243a0f4d28161daabaf8ab781553eebccf697462c3dd7cc717c0c58418c",
+    "suite": "SelfImprove Text",
+    "task": "train-combat-d3-0016",
+    "steps": 7
+  },
+  {
+    "raw": "e1e037e3023d391d38ca36664472d43ff6f73651e5d0f5882c3be7e2802fe2d1",
+    "suite": "AppWorld",
+    "task": "afc0fce_2",
+    "steps": 6
+  },
+  {
+    "raw": "e2077a0b4da2a1503c9719118f4ab1ea4bfe2882b96379956bac8b5acd8ad8ed",
+    "suite": "AppWorld",
+    "task": "e85d92a_2",
+    "steps": 10
+  },
+  {
+    "raw": "e218d17e52a388f5addef32ef2a7483b5c08e60d76340d00d3ec2d094a2304a0",
+    "suite": "Terminal-Bench",
+    "task": "configure-git-webserver",
+    "steps": 19
+  },
+  {
+    "raw": "e27407147705a0ddfc1ba9507205a4eb7a14419956b2d29dcb5874148175064d",
+    "suite": "AppWorld",
+    "task": "29caf6f_2",
+    "steps": 13
+  },
+  {
+    "raw": "e3c2ccbf30b7f068a65fb2e22291c06b6ec00369994bf2ab018f04a4133f78c3",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0016",
+    "steps": 5
+  },
+  {
+    "raw": "e791dbd71d8c01fb80669c89a90948738aef456e619a0523dd16b2de39caabf7",
+    "suite": "AppWorld",
+    "task": "2a163ab_1",
+    "steps": 19
+  },
+  {
+    "raw": "e7c6c6fc17863e7989fd5f0ecfb1d8800affb7a790bd28135be0ed9a0907a256",
+    "suite": "Terminal-Bench",
+    "task": "polyglot-c-py",
+    "steps": 19
+  },
+  {
+    "raw": "e870c854bf3d734a46fc80d499e6af62d1403604cd345572cfd407e2261fabb8",
+    "suite": "AppWorld",
+    "task": "b7a9ee9_3",
+    "steps": 12
+  },
+  {
+    "raw": "e87632843a2d2c7b1dcc76914b8aef075cfe95964eba37164c3ddc43e4998a60",
+    "suite": "Terminal-Bench",
+    "task": "extract-moves-from-video",
+    "steps": 3
+  },
+  {
+    "raw": "eb22a16e275f8dd27dc3da99ee93461c20e6a627c44d1c24156c35b4c6f3be05",
+    "suite": "Terminal-Bench",
+    "task": "configure-git-webserver",
+    "steps": 5
+  },
+  {
+    "raw": "eb870c0801a1dd54914376d3e3408191cb6967d7e205c11e4c0e6f71c51c30b4",
+    "suite": "AppWorld",
+    "task": "c901732_1",
+    "steps": 15
+  },
+  {
+    "raw": "ec3197bb3b2edb4faa45b08398fa69ae72cbf039e99d9d54a690e4973d459ba3",
+    "suite": "SelfImprove Text",
+    "task": "train-farm-d3-0013",
+    "steps": 1
+  },
+  {
+    "raw": "ecac559fb877249814e9adc3f33ca3b4ca2887f417e01f8f2eb5b6c6c2243d6e",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-204008",
+    "steps": 5
+  },
+  {
+    "raw": "ece7514b3b807c4f0138dfaf25a5ea73c5877d5153663c0fdfe7b5b03a9e4ae4",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0017",
+    "steps": 5
+  },
+  {
+    "raw": "eea125b04f2c1dc4a9f8a135eee95a6462ed58730588f2aab42bb3c86d5a7d4f",
+    "suite": "Terminal-Bench",
+    "task": "configure-git-webserver",
+    "steps": 7
+  },
+  {
+    "raw": "ef0850d0f0925fc45f4829fb02a926d37ed319d63f92ea7383f9117d70c5c8f1",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0017",
+    "steps": 5
+  },
+  {
+    "raw": "efce97586efe4934cc302c0cec6883438154ad5ddacc7271dbd09a24f734e7da",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0012",
+    "steps": 5
+  },
+  {
+    "raw": "f163884e77db9b384eccb07fdd58bf58fa72161cb6f97e762cfd6e78f28c3e3f",
+    "suite": "AppWorld",
+    "task": "2a163ab_1",
+    "steps": 22
+  },
+  {
+    "raw": "f2f1ff0fe0d66f5921a290c47f1cab6fa1b42363cde5bf6394f27dc702aa444b",
+    "suite": "Terminal-Bench",
+    "task": "build-pmars",
+    "steps": 20
+  },
+  {
+    "raw": "f2fc66ba23232a5b71b5a20837033ce25f41c428693ed56a05e32ab232c0bdc3",
+    "suite": "Terminal-Bench",
+    "task": "llm-inference-batching-scheduler",
+    "steps": 21
+  },
+  {
+    "raw": "f33871cc158d88eac0ba75818c90bd7566069b93beeaba98b43657bbb8ac189c",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205003",
+    "steps": 5
+  },
+  {
+    "raw": "f3628fbb269d08b785a9aee7693f02762ce8fe5b029b4d2d3d866cea5b67f695",
+    "suite": "AppWorld",
+    "task": "29caf6f_3",
+    "steps": 13
+  },
+  {
+    "raw": "f4d40da62effcf5017c0bee80bf4593064df4f36ae075a94c79573c5777def7d",
+    "suite": "SelfImprove Text",
+    "task": "train-sweepmine-d3-0019",
+    "steps": 30
+  },
+  {
+    "raw": "f555633c56d37a4c8e050aa14d593f651e2ccedfebb8b925c65fe20b6f31db97",
+    "suite": "Terminal-Bench",
+    "task": "fix-ocaml-gc",
+    "steps": 20
+  },
+  {
+    "raw": "f61b4eb56258d17fee6de33bbeb7c38a90f690ef6eab2cbc1d25a91f6dff5bc1",
+    "suite": "AppWorld",
+    "task": "afc0fce_3",
+    "steps": 17
+  },
+  {
+    "raw": "f67de8d77ee8d0a8851b0c61a89d9f7e6ca9ff6e313e94ccb1cf12c8c82c3eeb",
+    "suite": "Terminal-Bench",
+    "task": "make-mips-interpreter",
+    "steps": 25
+  },
+  {
+    "raw": "f6cdb2eb4d5de501acb8114744d20e06904516016022d8a3ab19803f3d1be13a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0014",
+    "steps": 5
+  },
+  {
+    "raw": "f8326ed4f9f9d1969c2ebb9ae6335083a70fbf75333c54af732c9099f128af79",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0015",
+    "steps": 5
+  },
+  {
+    "raw": "f915b6a0eeb2624bee29733cd729083d766b0f72faf3ac469a7ff3d25a897209",
+    "suite": "AppWorld",
+    "task": "afc0fce_3",
+    "steps": 17
+  },
+  {
+    "raw": "f99101a94095b212b2bc63d0f556d1f2bf1a5b64342d62ac4a72f970cf9f951a",
+    "suite": "AppWorld",
+    "task": "07b42fd_1",
+    "steps": 13
+  },
+  {
+    "raw": "fa41aeb29afd8fde1180225a58f82d55d18419c9da410f564e908cdd6c7a36b9",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-205004",
+    "steps": 5
+  },
+  {
+    "raw": "fc455e2c1ba61f45d4bedfb18f6a1d57963bf805267009967e6a8485dca99f9d",
+    "suite": "Terminal-Bench",
+    "task": "build-pmars",
+    "steps": 5
+  },
+  {
+    "raw": "fd5c39716d0ce4360a9109a8b2f6f695526f242880f128e7a7d8e32e7fbcda1a",
+    "suite": "SelfImprove Text",
+    "task": "train-heros_journey-d3-0015",
+    "steps": 5
+  },
+  {
+    "raw": "fd9095220a57be9d345b2d55d5b6cca031d8c1fdca98e977b15554f83462f83f",
+    "suite": "Terminal-Bench",
+    "task": "build-pmars",
+    "steps": 5
+  },
+  {
+    "raw": "fe3bb078cc634c511d233ebdb7a6bafdccfb2a85c97ff15e3e7f543151ddabb0",
+    "suite": "Terminal-Bench",
+    "task": "mteb-retrieve",
+    "steps": 10
+  },
+  {
+    "raw": "feff0876c845d7ffc1c361e247569e394c029553abb2a513252e3a2b8e409842",
+    "suite": "Terminal-Bench",
+    "task": "git-multibranch",
+    "steps": 20
+  }
+]

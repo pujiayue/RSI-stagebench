@@ -1,0 +1,393 @@
+{
+  "raw": "9c07d922fa41331e06e2cbcd3e1c39cb206161673c872a3684b2f53d7cbf6c25",
+  "suite": "Terminal-Bench",
+  "task_id": "extract-moves-from-video",
+  "capture": "tools_observed",
+  "task_checksum": "605fb166c0af666150b184a6ca50f1ca1c2221a5b93e44efd21c7ea40d746d54",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {},
+      "observation": {}
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "which",
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "echo",
+          "ls",
+          "ls",
+          "python3",
+          "cat",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "not found"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls",
+          "head",
+          "echo",
+          "ls",
+          "echo",
+          "which"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls",
+          "echo",
+          "curl",
+          "head",
+          "echo",
+          "curl",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "curl",
+          "ls",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "no such file or directory",
+          "cannot open"
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "curl",
+          "tail",
+          "echo",
+          "curl"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "curl",
+          "echo",
+          "env",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "curl",
+          "echo",
+          "cat"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "curl",
+          "curl",
+          "curl"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "curl",
+          "echo",
+          "curl"
+        ]
+      },
+      "observation": {
+        "exit_code": 35,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "curl"
+        ]
+      },
+      "observation": {
+        "exit_code": -9,
+        "timed_out": true,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "timeout": 90,
+        "programs": [
+          "cd",
+          "curl"
+        ]
+      },
+      "observation": {
+        "exit_code": 28,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "timeout": 60,
+        "programs": [
+          "cd",
+          "curl",
+          "head",
+          "echo"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 14,
+      "tool": "shell",
+      "action": {
+        "timeout": 60,
+        "programs": [
+          "cd",
+          "curl",
+          "head",
+          "echo",
+          "echo",
+          "curl",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 16,
+      "turn": 15,
+      "tool": "shell",
+      "action": {
+        "timeout": 120,
+        "programs": [
+          "cd",
+          "curl"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 17,
+      "turn": 16,
+      "tool": "shell",
+      "action": {
+        "timeout": 60,
+        "programs": [
+          "cd",
+          "curl",
+          "grep",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false
+      }
+    },
+    {
+      "step": 18,
+      "turn": 17,
+      "tool": "shell",
+      "action": {
+        "timeout": 60,
+        "programs": [
+          "cd",
+          "curl",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 19,
+      "turn": 18,
+      "tool": "shell",
+      "action": {
+        "timeout": 60,
+        "programs": [
+          "cd",
+          "curl",
+          "grep",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 20,
+      "turn": 19,
+      "tool": "shell",
+      "action": {
+        "timeout": 60,
+        "programs": [
+          "cd",
+          "curl",
+          "head",
+          "echo",
+          "curl",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

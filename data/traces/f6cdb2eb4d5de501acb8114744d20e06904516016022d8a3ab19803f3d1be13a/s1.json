@@ -1,0 +1,75 @@
+{
+  "raw": "f6cdb2eb4d5de501acb8114744d20e06904516016022d8a3ab19803f3d1be13a",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Expected to defeat Dorian_Duskwood at the tower; the defeat action was rejected for unmet requirements and the official verdict records success=false with score 0.",
+      "evidence": [
+        "step:35",
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The final action returned 'Cannot defeat Dorian_Duskwood yet. Requirements not met,' and the official verdict records zero score and unsuccessful status."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The preparation plan appears to overgeneralize and miscount the demonstrations' recipes, repeating effects and adding an unshown ritual before attempting the defeat.",
+      "evidence": [
+        "step:15",
+        "step:29",
+        "step:35"
+      ],
+      "primary": "PLAN",
+      "why": "The sequence includes more ritual/potion repetitions than the demonstrations require and introduces iron_oath, which appears in neither demonstration; exactly which addition invalidated the hidden prerequisites is not observable."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Invalid inference about the target's hidden preparation prerequisites produced an overcounted cumulative preparation set that did not satisfy Dorian_Duskwood's requirements.",
+      "evidence": [
+        "step:15",
+        "step:29",
+        "step:35"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "All tool invocations themselves executed successfully, but the resulting preparation state failed the prerequisite check; the exact attribute-to-recipe rule is hidden, so this mechanism is inferred rather than directly established."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Dorian_Duskwood remains undefeated and the task state is not the required success state.",
+      "evidence": [
+        "step:35",
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The terminal defeat attempt failed and the official verdict confirms the episode did not reach its goal, yielding no successful result."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve derivation of target-specific prerequisites and exact recipe counts from demonstrations, avoiding unsupported or duplicate preparation actions.",
+      "evidence": [
+        "step:15",
+        "step:29",
+        "step:35"
+      ],
+      "primary": "PLAN",
+      "why": "A more disciplined inference and cross-check of the demonstrated counts against the target's attributes would likely prevent the observed over-preparation and unmet prerequisistes."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 35,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

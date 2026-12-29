@@ -1,0 +1,344 @@
+{
+  "raw": "311bcc3183520afa40d3a399649471209549c10cc84f1b18c129e31766f81952",
+  "suite": "Terminal-Bench",
+  "task_id": "db-wal-recovery",
+  "capture": "tools_observed",
+  "task_checksum": "01f470c86f3a1f7ce4d91bdf0aaaa89fa96a4124ac48617990e2735b5291913a",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {},
+      "observation": {
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "xxd",
+          "head",
+          "echo",
+          "xxd",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 14,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 16,
+      "turn": 15,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 17,
+      "turn": 16,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 18,
+      "turn": 17,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 19,
+      "turn": 18,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 20,
+      "turn": 19,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "python3"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

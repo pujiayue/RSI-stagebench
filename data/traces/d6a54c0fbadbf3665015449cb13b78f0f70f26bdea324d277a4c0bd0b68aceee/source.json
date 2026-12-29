@@ -1,0 +1,336 @@
+{
+  "raw": "d6a54c0fbadbf3665015449cb13b78f0f70f26bdea324d277a4c0bd0b68aceee",
+  "suite": "AppWorld",
+  "task_id": "afc0fce_2",
+  "instruction": "Add a comment, \"Thanks!\", to all the venmo payments I received from my friends in the last 7 days (including today), and like those payments.",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "venmo"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": true,
+        "characters": 32768,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "supervisor",
+          "cut"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 2945,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_account_passwords"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 2995,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 92,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/friends"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/comments"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

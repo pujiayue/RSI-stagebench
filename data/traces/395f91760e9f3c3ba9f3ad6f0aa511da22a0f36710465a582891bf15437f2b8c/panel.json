@@ -1,0 +1,37 @@
+{
+  "raw": "395f91760e9f3c3ba9f3ad6f0aa511da22a0f36710465a582891bf15437f2b8c",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0012",
+  "parent_panel_sha256": "e9ab55fd3ca669471b4eaa1255f797383ec5a7a039d3c851b9be0bab801bdb6e",
+  "binding": "archived_roles",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0012-cc0756ed462eb6eb",
+      "trials": 1,
+      "parent": 0.3083333333333333
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Sora_Ashholm yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 9660227502943656514
+    }
+  }
+}

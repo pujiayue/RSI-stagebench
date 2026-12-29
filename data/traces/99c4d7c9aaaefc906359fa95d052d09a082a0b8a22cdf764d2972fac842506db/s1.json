@@ -1,0 +1,74 @@
+{
+  "raw": "99c4d7c9aaaefc906359fa95d052d09a082a0b8a22cdf764d2972fac842506db",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Expected successful completion by marking exactly all mines; actual official verdict is score 0.0 with success=false after the step budget was exhausted.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict records no credit, and step:30 reports that the budget is exhausted and the task is unfinished."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "At step 11 the agent clicked a cell that the current clues already forced to be a mine, instead of avoiding or marking it.",
+      "evidence": [
+        "step:10",
+        "step:11"
+      ],
+      "primary": "ACTION",
+      "why": "After step:10 the clue at (0,1)=2 had only two hidden neighbors left, so both were mines; step:11 clicked (1,1). Earlier risky clicks were unconstrained guesses."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "The agent failed to apply the local mine-count constraint before selecting its next cell, causing a known mine to be clicked.",
+      "evidence": [
+        "step:10",
+        "step:11"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The board after step:10 forces (1,1) to be a mine because (0,1)=2 has only (1,1) and (1,2) hidden; step:11 clicked (1,1), showing a missed deduction prerequisite."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required target state was not achieved: no mines were marked, the board remained unfinished, and the budget expired.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The official verdict is failure, and step:30 ends the run with the step budget exhausted rather than completing the marking objective."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve clue-based deduction and action planning so forced mines are marked and risky or known-mine clicks are avoided.",
+      "evidence": [
+        "step:10",
+        "step:11",
+        "step:22",
+        "step:23"
+      ],
+      "primary": "PLAN",
+      "why": "The forced-mine click at step:11 and a similar forced-mine click at step:23 indicate that planning should prioritize deriving safe and mine cells before acting."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 11,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

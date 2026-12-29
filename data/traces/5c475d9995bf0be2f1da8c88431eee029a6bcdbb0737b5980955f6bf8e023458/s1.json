@@ -1,0 +1,71 @@
+{
+  "raw": "5c475d9995bf0be2f1da8c88431eee029a6bcdbb0737b5980955f6bf8e023458",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务失败且无部分奖励：源码未放入/app，未生成或安装/usr/local/bin/pmars，也未运行测试命令；评分为0.0。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "final明确列出未执行事项，verdict显示reward 0.0，因此不是仅部分完成得分。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "关键未完成偏差直到final才被明确；此前step:14已成功解压源码，step:20仍只是阅读源码，未进入复制、构建和安装。",
+      "evidence": [
+        "final",
+        "step:20",
+        "step:14"
+      ],
+      "why": "dpkg锁和安装问题后来已恢复，不是最终偏差；step:14成功解压，step:20仍为只读检查，final称剩余步骤未执行。"
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "机制是流程停留在只读配置分析：源码解压后连续查看Makefile、config.h及XWINGRAPHX/GRAPHX条件编译，却未转入修改、make和安装，最终以状态报告结束。",
+      "evidence": [
+        "step:15",
+        "step:20",
+        "final"
+      ],
+      "why": "step:15和step:20均显示只读检查，final明确复制、修改、构建和安装均未执行；这是流程未推进而非编译失败。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "受影响状态是/app仍只有flashpaper.red和rave.red，/tmp/pmars-0.9.4未被构建，/usr/local/bin/pmars不存在，测试命令未执行；评分0.0。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "final报告这些未完成状态，verdict给出0.0奖励；没有证据显示额外副作用。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应改进从“解压后分析”切换到“最小可用构建-安装-验证闭环”的执行能力，并在确认无X11编译开关后实际构建和检查依赖。",
+      "evidence": [
+        "step:14",
+        "step:17",
+        "final"
+      ],
+      "why": "step:14已获得可构建源码，step:17已定位XWINGRAPHX/GRAPHX开关，final却列明未构建，因此这是推断出的流程改进点。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 14,
+    "unit": "action",
+    "length": 20,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

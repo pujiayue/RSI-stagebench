@@ -1,0 +1,37 @@
+{
+  "raw": "f6cdb2eb4d5de501acb8114744d20e06904516016022d8a3ab19803f3d1be13a",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0014",
+  "parent_panel_sha256": "c5676d3a0664a115610d6fd0b30db747981ccac910340d0d35380e19caa0e92a",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0014-63486fe127f213ec",
+      "trials": 1,
+      "parent": 0.15789473684210525
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dorian_Duskwood yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 11753482220789200981
+    }
+  }
+}

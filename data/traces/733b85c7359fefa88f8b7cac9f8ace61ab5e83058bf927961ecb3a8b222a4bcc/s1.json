@@ -1,0 +1,76 @@
+{
+  "raw": "733b85c7359fefa88f8b7cac9f8ace61ab5e83058bf927961ecb3a8b222a4bcc",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Expected the suite's defeat objectives to be completed; only two episodes succeeded, three ended with unmet requirements, and the official verdict reports success false with nonzero raw_score 0.2579.",
+      "evidence": [
+        "verdict",
+        "step:36",
+        "step:70",
+        "step:159"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly records partial credit through raw_score while success is false; step:70 shows one completed objective and steps 36 and 159 show failed defeat attempts."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest relevant deviation appears in pre-execution planning: the agent chose an incorrect buff regimen and counts before attempting the final defeat.",
+      "evidence": [
+        "step:12",
+        "step:36"
+      ],
+      "primary": "PLAN",
+      "why": "Both demonstrated alchemist-rank examples use thunder_essence twice, but the first episode continues through five uses before later failing with 'Requirements not met.' The hidden prerequisites are not shown, so the exact planned omission or excess is inferred."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent overgeneralized demonstrated action repetitions and did not preserve the specific prerequisite patterns, leaving the target undefeatable.",
+      "evidence": [
+        "step:12",
+        "step:36"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Step:12 is the third thunder_essence use despite both alchemist demonstrations showing two, and step:36 is rejected for unmet requirements. Because requirement rules are hidden, the exact mapping from counts to failure is inferred rather than directly observed."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Three required targets were never defeated, although two other episodes completed successfully, leaving the overall suite incomplete.",
+      "evidence": [
+        "verdict",
+        "step:36",
+        "step:104",
+        "step:159"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict has success false, and the defeat actions for Dorian_Duskwood, Brynn_Ironbrook, and Edith_Ironbrook all failed with unmet requirements."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of prerequisite combinations and exact repeated-action counts from demonstrations before committing the final action sequence.",
+      "evidence": [
+        "step:12",
+        "step:36"
+      ],
+      "primary": "PLAN",
+      "why": "Repeatedly substituting a uniform count for distinct demonstrated counts is consistent with the prerequisite failures; this is a planning-reasoning target inferred from the trace rather than an explicit verdict instruction."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 36,
+    "unit": "interaction",
+    "length": 159,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

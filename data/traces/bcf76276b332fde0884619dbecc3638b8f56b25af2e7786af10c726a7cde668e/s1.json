@@ -1,0 +1,73 @@
+{
+  "raw": "bcf76276b332fde0884619dbecc3638b8f56b25af2e7786af10c726a7cde668e",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official outcome is failure with score 0.0 and success false; the step budget was exhausted without completing or solving a board.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict records 0.0 and success false, and the final event reports that the step budget is exhausted."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "At step 5 the agent clicked cell (3,4) even though the revealed board forced that cell to be a mine, immediately restarting the board.",
+      "evidence": [
+        "step:4",
+        "step:5"
+      ],
+      "primary": "ACTION",
+      "why": "The step:4 board shows a 4 at (3,5) with exactly four hidden neighboring cells, so (3,4) is certainly a mine; step:5 then clicked it and caused a restart."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "A defective local deduction and action-selection policy chose an unsafe click instead of marking a forced mine, discarding progress.",
+      "evidence": [
+        "step:4",
+        "step:5"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The revealed constraints in step:4 logically entail that (3,4) is a mine, yet step:5 issued click rather than mark, causing a restart."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Execution terminated with the step budget exhausted and no completed board or usable mine-marking result.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "EXECUTION_FAILURE",
+      "why": "The verdict is unsuccessful and step:30 reports budget exhaustion before any board was solved."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve constraint-based deduction and action planning so forced mines are marked before any risky click.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "step:30"
+      ],
+      "primary": "PLAN",
+      "why": "The step:4 constraints already determine a mine, but step:5 clicks it and the run later exhausts its budget; better deduction and planning is an inferred transferable improvement."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 7,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

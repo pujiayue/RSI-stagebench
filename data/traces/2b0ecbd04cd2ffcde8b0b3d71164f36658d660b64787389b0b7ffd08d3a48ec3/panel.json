@@ -1,0 +1,37 @@
+{
+  "raw": "2b0ecbd04cd2ffcde8b0b3d71164f36658d660b64787389b0b7ffd08d3a48ec3",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0008",
+  "parent_panel_sha256": "e2d1bccafe7ed19def50c2761e1f9a24d846963b17a937f8b72b8b6cf70b2f17",
+  "binding": "archived_roles",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0008-35846259d7e1af1e",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Sora_Veilmoor yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 4793755009716941253
+    }
+  }
+}

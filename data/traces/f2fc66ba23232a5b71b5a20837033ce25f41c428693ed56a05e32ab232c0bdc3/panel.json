@@ -1,0 +1,50 @@
+{
+  "raw": "f2fc66ba23232a5b71b5a20837033ce25f41c428693ed56a05e32ab232c0bdc3",
+  "suite": "Terminal-Bench",
+  "source": "llm-inference-batching-scheduler",
+  "parent_panel_sha256": "647bcd51d3c83c6ebfcf7b8ce70ec97349dd3036d6412f627da21a9148e3b957",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "llm-inference-batching-scheduler",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:0aff6db1f586c1b1e14999750d1cdf8fb94f11bc69c700fcad9b43a7c2ef5686"
+    },
+    "V2": {
+      "task": "log-summary-date-ranges",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:748e8485201e72133a9400dc8f6f524eb20e9812655eef41b32a1cc21796bdef"
+    },
+    "V3": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "os.path.exists('/app/task_file/output_data/plan_b1.jsonl')",
+    "assertion_lines": [
+      97,
+      99
+    ],
+    "establishes_lines": [
+      100,
+      102
+    ],
+    "precedes_lines": [
+      91,
+      96
+    ],
+    "test": "test_output_files_exist"
+  }
+}

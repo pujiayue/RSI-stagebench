@@ -1,0 +1,505 @@
+{
+  "raw": "79f3bf401022ba4ddb1a6741214aefd3d683a253330d2f851d4a01d814ac1d31",
+  "suite": "AppWorld",
+  "task_id": "7d7fbf6_2",
+  "instruction": "The \"~/photos/\" directory in my file system has photo files organized in sub-directories for each vacation spot. Compress them and save them in \"~/photos/vacations/<vacation_spot>.tar\" for each vacation spot, and then delete all vacation spot sub-directories. Here, <vacation_spot> is the name of the vacation spot as it appears in the sub-directory name.",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "metadata",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1046,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "other"
+      },
+      "observation": {
+        "exit_code": 2,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 247,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "file_system"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 23166,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 746,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions",
+          "supervisor.show_account_passwords",
+          "supervisor.show_profile"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 3713,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 366,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 336,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login",
+          "file_system.show_directory"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 2433,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login",
+          "file_system.show_directory",
+          "supervisor.show_active_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 433,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login",
+          "file_system.show_directory",
+          "supervisor.show_active_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 755,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login",
+          "file_system.compress_directory"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 492,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login",
+          "file_system.show_directory"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 316,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login",
+          "file_system.decompress_file",
+          "file_system.show_directory"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 766,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "file_system.login",
+          "file_system.delete_directory",
+          "file_system.show_directory"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 355,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 14,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 92,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/profile"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/active_task"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/directory/compress"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/directory/compress"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/directory/compress"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/directory/compress"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/file/decompress"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "file_system/masked_route/masked_route"
+    },
+    {
+      "verb": "delete",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "get",
+      "route": "file_system/directory"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "metadata",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 5,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 6,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 7,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 8,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 9,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 10,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 11,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 12,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 13,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 14,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

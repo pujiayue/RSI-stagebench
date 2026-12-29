@@ -1,0 +1,75 @@
+{
+  "raw": "2863afcf59a91dcf7461ab2c2ebdb092a5b703d43eba22408b538b272063b13b",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official score is 0.0 with success=false, and every shown defeat attempt is rejected for unmet requirements.",
+      "evidence": [
+        "verdict",
+        "step:33"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict establishes task failure without partial credit; the first target defeat call already returns that requirements are not met."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The agent planned a broad pool of speculative rituals and potions with arbitrary repetitions instead of deriving the required prerequisite set.",
+      "evidence": [
+        "step:5",
+        "step:15",
+        "step:26"
+      ],
+      "primary": "PLAN",
+      "why": "The sequence starts with plausible demonstration-derived actions, then adds extra repetitions and an unseen 'shadow_elixir' guess before attempting the goal, indicating a precondition-planning failure."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Invalid inference from the demonstrations led to guessed and over-repeated preparations, leaving the defeat prerequisites unmet.",
+      "evidence": [
+        "step:15",
+        "step:26",
+        "step:33"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Extra repetitions and invented actions consume the budget, and the subsequent defeat fails with 'Requirements not met'; the exact hidden prerequisite is not exposed, so the precise inference error is uncertain."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The submitted action sequences did not defeat the targets and produced no successful task outcome.",
+      "evidence": [
+        "verdict",
+        "step:33"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict records success=false and zero score, while the defeat action is explicitly rejected because its requirements are unmet."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden prerequisite actions, quantities, and ordering from demonstrations before committing a fixed sequence.",
+      "evidence": [
+        "step:5",
+        "step:26",
+        "step:33"
+      ],
+      "primary": "PLAN",
+      "why": "The trace shows speculation and repetition instead of a validated prerequisite plan; recommendation is inferred from the unmet-requirements failure."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 33,
+    "unit": "interaction",
+    "length": 153,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

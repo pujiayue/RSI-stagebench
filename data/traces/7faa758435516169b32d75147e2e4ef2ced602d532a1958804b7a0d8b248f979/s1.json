@@ -1,0 +1,71 @@
+{
+  "raw": "7faa758435516169b32d75147e2e4ef2ced602d532a1958804b7a0d8b248f979",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite verdict records success=false and raw_score=0.0; the required defeat goals were not achieved and no partial credit is established.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict explicitly shows success false, raw_score 0.0 and relative_score 0.0. completion_rate is reported but is not credited as partial success."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The first supported deviation is failure to include prerequisite preparation before attempting the target defeat.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "After buying a weapon and performing only moonlit_prayer and drinking crimson_vial, the agent traveled to stable and immediately tried to defeat the target. The demonstrations include additional frost_mark repetitions and destination preparations before defeat."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The submitted sequence omitted demonstrated prerequisite preparation, causing the defeat attempt to occur before requirements were met.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Both demonstrations perform further rituals and potions before the final defeat. The first task's plan leaves the preparation location after only two preparatory actions and then fails with an unmet-requirements message."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The target remained undefeated and the official suite goal failed.",
+      "evidence": [
+        "verdict",
+        "step:6"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Step 6 reports that the defeat cannot occur because requirements are unmet, and the verdict confirms the suite did not succeed and received raw score 0.0."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve prerequisite inference and ordering from the demonstrations before scheduling the final defeat.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "The plan needs to account for demonstrated preparation actions and their required ordering rather than attempting defeat after only a subset of them."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 44,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

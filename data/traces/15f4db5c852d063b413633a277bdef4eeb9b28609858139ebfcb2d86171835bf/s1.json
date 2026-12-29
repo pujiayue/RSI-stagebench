@@ -1,0 +1,80 @@
+{
+  "raw": "15f4db5c852d063b413633a277bdef4eeb9b28609858139ebfcb2d86171835bf",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial credit only: raw_score 0.2 and success false, with one suite episode succeeding while several defeat attempts failed.",
+      "evidence": [
+        "verdict",
+        "step:27",
+        "step:13",
+        "step:72"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly shows success false but nonzero raw_score 0.2; step:27 achieved a goal while step:13 and step:72 failed, confirming partial rather than full or zero success."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported relevant weakness is prerequisite planning: clean-syntax episodes reached the defeat action without satisfying the target's hidden requirements.",
+      "evidence": [
+        "step:43",
+        "step:58",
+        "step:71",
+        "step:72"
+      ],
+      "primary": "PLAN",
+      "why": "Clean defeat attempts failed with unmet requirements, and in some episodes defeat immediately followed travel with no intervening preparation. The exact missing prerequisite is not exposed, so this is inferred as a pre-execution ordering/completeness problem."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Invalid inference of the hidden prerequisites from the demonstrations left required buff or ritual steps missing or misordered in submitted sequences.",
+      "evidence": [
+        "step:43",
+        "step:58",
+        "step:72"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "These defeat commands use valid single target names yet report that requirements are unmet, while step:27 shows the environment can complete an equivalent sequence. The truncated demonstrations prevent naming the precise omitted requirement."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state is incomplete because most suite targets remained undefeated and the official success flag is false.",
+      "evidence": [
+        "verdict",
+        "step:43",
+        "step:58",
+        "step:72"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict gives raw_score 0.2 and success false, and three later defeat attempts explicitly failed their prerequisite checks."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve pre-execution inference of hidden prerequisites and their ordering from demonstrations before committing the one-shot action sequence.",
+      "evidence": [
+        "step:43",
+        "step:58",
+        "step:72"
+      ],
+      "primary": "PLAN",
+      "why": "Failures occur at prerequisite-gated defeat after otherwise valid actions, so stronger prerequisite reasoning and completeness checking is the transferable target; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "tool",
+    "depth": "early",
+    "root": 1,
+    "unit": "interaction",
+    "length": 72,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

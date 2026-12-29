@@ -1,0 +1,79 @@
+{
+  "raw": "dda70eb3f3f4d3ee1763c8c6dc31ab322a2b7a15e3a137e2abee47930b355e60",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official aggregated verdict is failure with nonzero partial credit, reflecting some completed episodes and several unmet enemies.",
+      "evidence": [
+        "verdict",
+        "step:26",
+        "step:60",
+        "step:91"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports success=false but a positive raw_score and status ok, while observed responses include both MAIN GOAL ACHIEVED and requirements-not-met failures."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in planning the prerequisite buff combination for the first failing episode, not in request interpretation or action syntax.",
+      "evidence": [
+        "step:61",
+        "step:63",
+        "step:91"
+      ],
+      "primary": "PLAN",
+      "why": "The Sora episode begins with a planned sequence of valid rituals, purchases, and drinks, then reaches defeat with requirements not met; the exact missing prerequisite is not observable."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent's planned buff sequence failed to establish all hidden defeat prerequisites, likely by hedging with many actions rather than inferring the required recipe.",
+      "evidence": [
+        "step:91",
+        "step:120",
+        "step:160"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Three long sequences end with 'Requirements not met', which supports a missing-prerequisite planning defect, though the environment does not reveal which specific prerequisite was absent."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Required targets remained undefeated in multiple episodes, leaving the overall task incomplete despite partial success.",
+      "evidence": [
+        "verdict",
+        "step:91",
+        "step:120",
+        "step:160"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict is unsuccessful, and the responses explicitly show that Sora_Crestfall, Petra_Duskwood, and Hadwin_Ironbrook could not yet be defeated."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of exact prerequisite recipes from demonstrations and plan a focused action sequence instead of indiscriminately stacking buffs.",
+      "evidence": [
+        "step:91",
+        "step:120",
+        "step:160"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated unmet requirements after lengthy buff sequences suggest misplaced planning effort; the precise hidden mapping should be inferred more carefully."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 91,
+    "unit": "interaction",
+    "length": 160,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

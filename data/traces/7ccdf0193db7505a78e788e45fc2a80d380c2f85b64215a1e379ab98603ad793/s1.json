@@ -1,0 +1,74 @@
+{
+  "raw": "7ccdf0193db7505a78e788e45fc2a80d380c2f85b64215a1e379ab98603ad793",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The task expected the specified enemy to be defeated, but the official verdict establishes failure with no verified partial credit.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success=false, raw_score=0.0, and relative_score=0.0. The nonzero completion_rate does not explicitly award partial credit."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in formulating the pre-execution plan: the submitted prerequisite sequence was insufficient for the defeat action to succeed.",
+      "evidence": [
+        "step:5",
+        "step:10",
+        "step:15"
+      ],
+      "primary": "PLAN",
+      "why": "All planned actions through travel succeeded, but the planned defeat at step:15 was rejected because requirements were unmet, indicating a prerequisite-planning omission rather than a malformed call."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "An invalid inference about the demonstration-derived prerequisite recipe left the target's requirements unsatisfied before the defeat attempt.",
+      "evidence": [
+        "step:5",
+        "step:10",
+        "step:15"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The plan used five ember_rite and four dawn_chant actions without the stone_vigil segment seen repeatedly in the demonstrations, and step:15 then reported unmet requirements. The exact attribute-based recipe is hidden, so the specific missing prerequisite cannot be proven."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting game state did not achieve the requested defeat, leaving the objective unresolved.",
+      "evidence": [
+        "step:15",
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The defeat action returned that the enemy could not yet be defeated, and the official verdict records overall success=false with zero score."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference and completeness checking of hidden prerequisites from demonstrations before sequencing the final actions.",
+      "evidence": [
+        "step:5",
+        "step:10",
+        "step:15"
+      ],
+      "primary": "PLAN",
+      "why": "The process produced syntactically valid actions but an incomplete prerequisite plan, so better demonstration-based prerequisite reasoning would be transferable; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 15,
+    "unit": "interaction",
+    "length": 73,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

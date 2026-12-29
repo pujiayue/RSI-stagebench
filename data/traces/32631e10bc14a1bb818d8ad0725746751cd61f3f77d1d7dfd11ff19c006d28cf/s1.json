@@ -1,0 +1,74 @@
+{
+  "raw": "32631e10bc14a1bb818d8ad0725746751cd61f3f77d1d7dfd11ff19c006d28cf",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务失败：目标是在预算内对同一棋盘准确标记全部雷且不标安全格，实际未完成；step:30 因步数耗尽终止，最终得分0.0、success=false，无部分奖励。",
+      "evidence": [
+        "verdict",
+        "step:30",
+        "step:28"
+      ],
+      "why": "verdict 显示 raw_score=0.0、relative_score=0.0、success=false；step:30 明确提示预算耗尽，此前 step:28 已出现第9次重开。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可确认的偏离是 step:2 对已揭开的 (0,1) 重复点击，未获新信息但消耗一步；首个直接触发重开的致命偏离是 step:4 点击 (1,6) 命中雷。",
+      "evidence": [
+        "step:2",
+        "step:4"
+      ],
+      "why": "step:2 前后棋盘相同且 success=false，属于未立即致命的无效动作；step:4 的环境事件为 restart、restart_count=1，表明首次命中雷。"
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "策略只反复执行 click 而未使用 mark/unmark 标记确定雷，持续在仍为 '?' 的边界格上点击并多次命中雷，导致棋盘被重置；重复点击已揭开格又额外消耗步数，最终耗尽预算。",
+      "evidence": [
+        "step:2",
+        "step:4",
+        "step:28",
+        "step:30"
+      ],
+      "why": "已提供动作均为 click；step:2 是无信息重复点击，step:4 与 step:28 多次触发 restart 且 restart_count 增至9，step:30 剩余步数为0；该行动模式直接解释反复重置和预算耗尽。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "多次命中雷使棋盘回到全 '?' 并丢失已揭示信息，restart_count 最终达到9；30步预算耗尽时仍未完成同一棋盘的雷标记，最终得分0.0、success=false。",
+      "evidence": [
+        "step:4",
+        "step:28",
+        "step:30",
+        "verdict"
+      ],
+      "why": "step:4 和 step:28 的 restart 事件重置棋盘并递增重开次数；step:30 的 remaining_steps 为0；verdict 给出0.0且success=false。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升基于数字约束的雷格推理与行动选择能力：先依据已揭示数字确定雷并用 mark 标记，避免对未确定边界格盲点，同时避免重复点击已揭开格并控制步数预算。",
+      "evidence": [
+        "step:2",
+        "step:4",
+        "step:28",
+        "step:30"
+      ],
+      "why": "重复无效点击和多次雷击重开直接消耗预算（step:2、step:4、step:28、step:30）；因此约束推理后标记、减少无效动作是可迁移的改进建议，非已观察策略。"
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 4,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

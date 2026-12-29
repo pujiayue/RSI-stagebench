@@ -1,0 +1,69 @@
+{
+  "raw": "657f133a692ebe1d6baf2b6e726dd9d4872427bce98846b9d3b59d5bc7af8fd6",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official run failed to defeat the Boss, but the verdict records verified partial credit from the earlier enemies.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict has success=false yet raw_score=15 and a nonzero relative_score; step:7 shows the Boss won with player HP at 0."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The first supported deviation is the Boss-stage turn plan, which stopped after six turns while the Boss remained alive.",
+      "evidence": [
+        "step:7"
+      ],
+      "primary": "PLAN",
+      "why": "The submitted Boss action ends at turn 6, and execution later shows turns with no plays and an undefeated Boss; prior stages completed successfully."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The combat sequence was not planned through a lethal turn, leaving later turns unplayed and allowing the Boss to kill the player.",
+      "evidence": [
+        "step:7"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Step:7 shows the action ending at turn 6, then later turns with zero energy spent and empty plays while the Boss survived and the player fell to 0 HP. This supports premature sequence planning rather than a tool or environment fault."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The run ended in the wrong terminal state: the Boss survived, the player reached 0 HP, and only the 15-point enemy-defeat score was obtained.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict reports success=false and raw_score=15, while step:7 reports won=false, enemy alive, and player HP at 0."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Add a completeness check confirming that the planned sequence actually reduces enemy HP to zero by its last listed turn, and extend the plan otherwise.",
+      "evidence": [
+        "step:7"
+      ],
+      "primary": "VALIDATION",
+      "why": "The submitted plan ended before the Boss became lethal, and the missed turns led directly to defeat; a final lethal-completeness check is an inferred improvement."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 7,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

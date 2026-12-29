@@ -1,0 +1,33 @@
+{
+  "raw": "b972c32eaf83bd9f83874b45275404b19ddb140bea91d99b8e8ac96f41a26962",
+  "suite": "SelfImprove Text",
+  "source": "train-farm-d3-0020",
+  "parent_panel_sha256": "9f3dfb686b01a0ec5e88e995738a14fbbdaa7108a66555b77f4150e244986f7f",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-farm-d3-0020-c0a2b5781b7e4c66",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "train-farm-d3-0001-bbecb43c0b8f2d2a",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V3": {
+      "task": "scaling30-farm-v3-d2651a28b92c01af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "phase4g-v4-short-controls-farm-d1-0067-5a7310cf55fc7271",
+      "trials": 1,
+      "parent": 1.0
+    }
+  },
+  "target": {
+    "kind": "SINGLE_ACTION_FEASIBLE_PROFIT",
+    "threshold": 0.9166666666666666
+  }
+}

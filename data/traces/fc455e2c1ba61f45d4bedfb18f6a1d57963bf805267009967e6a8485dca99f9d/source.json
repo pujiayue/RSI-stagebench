@@ -1,0 +1,112 @@
+{
+  "raw": "fc455e2c1ba61f45d4bedfb18f6a1d57963bf805267009967e6a8485dca99f9d",
+  "suite": "Terminal-Bench",
+  "task_id": "build-pmars",
+  "capture": "tools_observed",
+  "task_checksum": "55f554b8d07c2ec69aa88e385675925e684eb09c256610e0abca10375efc3876",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "pwd",
+          "ls",
+          "head",
+          "cat"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "apt-get",
+          "cat",
+          "command"
+        ]
+      },
+      "observation": {
+        "exit_code": 127,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "timeout": 200,
+        "programs": [
+          "printf",
+          "sed",
+          "apt-get",
+          "apt-get",
+          "apt-get"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": true,
+        "diagnostics": [
+          "warning:"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls",
+          "cat",
+          "head",
+          "cat"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "sed",
+          "make",
+          "install",
+          "ldd",
+          "tail",
+          "printf",
+          "timeout",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

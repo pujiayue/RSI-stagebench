@@ -1,0 +1,82 @@
+{
+  "raw": "3e1c17604ef1bfb40a9310e6d72a744042539fce9f87845027af7c9b87c8991d",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict reports success=false with raw_score 0.2: four target defeats failed and one succeeded, so only partial credit was obtained.",
+      "evidence": [
+        "verdict",
+        "step:17",
+        "step:31",
+        "step:74"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly gives a nonzero score of 0.2 rather than full success, and the trace contains failed defeat attempts followed by one confirmed success."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported problem is in planning the prerequisite recipe before execution rather than in target selection or action syntax.",
+      "evidence": [
+        "step:5",
+        "step:9",
+        "step:13",
+        "step:17"
+      ],
+      "primary": "PLAN",
+      "why": "The agent executed a multi-action preparation sequence and then immediately attempted defeat, which was rejected for unmet requirements; this points to an incorrectly composed prerequisite plan, although the exact missing prerequisite is not observable."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The planned preparation sequences omitted or mis-specified hidden defeat prerequisites, causing repeated 'Requirements not met' failures.",
+      "evidence": [
+        "step:17",
+        "step:31",
+        "step:43",
+        "step:59"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Across four episodes, the agent completed many accepted preparatory actions yet each defeat was rejected for unmet requirements; this supports an invalid prerequisite inference, but the trace does not reveal which specific prerequisite was wrong."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state was wrong in four episodes because the targeted enemies remained undefeated, leaving overall success false and score 0.2.",
+      "evidence": [
+        "verdict",
+        "step:17",
+        "step:31",
+        "step:43"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The environment explicitly rejected multiple defeat attempts with 'Requirements not met', and the official verdict confirms that the suite did not fully succeed."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of target-specific prerequisites and verify the planned preparation counts and ordering against the demonstrations before submitting the sequence.",
+      "evidence": [
+        "step:17",
+        "step:31",
+        "step:43",
+        "step:74"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated prerequisite failures, contrasted with one successful preparation, suggest that more reliable plan construction and completeness checking would transfer better than changing action syntax or tool usage."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 74,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

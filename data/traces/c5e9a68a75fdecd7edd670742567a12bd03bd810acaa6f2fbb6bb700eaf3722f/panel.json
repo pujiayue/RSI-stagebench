@@ -1,0 +1,37 @@
+{
+  "raw": "c5e9a68a75fdecd7edd670742567a12bd03bd810acaa6f2fbb6bb700eaf3722f",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0009",
+  "parent_panel_sha256": "12ed86921ce7899b859115c78424ef3e639e84913dd9337d25b2e6d547759465",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0009-7803c827b2bc2098",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.19047619047619047
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Ruvan_Saltmere yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 1282047503779863824
+    }
+  }
+}

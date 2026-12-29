@@ -1,0 +1,73 @@
+{
+  "raw": "1c1c3499ff1d13620b5fb703b66fcf7b7345b544d1487445b94915bf77be9bd6",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records an unsuccessful suite with raw score 0.0 and no verified partial credit; the defeat objectives were not achieved.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success=false and raw_score=0.0, so the task failed without established partial success."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "After drinking thunder_essence once, the plan prematurely left the preparation location and attempted to defeat Torin, omitting repeated prerequisites implied by the demonstrations.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "The trace shows one drink, immediate travel, and then a requirements-not-met defeat; the demonstrations suggest repeated buffs, although the exact hidden counts are not exposed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The supported mechanism is a missing-prerequisite planning error: the target was engaged before the buffs and rituals had been accumulated sufficiently.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The defeat fails for unmet requirements immediately after leaving preparation, and a similar one-pass pattern recurs later; the precise requirements remain inferred."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state leaves the intended enemy undefeated and the official suite unsuccessful.",
+      "evidence": [
+        "verdict",
+        "step:6"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Step 6 explicitly reports that Torin cannot yet be defeated, and the verdict records success=false."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning of hidden buff and ritual prerequisites, including required repetition and sufficient preparation before traveling to or attacking the target.",
+      "evidence": [
+        "step:5",
+        "step:6",
+        "step:28"
+      ],
+      "primary": "PLAN",
+      "why": "Early defeat failures after minimal preparation indicate missing-prerequisite planning; this transferable recommendation is inferred from the contrast with the demonstrations."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 28,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

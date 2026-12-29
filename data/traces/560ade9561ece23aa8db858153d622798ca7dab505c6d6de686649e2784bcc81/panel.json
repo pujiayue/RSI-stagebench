@@ -1,0 +1,50 @@
+{
+  "raw": "560ade9561ece23aa8db858153d622798ca7dab505c6d6de686649e2784bcc81",
+  "suite": "Terminal-Bench",
+  "source": "polyglot-c-py",
+  "parent_panel_sha256": "184a396127ccc2adee450bf157d5eccbb531fe9125e49fd7bb0700c854c103e3",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "polyglot-c-py",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:e1956576c394084e01441646e27f54bf0a246d83b764d9d14b04273e00302f07"
+    },
+    "V2": {
+      "task": "polyglot-rust-c",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:42e1c101034156ab6a0cbefc63ee654ab7fccb668e1580a090abba89244f6a93"
+    },
+    "V3": {
+      "task": "reshard-c4-data",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:a1ea118e6dbb44200cb77c4de3dc38023bf80387b0e781512c2d615189ad2562"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "polyglot_files == ['main.py.c']",
+    "assertion_lines": [
+      18,
+      20
+    ],
+    "establishes_lines": [
+      21,
+      46
+    ],
+    "precedes_lines": [
+      10,
+      17
+    ],
+    "test": "test_fibonacci_polyglot"
+  }
+}

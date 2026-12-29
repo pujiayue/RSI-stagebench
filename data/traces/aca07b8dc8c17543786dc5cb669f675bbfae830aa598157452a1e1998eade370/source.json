@@ -1,0 +1,434 @@
+{
+  "raw": "aca07b8dc8c17543786dc5cb669f675bbfae830aa598157452a1e1998eade370",
+  "suite": "Terminal-Bench",
+  "task_id": "large-scale-text-editing",
+  "capture": "tools_observed",
+  "task_checksum": "c7e5e082f251c7c83d53f7b645d97ab3152cc5fffe42d88ff9cce5c62c35ce16",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "ls",
+          "head",
+          "echo",
+          "head",
+          "echo",
+          "wc"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "echo",
+          "tail",
+          "echo",
+          "tail"
+        ]
+      },
+      "observation": {
+        "exit_code": 2,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "syntax error",
+          "error:"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "head",
+          "head",
+          "echo",
+          "tail",
+          "echo",
+          "tail"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "grep",
+          "grep",
+          "awk",
+          "head",
+          "grep",
+          "grep",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "awk",
+          "cmp",
+          "echo",
+          "tail",
+          "xxd",
+          "tail",
+          "tail",
+          "xxd",
+          "tail"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "cp",
+          "echo",
+          "head",
+          "cmp",
+          "echo"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "not found"
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cp",
+          "vim",
+          "echo",
+          "echo",
+          "head",
+          "cmp",
+          "echo"
+        ]
+      },
+      "observation": {
+        "exit_code": -9,
+        "timed_out": true,
+        "truncated": false
+      }
+    },
+    {
+      "step": 8,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "not found"
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 14,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 15,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 16,
+      "turn": 16,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 17,
+      "turn": 17,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 18,
+      "turn": 18,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 19,
+      "turn": 19,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cd",
+          "cat",
+          "head",
+          "vim",
+          "echo",
+          "echo",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

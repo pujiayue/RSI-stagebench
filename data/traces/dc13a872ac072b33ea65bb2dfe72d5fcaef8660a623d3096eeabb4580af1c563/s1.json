@@ -1,0 +1,75 @@
+{
+  "raw": "dc13a872ac072b33ea65bb2dfe72d5fcaef8660a623d3096eeabb4580af1c563",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite verdict is success=false with raw_score=0.0; the submitted sequences did not defeat their targets and earned no verified partial credit.",
+      "evidence": [
+        "verdict",
+        "step:36",
+        "step:162"
+      ],
+      "primary": "FAIL",
+      "why": "The final verdict records zero reward, and the first and last defeat attempts returned that the target's requirements were not met."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "After matching the demonstrated opening through step 4, the plan first diverges at step 5 by beginning target-phase consumable use before traveling to the target location.",
+      "evidence": [
+        "step:5",
+        "step:22"
+      ],
+      "primary": "PLAN",
+      "why": "The demonstrations place target-specific consumables after travel, whereas step 5 uses strength_brew at the armory and travel to the stable is delayed until step 22."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent overgeneralized the demonstrations into a catch-all sequence with misplaced and excessive repetitions instead of deriving the specific prerequisite ordering and counts, leaving the defeat requirements unmet.",
+      "evidence": [
+        "step:5",
+        "step:22",
+        "step:36"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Actions are valid individually, but target-phase effects are front-loaded, repeated many times, and interspersed differently from the demonstrations before the final rejection at step 36."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state leaves the target undefeated after a rejected final action, so the requested goal is not achieved.",
+      "evidence": [
+        "verdict",
+        "step:36"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The defeat action reports that requirements are still not met, and the verdict confirms failure with zero score."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Infer and enforce the demonstrated prerequisite order, locations, and repeat counts before submitting the one-shot sequence, rather than adding broad extra buffs to cover uncertainty.",
+      "evidence": [
+        "step:5",
+        "step:22",
+        "step:36"
+      ],
+      "primary": "PLAN",
+      "why": "The sequence succeeds mechanically but fails the goal because its preparation plan is unfocused; better prerequisite planning is the transferable remedy."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 162,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

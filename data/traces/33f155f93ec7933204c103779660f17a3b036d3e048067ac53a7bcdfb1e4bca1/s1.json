@@ -1,0 +1,71 @@
+{
+  "raw": "33f155f93ec7933204c103779660f17a3b036d3e048067ac53a7bcdfb1e4bca1",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict reports the plan executed successfully but scored only 0.333 relative credit (profit 200 vs reference 600) and did not meet full success.",
+      "evidence": [
+        "verdict",
+        "step:1"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly provides a partial relative score while marking full success false, establishing partial credit rather than complete failure."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "Earliest supported deviation is in planning how to allocate available money and farmland across the 16-day horizon.",
+      "evidence": [
+        "step:1"
+      ],
+      "primary": "PLAN",
+      "why": "The submitted plan uses only 2 then 3 farmland plots for kale despite 16 available plots and 200 initial money, leaving most resources idle; this resource-allocation choice occurs before execution."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The plan's crop and investment reasoning is severely suboptimal, choosing low-volume kale and underusing capital and farmland instead of exploiting higher-return crop schedules.",
+      "evidence": [
+        "step:1",
+        "verdict"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The plan produces only 200 profit against a 600 reference, and its sparse planting schedule does not follow from an API, state, or format error; the poor economic result supports a planning-logic deficiency."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered plan produced a suboptimal economic result: simulated profit 200 instead of the 600 reference profit.",
+      "evidence": [
+        "verdict",
+        "step:1"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict and environment response directly show profit 200 and relative score 0.333, so the resulting plan outcome is economically wrong relative to the maximization goal."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning and reasoning about capital allocation, farmland utilization, crop profitability, and multi-cycle scheduling before emitting the plan.",
+      "evidence": [
+        "step:1",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The observed plan leaves most farmland and available funds unused and earns far below the reference; better strategic planning is the transferable improvement."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 1,
+    "unit": "interaction",
+    "length": 1,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

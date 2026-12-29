@@ -1,0 +1,73 @@
+{
+  "raw": "6581fdaec8dcb3ad477c8d5cff61cc01e0f0eedb032f69760420c3bac080b3ea",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial credit: raw_score is 0.375 with success=false, and the trace includes both completed and failed defeat tasks.",
+      "evidence": [
+        "verdict",
+        "step:19",
+        "step:35"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports a nonzero partial score while full success is false; later defeat attempts also show both success and unmet-requirement failures."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest evidenced deficiency is insufficient planning of prerequisites before attempting defeat, rather than an invalid action invocation.",
+      "evidence": [
+        "step:19"
+      ],
+      "primary": "PLAN",
+      "why": "The defeat action is recognized but rejected because requirements are not met, indicating a missing precondition; the exact omitted prerequisite cannot be identified from the trace."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The planned preparation sequence did not satisfy the game's hidden defeat requirements, reflecting an invalid inference about the necessary prerequisites.",
+      "evidence": [
+        "step:19"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The rejection concerns unmet requirements after otherwise accepted actions, not an unknown target or malformed call. The trace does not reveal which specific count or preparation was missing."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Several target enemies remained undefeated because their final defeat attempts failed for unmet requirements, although some other targets were completed.",
+      "evidence": [
+        "verdict",
+        "step:19",
+        "step:70",
+        "step:87"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict marks overall failure, and three explicitly observed defeat attempts return 'Requirements not met', leaving those goals incomplete."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference and planning of all required preparations and counts before scheduling a defeat action.",
+      "evidence": [
+        "step:19",
+        "step:70"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated unmet-requirement failures point to weak prerequisite planning; improving completeness checks on the plan is the transferable target, though the exact required recipe is not observable."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 87,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

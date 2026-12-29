@@ -1,0 +1,50 @@
+{
+  "raw": "1d00f6c3ec5eff735146a07378bd54fa22631c939080f51e6d88d5e9f7f452bb",
+  "suite": "Terminal-Bench",
+  "source": "caffe-cifar-10",
+  "parent_panel_sha256": "ff157ec9024d57ac685b8360ea173bd3aa86baef405c2a23a76a5858aedfd473",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "caffe-cifar-10",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:c6f2e6e3130e72a7838ab5c78c59305018646725ee965baebbd66a40342a3177"
+    },
+    "V2": {
+      "task": "pytorch-model-cli",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:2d19236650cc866ba441762e3d89edfa452756e0e4833cfdb984257d50b446e7"
+    },
+    "V3": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "model_path.exists()",
+    "assertion_lines": [
+      31,
+      31
+    ],
+    "establishes_lines": [
+      32,
+      42
+    ],
+    "precedes_lines": [
+      27,
+      30
+    ],
+    "test": "test_cifar10_model_exists"
+  }
+}

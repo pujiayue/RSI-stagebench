@@ -1,0 +1,50 @@
+{
+  "raw": "7d1bee4d9503e0ae98fb60841ab5fe9d497be19e964be9e8df3274aa42c6a3c3",
+  "suite": "Terminal-Bench",
+  "source": "build-pmars",
+  "parent_panel_sha256": "eb5f6a65db3ffdd363245447e46a76ae9be184784cdbe8bdec978625b6ec6e06",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "build-pmars",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:7b5bae6c1dea946c16c088a0f254182013f7040298420d0021612fe1b1a2e5ee"
+    },
+    "V2": {
+      "task": "db-wal-recovery",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:0ff6d2977f94533d8a7a0cdc5a16efd42cb3ccfeb2f5684cdc8db0836b43b9e3"
+    },
+    "V3": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "binary.exists()",
+    "assertion_lines": [
+      24,
+      24
+    ],
+    "establishes_lines": [
+      25,
+      48
+    ],
+    "precedes_lines": [
+      19,
+      23
+    ],
+    "test": "test_pmars_works"
+  }
+}

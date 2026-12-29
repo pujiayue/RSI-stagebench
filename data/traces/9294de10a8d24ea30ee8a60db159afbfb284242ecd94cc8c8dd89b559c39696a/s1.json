@@ -1,0 +1,76 @@
+{
+  "raw": "9294de10a8d24ea30ee8a60db159afbfb284242ecd94cc8c8dd89b559c39696a",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official evaluator marked partial success: 3 of 4 checks passed, 1 failed, reward 0; expected full completion was not certified.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports partial_success=true with failed=1, passed=3, total=4, and success=false."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The visible deviation is in final delivery: the completion answer misclassifies [person] as newly followed even though retrieved state showed he was already followed.",
+      "evidence": [
+        "step:11",
+        "step:12",
+        "step:13"
+      ],
+      "primary": "REPORT",
+      "why": "Steps 11 and 12 show [person] already present and excluded from the follow set, whereas step 13 lists him under newly followed and omits him from already followed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The final completion report confused persisted follow state, treating an already-followed artist as newly followed.",
+      "evidence": [
+        "step:11",
+        "step:12",
+        "step:13"
+      ],
+      "primary": "STATE_MEMORY",
+      "why": "The agent retrieved and re-verified that [person] was already followed, then contradicted that state in its completion answer. The exact failed verifier check is not shown, so the link to the official failure is inferred."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The official verdict records a failed check and no full success, while the Spotify following state appears to contain all 20 target artists and the delivered completion answer is factually inaccurate.",
+      "evidence": [
+        "verdict",
+        "step:12",
+        "step:13"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Step 12 shows all target artist IDs in the following list, but step 13 contains an incorrect new/already classification, and the verdict confirms only 3 of 4 checks passed with reward 0."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Validate the final completion text against the latest retrieved state before submitting it.",
+      "evidence": [
+        "step:12",
+        "step:13"
+      ],
+      "primary": "VALIDATION",
+      "why": "Comparing the submitted answer with the just-retrieved following list would have detected the contradictory classification."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "state",
+    "depth": "late",
+    "root": 13,
+    "unit": "action",
+    "length": 13,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

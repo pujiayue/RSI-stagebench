@@ -1,0 +1,78 @@
+{
+  "raw": "7563553e592b42df11bc4c355b3e79823595856d49bbd415b03aec9d0f537a72",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records raw_score 0.2 with success=false, and one of five episodes explicitly reached MAIN GOAL, establishing partial credit.",
+      "evidence": [
+        "verdict",
+        "step:92"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict is not a complete failure because it gives nonzero raw_score, while step:92 confirms one successful target defeat; the other episodes failed."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in planning the required preparation set and counts before execution; individual actions succeed but the final defeat prerequisite checks fail.",
+      "evidence": [
+        "step:38",
+        "step:74",
+        "step:150"
+      ],
+      "primary": "PLAN",
+      "why": "These defeat attempts are the first observed failures after long sequences of successful preparation actions, indicating that the planned prerequisites were incomplete or mis-sized; the exact first wrong planned item is not directly observable."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred an invalid preparation recipe from the demonstrations, producing sequences that did not satisfy the target's hidden defeat requirements.",
+      "evidence": [
+        "step:38",
+        "step:74",
+        "step:150",
+        "step:92"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Repeated failures occur only at the defeat action with 'Requirements not met' despite successful potion and ritual executions, while another sequence succeeded; this supports incorrect prerequisite inference rather than an action-API or environment failure, though the exact requirement mismatch is not shown."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Four of five submitted sequences produced the wrong resulting state, leaving their targets undefeated after defeat attempts were rejected.",
+      "evidence": [
+        "verdict",
+        "step:38",
+        "step:74",
+        "step:150"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The official verdict records failure and the defeat checks explicitly report unmet requirements, so those goals were not achieved despite execution finishing."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve pre-execution planning of attribute-dependent ritual and potion prerequisites and exact counts before committing the action budget.",
+      "evidence": [
+        "step:38",
+        "step:74",
+        "step:150"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated pattern is successful individual preparation actions followed by rejected defeat checks, suggesting that better requirement inference and prerequisite planning would transfer."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 38,
+    "unit": "interaction",
+    "length": 150,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "raw": "7563553e592b42df11bc4c355b3e79823595856d49bbd415b03aec9d0f537a72",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205006",
+  "parent_panel_sha256": "def6c03ad5f0cffc083d2b95826f94b4dc81223144eb9fcad79c925df6fbc2fb",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205006-99081634c6ff237d",
+      "trials": 1,
+      "parent": 0.18
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.38181818181818183
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dorian_Thornfield yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 13680426702798952821
+    }
+  }
+}

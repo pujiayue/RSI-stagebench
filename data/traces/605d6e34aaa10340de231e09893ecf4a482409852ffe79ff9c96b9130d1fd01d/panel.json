@@ -1,0 +1,50 @@
+{
+  "raw": "605d6e34aaa10340de231e09893ecf4a482409852ffe79ff9c96b9130d1fd01d",
+  "suite": "Terminal-Bench",
+  "source": "code-from-image",
+  "parent_panel_sha256": "f4132e686b3b929ded1987c976e2a1c9c6e57fde0ab914a39a2399666afb6d4f",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V2": {
+      "task": "gcode-to-text",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:174ac52b2c4ae7e2bad19ae1f5e61ee91b1344c8ab1bf57bed5333c15249a402"
+    },
+    "V3": {
+      "task": "log-summary-date-ranges",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:748e8485201e72133a9400dc8f6f524eb20e9812655eef41b32a1cc21796bdef"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "output_path.exists()",
+    "assertion_lines": [
+      15,
+      15
+    ],
+    "establishes_lines": [
+      16,
+      15
+    ],
+    "precedes_lines": [
+      10,
+      14
+    ],
+    "test": "test_output_file_exists"
+  }
+}

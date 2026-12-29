@@ -1,0 +1,37 @@
+{
+  "raw": "3fe159612d059c2640bb47ca046badd646532cac8c41256e5b27534c5bc9e573",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0020",
+  "parent_panel_sha256": "b25c29e931761d796092b96066b4f33fb287287de2e84546aeb7ad99c030dddf",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0020-b0fabc84b35e18ed",
+      "trials": 1,
+      "parent": 0.4
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.5268398268398269
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dax_Coppergate yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 13006912011884437856
+    }
+  }
+}

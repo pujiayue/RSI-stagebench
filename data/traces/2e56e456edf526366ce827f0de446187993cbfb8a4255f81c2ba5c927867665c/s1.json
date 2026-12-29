@@ -1,0 +1,75 @@
+{
+  "raw": "2e56e456edf526366ce827f0de446187993cbfb8a4255f81c2ba5c927867665c",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite verdict is failure: success is false and raw and relative scores are 0.0 despite a high completion rate; no target was defeated.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports status ok but success=false, raw_score 0.0 and relative_score 0.0, so no verified full success or partial credit was awarded."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported problem is prerequisite planning: after the shop baseline, the agent commits to guessed ritual and potion stacks rather than a complete target-specific requirement set.",
+      "evidence": [
+        "step:5",
+        "step:18",
+        "step:28"
+      ],
+      "primary": "PLAN",
+      "why": "Steps 5 onward allocate large repeated ritual and potion counts, including actions and quantities without a demonstrated basis, and the plan ends at step 28 with unmet requirements. The exact missing prerequisite is not exposed, so this is inferred from the planned sequence and outcome."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "Invalid inference about hidden defeat prerequisites produced plans missing required components, leading repeatedly to 'Requirements not met'.",
+      "evidence": [
+        "step:28",
+        "step:63",
+        "step:117"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Across different targets the executed plans terminate in unmet-requirement failures; both successful demonstrations include moonlit_prayer, while the submitted plans do not reproduce the shared demonstrated components. No log identifies one exact missing condition, so the mechanism is inferred."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The executed action sequences leave the targets undefeated, so the requested goal state is not produced even though execution itself completes.",
+      "evidence": [
+        "verdict",
+        "step:28",
+        "step:117"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Step 28 and step 117 explicitly report that defeat is impossible because requirements are not met, consistent with the verdict success=false and zero score."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of prerequisite action types and counts from demonstrations and target attributes before emitting a one-shot action sequence.",
+      "evidence": [
+        "step:5",
+        "step:28",
+        "step:117"
+      ],
+      "primary": "PLAN",
+      "why": "Better decomposition and prerequisite planning would allocate the limited action budget to all demonstrated mandatory categories instead of large guessed stacks; this improvement target is inferred from the recurring unmet-requirement failures."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 9,
+    "unit": "interaction",
+    "length": 117,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

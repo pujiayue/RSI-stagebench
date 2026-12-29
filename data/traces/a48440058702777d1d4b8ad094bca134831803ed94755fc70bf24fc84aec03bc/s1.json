@@ -1,0 +1,76 @@
+{
+  "raw": "a48440058702777d1d4b8ad094bca134831803ed94755fc70bf24fc84aec03bc",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict reports success:false but assigns a positive raw/relative score of about 0.368, establishing partial rather than full success.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly contains a positive score and success:false, so the run received partial credit but did not fully succeed."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in pre-execution planning: the submitted sequences under-prepare targets for defeat or guess the hidden prerequisites.",
+      "evidence": [
+        "step:13",
+        "step:20",
+        "step:67"
+      ],
+      "primary": "PLAN",
+      "why": "The first three target sequences reach a defeat attempt with requirements unmet; because the agent submits the whole sequence without observations, this reflects deficient planning of prerequisites rather than later adaptation. The exact hidden recipe is not established."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent drew invalid inferences about the hidden action/count requirements from the demonstrations, producing sequences that omit necessary prerequisites or use an ineffective guessed mix.",
+      "evidence": [
+        "step:13",
+        "step:20",
+        "step:67"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Repeated defeat attempts return 'Requirements not met' despite many preceding actions, while other submitted plans succeed. This supports a prerequisite-inference error, though the precise required recipe cannot be reconstructed from the archived observations."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Multiple required targets remained undefeated; although some tasks succeeded, the overall result was incomplete.",
+      "evidence": [
+        "verdict",
+        "step:13",
+        "step:20",
+        "step:67"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict reports unsuccessful overall completion, and process observations explicitly show several targets not defeated because requirements were unmet."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Systematically derive prerequisite types and counts from both demonstrations before committing to a one-shot sequence, and avoid attempting defeat until those prerequisites are plausibly satisfied.",
+      "evidence": [
+        "step:13",
+        "step:20",
+        "step:86"
+      ],
+      "primary": "PLAN",
+      "why": "Failed tasks attempted defeat after apparently insufficient planning, whereas another plan succeeded after extensive prerequisite actions. This is an inferred process improvement, not a claim about the exact hidden rule."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 13,
+    "unit": "interaction",
+    "length": 105,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

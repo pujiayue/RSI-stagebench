@@ -1,0 +1,79 @@
+{
+  "raw": "bb96640cb75175218fcf39c1b3be66469dbc4bc3d9bd4a43c17e395b24fde7ce",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The run failed the overall success flag but received a positive official raw score of 0.136.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports success=false, completion_rate=1.0, raw_score=0.136, and relative_score=0.136, establishing partial rather than full credit."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest meaningful deviation was incorrect planning of the prerequisite action mix before execution.",
+      "evidence": [
+        "step:59",
+        "step:93",
+        "step:115",
+        "step:157"
+      ],
+      "primary": "PLAN",
+      "why": "After one successful target, several fully executed action sequences ended in 'Requirements not met' defeat attempts, indicating that prerequisite preparation was planned incorrectly rather than that the actions failed to execute."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The planned preparations did not satisfy the targets' hidden combat prerequisites.",
+      "evidence": [
+        "step:59",
+        "step:93",
+        "step:115",
+        "step:157"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Repeated defeat attempts explicitly report unmet requirements even after many accepted preparation actions. The trace does not identify which specific prerequisite was missing, but it supports an invalid prerequisite-inference or planning mechanism."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered sequences left multiple targets undefeated and the overall task unsuccessful.",
+      "evidence": [
+        "verdict",
+        "step:59",
+        "step:93",
+        "step:157"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict marks success=false, and several defeat actions returned that requirements were not met, so the required game state was not produced."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference and planning of required preparations from demonstrations before attempting the defeat action.",
+      "evidence": [
+        "step:59",
+        "step:93",
+        "step:115",
+        "step:157"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated unmet-requirement outcomes point to prerequisite planning as the main transferable weakness; better validation is secondary because no feedback is available while planning."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 59,
+    "unit": "interaction",
+    "length": 157,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "raw": "ece7514b3b807c4f0138dfaf25a5ea73c5877d5153663c0fdfe7b5b03a9e4ae4",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0017",
+  "parent_panel_sha256": "d664007db672d608339f9908e3b3c1e635102adbc3d0850ccecbaa059e89c08f",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0017-09789da9b01255ff",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.38181818181818183
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Mira_Frostgate yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 13697623268326083646
+    }
+  }
+}

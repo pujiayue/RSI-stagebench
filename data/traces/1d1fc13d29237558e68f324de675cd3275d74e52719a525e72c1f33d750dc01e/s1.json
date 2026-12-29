@@ -1,0 +1,74 @@
+{
+  "raw": "1d1fc13d29237558e68f324de675cd3275d74e52719a525e72c1f33d750dc01e",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite verdict records failure: success is false and the score is 0.0, with two Hero's Journey episodes not reaching their goals and additional runtime/API timeout errors.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict explicitly reports status error, success false, raw_score 0.0, and that multiple episodes did not reach their goals."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in the pre-execution action plan, which did not satisfy the hidden prerequisites needed before the final defeat action.",
+      "evidence": [
+        "step:30",
+        "step:66"
+      ],
+      "primary": "PLAN",
+      "why": "In both visible episodes, the submitted preparatory sequences were accepted but the scheduled defeat was rejected because requirements were not met; the exact missing prerequisite is not exposed, so the precise erroneous action step is uncertain."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred an invalid set of prerequisites from the demonstrations, producing sequences that bought items and performed rituals and potions but still left the target's defeat requirements unsatisfied.",
+      "evidence": [
+        "step:30",
+        "step:66",
+        "verdict"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Both final defeat attempts returned 'Requirements not met' after many accepted preparatory actions, and the verdict confirms the episodes did not reach their goals. This supports a prerequisite-inference failure, though the hidden rule itself is not visible."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The attempted targets remained undefeated, and the official outcome is an unsuccessful zero-score result rather than completion.",
+      "evidence": [
+        "verdict",
+        "step:30",
+        "step:66"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict records success false and zero score, while the final visible defeat actions explicitly failed because requirements were not met."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden prerequisites from demonstrations and check that the planned sequence satisfies them before scheduling the terminal defeat action.",
+      "evidence": [
+        "step:30",
+        "step:66",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "Both visible failures occur at the terminal defeat after preparatory sequences; a stronger prerequisite-inference and pre-terminal planning check is the transferable improvement."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "middle",
+    "root": 30,
+    "unit": "interaction",
+    "length": 66,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

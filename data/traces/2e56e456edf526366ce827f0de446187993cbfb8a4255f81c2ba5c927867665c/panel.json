@@ -1,0 +1,37 @@
+{
+  "raw": "2e56e456edf526366ce827f0de446187993cbfb8a4255f81c2ba5c927867665c",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-204009",
+  "parent_panel_sha256": "2fcaa7ac9130359351995befc7e4ffc46500617e80ed5bb6f8a7dc42fca76718",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-204009-e881723fc084113c",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3904761904761905
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Nell_Ironbrook yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 380833375867684924
+    }
+  }
+}

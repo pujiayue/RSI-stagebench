@@ -1,0 +1,76 @@
+{
+  "raw": "a3853c89457fc4550de26d32e1034c6978198cc9ff6009ef1277f20228e1b756",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records failure overall but a nonzero partial score of about 0.3067.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports status ok, completion_rate 1.0, raw_score 0.306666..., and success false, establishing partial rather than full or zero-credit success."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in planning the pre-defeat preparation sequence.",
+      "evidence": [
+        "step:21",
+        "step:39",
+        "step:90"
+      ],
+      "primary": "PLAN",
+      "why": "The planned sequences reach defeat while requirements remain unmet, showing incomplete prerequisites at the planning stage; the observed messages do not identify the exact omitted preparation."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "An incomplete or incorrectly inferred set of prerequisites caused the planned defeat attempts to be rejected.",
+      "evidence": [
+        "step:21",
+        "step:39",
+        "step:90"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Each cited setup sequence ends by attempting defeat, and the environment answers 'Requirements not met'. This supports missing prerequisite reasoning rather than an invalid command contract, though the hidden requirement itself is not observable."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered sequences failed to achieve the required defeats and therefore did not reach overall task success.",
+      "evidence": [
+        "verdict",
+        "step:21",
+        "step:39",
+        "step:90"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The official verdict is success=false with only partial credit, and three observed defeat actions were rejected because their requirements were not satisfied."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve pre-execution prerequisite planning by reconciling all demonstrated preparation requirements before scheduling the defeat action.",
+      "evidence": [
+        "step:21",
+        "step:39",
+        "step:90"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated premature defeat attempts indicate a transferable need to strengthen plan construction and precondition checks; no runtime observations are available while planning."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 21,
+    "unit": "interaction",
+    "length": 120,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

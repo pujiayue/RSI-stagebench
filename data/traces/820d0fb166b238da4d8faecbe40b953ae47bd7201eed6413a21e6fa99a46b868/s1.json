@@ -1,0 +1,81 @@
+{
+  "raw": "820d0fb166b238da4d8faecbe40b953ae47bd7201eed6413a21e6fa99a46b868",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records success=false but assigns raw_score and relative_score of 0.2, establishing partial rather than full success.",
+      "evidence": [
+        "verdict",
+        "step:34",
+        "step:15"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports non-success together with nonzero partial credit; at least one episode objective was achieved while others failed."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in planning the target's prerequisite action sequence before execution, not in understanding the defeat objective.",
+      "evidence": [
+        "step:5",
+        "step:8",
+        "step:11",
+        "step:15"
+      ],
+      "primary": "PLAN",
+      "why": "The agent navigated and bought the intended item correctly, but its first composed buff sequence used only three repetitions of several actions before attempting defeat, which was then rejected for unmet requirements. The exact missing prerequisite cannot be isolated from the archive."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The inferred prerequisite plan was insufficient or misaligned with the demonstrations, leaving the defeat requirements unsatisfied.",
+      "evidence": [
+        "step:5",
+        "step:8",
+        "step:11",
+        "step:15"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The first sequence included a ritual absent from the demonstrations and only three repetitions each of dawn_brew and moonlit_prayer before going to dockyard and receiving 'Requirements not met.' This supports a flawed prerequisite inference, though the exact required count or buff set is not explicitly observable."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting game state did not satisfy the defeat prerequisites for most targets, so the requested defeats failed to occur.",
+      "evidence": [
+        "verdict",
+        "step:15",
+        "step:51",
+        "step:105"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Multiple defeat attempts returned 'Cannot defeat ... yet. Requirements not met,' and the official verdict remained success=false despite partial credit."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning of target-specific prerequisite sets and repetition counts inferred from demonstrations before emitting the action sequence.",
+      "evidence": [
+        "step:15",
+        "step:51",
+        "step:67",
+        "step:105"
+      ],
+      "primary": "PLAN",
+      "why": "Four separate defeat attempts were rejected for unmet requirements, indicating a recurring issue in reasoning about and ordering the required preconditions rather than a tool or environment error."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 15,
+    "unit": "interaction",
+    "length": 105,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

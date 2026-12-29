@@ -1,0 +1,69 @@
+{
+  "raw": "7efb8bdbda7d7adedadfceacb0e4990d8842f76f882fa2dc56f22614e4454ea5",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial completion (about 58%) but not full success.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict gives completion_rate 0.582 but success false and raw_score 0.0, showing partial progress toward the overall task suite without complete success."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The action plan omitted prerequisite buff/ritual steps before traveling and attempting the defeat.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "After only one listed ritual and potion, the agent traveled to the target and immediately attempted the defeat, which failed because requirements were not met; the demonstrations show additional prerequisite actions preceding a successful defeat."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The plan incorrectly treated the single listed ritual and potion as sufficient and skipped required prerequisite repetitions or actions.",
+      "evidence": [
+        "step:6"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The target defeat at step:6 was rejected with 'Requirements not met', directly showing an unmet precondition, while the plan contained no further preparation before that attempt; the exact missing prerequisites are not exposed."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required target defeats were not achieved, despite partial progress being recorded.",
+      "evidence": [
+        "verdict",
+        "step:51"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict reports success false with completion_rate 0.582, and the final observed defeat attempt also fails with requirements not met, leaving the required target uncompleted."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning of inferred prerequisites, their counts, and their ordering before attempting the goal action.",
+      "evidence": [
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "The earliest failure occurs when the plan reaches the defeat action without satisfying hidden requirements; more careful prerequisite inference and sequencing should prevent premature attempts."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 51,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

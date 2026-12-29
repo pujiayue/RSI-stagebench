@@ -1,0 +1,37 @@
+{
+  "raw": "4403283b473028f4e62c3fb516711ce4931e46acfa369d216096884b16b8fa29",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205002",
+  "parent_panel_sha256": "5eb362749d24e3f4c09aff40bb93bfb496b64e4680cc6b24503373e2165925d0",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205002-2cece2daccb53143",
+      "trials": 1,
+      "parent": 0.18571428571428572
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dorian_Millward yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 27919150699857316
+    }
+  }
+}

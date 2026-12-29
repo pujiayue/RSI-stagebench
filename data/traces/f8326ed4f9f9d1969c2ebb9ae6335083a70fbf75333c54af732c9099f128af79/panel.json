@@ -1,0 +1,37 @@
+{
+  "raw": "f8326ed4f9f9d1969c2ebb9ae6335083a70fbf75333c54af732c9099f128af79",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0015",
+  "parent_panel_sha256": "6f546ab4efbc1b20ceb43d89a36f71d1341f152b6955a86086d1123a43e551b0",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0015-337e4b915dbd94db",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3904761904761905
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Oren_Marshwick yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 9301469208737945429
+    }
+  }
+}

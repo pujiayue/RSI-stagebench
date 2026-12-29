@@ -1,0 +1,76 @@
+{
+  "raw": "bcffeb1b8a76d70dfc3f55a3611c404c67261e3c2db52fe41d2a942acf9b31a4",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records success=false and raw_score=0.0; expected defeat of the target enemies was not achieved and no partial credit is explicitly awarded.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:42"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports failure with zero raw and relative scores. The recorded defeat attempts also failed because requirements were not met."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The earliest visible deviation is the defeat call at step:6, issued before the character had satisfied the enemy's hidden defeat requirements.",
+      "evidence": [
+        "step:6"
+      ],
+      "primary": "ACTION",
+      "why": "Earlier actions succeeded, but step:6 explicitly returned 'Cannot defeat Elys_Thornwick yet. Requirements not met.' This is the first observed failed action."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The action plan omitted prerequisite preparation: demonstrations show multiple preparatory rituals or potions before a successful defeat, whereas the agent planned only minimal preparation before attacking.",
+      "evidence": [
+        "step:1",
+        "step:6",
+        "step:30"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The demonstrations in step:1 show extended preparation sequences, while the first task attempt ends immediately in unmet requirements at step:6; later failures recur. The exact hidden requirement formula is not provided, so this remains an interpretation."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required target defeats are missing: defeat attempts were rejected and the official result is success=false.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:30",
+        "step:42"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict establishes failure, and multiple recorded defeat calls returned 'Requirements not met', leaving the enemies undefeated."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of required preparatory actions and their counts from the demonstrations, and enforce those prerequisites before scheduling the final defeat.",
+      "evidence": [
+        "step:1",
+        "step:6",
+        "step:30"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated pattern of failed defeat calls after insufficient or mismatched preparation points to planning and prerequisite construction rather than tool invocation or environment failure."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 42,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

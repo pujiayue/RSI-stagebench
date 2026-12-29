@@ -1,0 +1,78 @@
+{
+  "raw": "3b51b553091db4eb0a30784c5592cdcc48c6b6d2e106c1931c55e591252423e1",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official suite verdict is unsuccessful overall but reports nonzero partial credit, and one target episode was visibly completed.",
+      "evidence": [
+        "verdict",
+        "step:99"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict has success:false but raw_score 0.1619 and completion_rate 1.0; step:99 records one main-goal achievement."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in the submitted prerequisite plan, which adds unsupported preparation steps and then attempts the target without an evidenced requirement set.",
+      "evidence": [
+        "step:5",
+        "step:9",
+        "step:23"
+      ],
+      "primary": "PLAN",
+      "why": "Step:5 is the first action not grounded in the demonstrations or listed inventory; later guessed rituals precede a defeat attempt rejected for unmet requirements at step:23. The exact hidden recipe is not exposed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred target-specific prerequisite recipes without a valid derivation from the demonstrations, adding unsupported actions while missing required ones.",
+      "evidence": [
+        "step:5",
+        "step:23",
+        "step:53",
+        "step:120"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Unsupported preparation choices recur before repeated 'Requirements not met' outcomes, rather than failures of tool invocation or environment operation."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Most required targets remain undefeated, so the requested objective is missing across four of the five episodes.",
+      "evidence": [
+        "verdict",
+        "step:23",
+        "step:53",
+        "step:120"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The cited defeat attempts fail with unmet requirements and the verdict reports success:false, although step:99 shows one isolated completion."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of prerequisite action sets and counts from sparse demonstrations, and verify requirement coverage before committing the sequence.",
+      "evidence": [
+        "step:5",
+        "step:23",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The observed failures center on guessed prerequisite planning rather than execution or environment faults; this improvement recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 23,
+    "unit": "interaction",
+    "length": 120,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

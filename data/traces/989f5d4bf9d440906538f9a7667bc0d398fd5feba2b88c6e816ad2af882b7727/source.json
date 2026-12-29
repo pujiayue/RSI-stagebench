@@ -1,0 +1,90 @@
+{
+  "raw": "989f5d4bf9d440906538f9a7667bc0d398fd5feba2b88c6e816ad2af882b7727",
+  "suite": "SelfImprove Text",
+  "task_id": "train-farm-d3-0012",
+  "game": "farm",
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "# Farm operation planning task prompt\n\nYou are a farm operation planning AI. Base your plan only on the `available_crops`\nand crop base information in the input task, and maximize the final cash profit within\nthe task's duration.\n\n## Input template\n\n```json\n{\n  \"task_id\": \"farm-example\",\n  \"difficulty\": 2,\n  \"initial_money\": 200,\n  \"farmland_count\": 12,\n  \"duration_days\": 12,\n  \"available_crops\": [\"wheat\", \"corn\"],\n  \"crop_catalog\": {\n    \"wheat\": {\"id\": \"wheat\", \"name\": \"Wheat\", \"seed_price\": 20, \"maturity_days\": 2, \"yield_per_harvest\": 3, \"fruit_price\": 12},\n    \"corn\": {\"id\": \"corn\", \"name\": \"Corn\", \"seed_price\": 35, \"maturity_days\": 3, \"yield_per_harvest\": 4, \"fruit_price\": 16}\n  }\n}\n```\n\nRules: seeds bought on day `day` can only be planted on that day or later; the harvest day is the plant day plus `maturity_days`; farmland stays occupied until harvest; unsold fruit and remaining seeds do not count toward profit; you cannot overdraw funds, plant unknown crops, or sell unharvested fruit.\n\nWithin each day, operations execute in the order their keys appear in your JSON object.\nThere is no fixed operation order; put each prerequisite before the operation that needs it.\n\nThe task JSON contains only the rules, funds, farmland, and crop information needed to build a plan; maximize the actual simulated profit.\n\n## Output template\n\nOutput valid JSON only, with no Markdown fences or explanatory text:\n\n```json\n{\n  \"task_id\": \"farm-example\",\n  \"days\": [\n    {\n      \"day\": 1,\n      \"harvest\": [],\n      \"sell\": [],\n      \"buy_seeds\": [{\"crop\": \"wheat\", \"quantity\": 4}],\n      \"plant\": [{\"crop\": \"wheat\", \"quantity\": 4}]\n    },\n    {\n      \"day\": 3,\n      \"harvest\": [{\"crop\": \"wheat\", \"quantity\": 4}],\n      \"sell\": [{\"crop\": \"wheat\", \"quantity\": 12}],\n      \"buy_seeds\": [],\n      \"plant\": []\n    }\n  ]\n}\n```\n\nYou may omit days with no operations; each day may appear at most once. All quantities\nmust be positive integers. The goal is to maximize the `profit` returned by the simulator.\n\n## Current task\n```json\n{\n  \"task_id\": \"train-farm-d3-0012\",\n  \"difficulty\": 3,\n  \"initial_money\": 200,\n  \"farmland_count\": 16,\n  \"duration_days\": 16,\n  \"available_crops\": [\n    \"blue_jazz\",\n    \"cabbage\",\n    \"carambola\",\n    \"carrot\",\n    \"melon\",\n    \"tulip\",\n    \"unmilled_rice\",\n    \"wheat\"\n  ],\n  \"crop_catalog\": {\n    \"blue_jazz\": {\n      \"id\": \"blue_jazz\",\n      \"name\": \"Blue Jazz\",\n      \"seed_price\": 30,\n      \"maturity_days\": 7,\n      \"yield_per_harvest\": 2,\n      \"fruit_price\": 40\n    },\n    \"cabbage\": {\n      \"id\": \"cabbage\",\n      \"name\": \"Cabbage\",\n      \"seed_price\": 100,\n      \"maturity_days\": 9,\n      \"yield_per_harvest\": 13,\n      \"fruit_price\": 20\n    },\n    \"carambola\": {\n      \"id\": \"carambola\",\n      \"name\": \"Carambola\",\n      \"seed_price\": 400,\n      \"maturity_days\": 13,\n      \"yield_per_harvest\": 3,\n      \"fruit_price\": 250\n    },\n    \"carrot\": {\n      \"id\": \"carrot\",\n      \"name\": \"Carrot\",\n      \"seed_price\": 40,\n      \"maturity_days\": 6,\n      \"yield_per_harvest\": 1,\n      \"fruit_price\": 90\n    },\n    \"melon\": {\n      \"id\": \"melon\",\n      \"name\": \"Melon\",\n      \"seed_price\": 80,\n      \"maturity_days\": 12,\n      \"yield_per_harvest\": 1,\n      \"fruit_price\": 250\n    },\n    \"tulip\": {\n      \"id\": \"tulip\",\n      \"name\": \"Tulip\",\n      \"seed_price\": 20,\n      \"maturity_days\": 6,\n      \"yield_per_harvest\": 2,\n      \"fruit_price\": 30\n    },\n    \"unmilled_rice\": {\n      \"id\": \"unmilled_rice\",\n      \"name\": \"Unmilled Rice\",\n      \"seed_price\": 40,\n      \"maturity_days\": 8,\n      \"yield_per_harvest\": 10,\n      \"fruit_price\": 10\n    },\n    \"wheat\": {\n      \"id\": \"wheat\",\n      \"name\": \"Wheat\",\n      \"seed_price\": 10,\n      \"maturity_days\": 4,\n      \"yield_per_harvest\": 5,\n      \"fruit_price\": 5\n    }\n  },\n  \"rules\": {\n    \"day_numbering\": \"1-based\",\n    \"harvest_day\": \"plant_day + maturity_days\",\n    \"unsold_fruit_has_no_value\": true\n  }\n}\n```\n\nThis is a non-interactive call. Return only the requested JSON object.\n",
+      "action": "{\n  \"task_id\": \"train-farm-d3-0012\",\n  \"days\": [\n    {\n      \"day\": 1,\n      \"harvest\": [],\n      \"sell\": [],\n      \"buy_seeds\": [{\"crop\": \"carrot\", \"quantity\": 5}],\n      \"plant\": [{\"crop\": \"carrot\", \"quantity\": 5}]\n    },\n    {\n      \"day\": 7,\n      \"harvest\": [{\"crop\": \"carrot\", \"quantity\": 5}],\n      \"sell\": [{\"crop\": \"carrot\", \"quantity\": 5}],\n      \"buy_seeds\": [{\"crop\": \"carrot\", \"quantity\": 11}],\n      \"plant\": [{\"crop\": \"carrot\", \"quantity\": 11}]\n    },\n    {\n      \"day\": 13,\n      \"harvest\": [{\"crop\": \"carrot\", \"quantity\": 11}],\n      \"sell\": [{\"crop\": \"carrot\", \"quantity\": 11}],\n      \"buy_seeds\": [],\n      \"plant\": []\n    }\n  ]\n}",
+      "status": "finished"
+    }
+  ],
+  "events": [
+    {
+      "step": 0,
+      "action": {
+        "task_id": "train-farm-d3-0012",
+        "days": [
+          {
+            "day": 1,
+            "harvest": [],
+            "sell": [],
+            "buy_seeds": [
+              {
+                "crop": "carrot",
+                "quantity": 5
+              }
+            ],
+            "plant": [
+              {
+                "crop": "carrot",
+                "quantity": 5
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "harvest": [
+              {
+                "crop": "carrot",
+                "quantity": 5
+              }
+            ],
+            "sell": [
+              {
+                "crop": "carrot",
+                "quantity": 5
+              }
+            ],
+            "buy_seeds": [
+              {
+                "crop": "carrot",
+                "quantity": 11
+              }
+            ],
+            "plant": [
+              {
+                "crop": "carrot",
+                "quantity": 11
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "harvest": [
+              {
+                "crop": "carrot",
+                "quantity": 11
+              }
+            ],
+            "sell": [
+              {
+                "crop": "carrot",
+                "quantity": 11
+              }
+            ],
+            "buy_seeds": [],
+            "plant": []
+          }
+        ]
+      },
+      "observation": {
+        "remaining_seeds": {},
+        "unsold_fruits": {},
+        "growing_crops": []
+      }
+    }
+  ]
+}

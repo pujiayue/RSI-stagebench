@@ -1,0 +1,37 @@
+{
+  "raw": "6c430ea3dd91eb1a7009e94de9de0f16fb18aca90e591693e5a08ebeb9c692bf",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205024",
+  "parent_panel_sha256": "815b7165b005960d808aa5fec6657d5e0f1bcb3c19ffc0dcba74e8d5fa3445a3",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205024-bd57e959904ff5f7",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Finn_Cloverhill yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 4030241764576514238
+    }
+  }
+}

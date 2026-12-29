@@ -1,0 +1,79 @@
+{
+  "raw": "d3a318c19fe243e001f8c81f9f9427979c188b229678c9d40d53d3c52b638b47",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official run did not achieve any target defeat, receiving success=false and raw_score 0.0.",
+      "evidence": [
+        "verdict",
+        "step:32",
+        "step:102"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict records zero credit and no success; the first and last target-defeat attempts were explicitly rejected for unmet requirements."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The prerequisite order diverged from the demonstrations at step 5, when a final combat draught was consumed before the preparation rites and before travel.",
+      "evidence": [
+        "goal",
+        "step:5",
+        "step:19",
+        "step:32"
+      ],
+      "primary": "PLAN",
+      "why": "The demonstrations place blood_rite and stone_vigil or dawn_brew before travel, with thunder_essence at the target just before defeat; the observed plan drank thunder_essence at the smithy and delayed blood_rite until step 19."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent appears to have mis-inferred the target's required prerequisite set and ordering, substituting a broad guess of rituals and potions for the demonstrated pattern.",
+      "evidence": [
+        "step:5",
+        "step:19",
+        "step:32"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The final defeat reports unmet requirements despite many individually successful actions, while the sequence contains out-of-order effects and several unverified extras; the exact hidden requirement check is not exposed, so the precise missing prerequisite is uncertain."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state leaves the requested targets undefeated and yields no task credit.",
+      "evidence": [
+        "verdict",
+        "step:32",
+        "step:102"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The final defeat actions return cannot-defeat observations, and the verdict confirms success=false with score 0.0."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of entity-specific prerequisite counts and ordering from demonstrations before submitting a fixed action sequence.",
+      "evidence": [
+        "goal",
+        "step:5",
+        "step:32",
+        "step:102"
+      ],
+      "primary": "PLAN",
+      "why": "Failures repeat while individual action calls succeed, pointing to prerequisite planning rather than action syntax or reporting."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 32,
+    "unit": "interaction",
+    "length": 102,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

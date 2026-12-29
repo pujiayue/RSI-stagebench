@@ -1,0 +1,50 @@
+{
+  "raw": "b96b8099ef6a3399d30b5f9111db7df7db3d51d7aaf443b2a736ca820800a838",
+  "suite": "Terminal-Bench",
+  "source": "adaptive-rejection-sampler",
+  "parent_panel_sha256": "70cb08bd2b71a31be7ff6fb70dfdf3455fb0f5a44465084a7518b17249988994",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "adaptive-rejection-sampler",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:65b25be2c34967a7db2332794da5a1f6d8235e1792a1d747aff46b5bff77b9d7"
+    },
+    "V2": {
+      "task": "mcmc-sampling-stan",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:c7ba1f1f9d2df36db0338e4d1e429692aaf653ef6faa13dc4694a7c457593d6e"
+    },
+    "V3": {
+      "task": "code-from-image",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:95e8a914c522fb26db230a1f28a895f260a3f0b3351f3de8d5bd04e88f316998"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 3,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "ars_file.exists()",
+    "assertion_lines": [
+      19,
+      21
+    ],
+    "establishes_lines": [
+      22,
+      29
+    ],
+    "precedes_lines": [
+      13,
+      18
+    ],
+    "test": "test_ars_function_exists"
+  }
+}

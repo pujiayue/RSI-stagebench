@@ -1,0 +1,76 @@
+{
+  "raw": "37783bd7b65004b0dba6776225f4c678377d9fdea98d87c70df53af6a3e3ad03",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict marks full success false but reports a nonzero raw and relative score of 0.3889, establishing partial credit.",
+      "evidence": [
+        "verdict",
+        "step:36"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict has success=false with raw_score and relative_score 0.3889; the main run's final defeat action also fails with requirements not met."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is in planning the prerequisite effects before travel and the defeat action.",
+      "evidence": [
+        "step:5",
+        "step:15",
+        "step:25",
+        "step:36"
+      ],
+      "primary": "PLAN",
+      "why": "The sequence spends many actions on repeated potion use before traveling, then the defeat action reports unmet requirements. This supports a preparation-planning defect, though the exact hidden requirement is not observed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred an incorrect prerequisite set or counts from the demonstrations, leaving required effects unsatisfied.",
+      "evidence": [
+        "step:5",
+        "step:15",
+        "step:25",
+        "step:36"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The first run performs only ash_covenant and then repeats three potion types ten times each before the defeat is rejected for unmet requirements. This supports an invalid prerequisite inference rather than a tool failure, but the missing rule itself is hidden."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state is wrong because the target remains undefeated and the overall verdict is unsuccessful.",
+      "evidence": [
+        "verdict",
+        "step:36"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The environment returns 'Cannot defeat Aldric_Ashholm yet. Requirements not met.' after the submitted sequence, and the verdict records success=false with only partial score."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden prerequisites and budget allocation so all required effects are included with suitable counts.",
+      "evidence": [
+        "step:36",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "Rejected defeat after extensive repetitive preparation suggests better prerequisite reasoning and plan decomposition; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 36,
+    "unit": "interaction",
+    "length": 111,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "raw": "4bdcb7a620d6adb17abca38e5d0d889a64faaf7833ddfb9bf495be74a7345734",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official task failed: the sequence did not achieve the goal, and the verdict reports success=false with raw_score 0.0.",
+      "evidence": [
+        "verdict",
+        "step:14"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict explicitly records failure and zero score, while step 14 shows the attempted defeat returned 'Requirements not met'."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported shortfall is in planning prerequisites: the sequence omitted or mis-sized required buffs and rituals before attempting the defeat.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "step:9",
+        "step:14"
+      ],
+      "primary": "PLAN",
+      "why": "After the initial preparation, the sequence proceeds into four dawn_chant and four thunder_pact actions without the strength_brew seen in both demonstrations, then fails the defeat requirement. The exact target recipe is not observable, so this phase attribution is inferred."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "An incorrect inference about the hidden prerequisite recipe produced an ordered plan missing required buffs or ritual repetitions, leaving the defeat precondition unmet.",
+      "evidence": [
+        "step:5",
+        "step:9",
+        "step:14"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Steps 5 and 9 show the chosen ritual repetitions and the omission of strength_brew before step 14 rejects the defeat for unmet requirements. This supports a missing-prerequisite planning error, although the demonstrations are insufficient to establish the exact required counts."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state is wrong: Ruvan_Saltmere remains undefeated and the official task did not succeed.",
+      "evidence": [
+        "step:14",
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The environment rejected the defeat with 'Cannot defeat Ruvan_Saltmere yet. Requirements not met', and the verdict confirms success=false with zero raw score."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve requirement inference and prerequisite planning by enumerating all ritual, potion, purchase, travel, and defeat preconditions before submitting the ordered sequence.",
+      "evidence": [
+        "step:5",
+        "step:9",
+        "step:14"
+      ],
+      "primary": "PLAN",
+      "why": "The failure occurs on unmet prerequisites after a guessed buff sequence, so better decomposition and completeness of the plan is the transferable improvement; this recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 14,
+    "unit": "interaction",
+    "length": 79,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

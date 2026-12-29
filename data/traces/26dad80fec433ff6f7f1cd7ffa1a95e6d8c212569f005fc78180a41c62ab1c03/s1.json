@@ -1,0 +1,69 @@
+{
+  "raw": "26dad80fec433ff6f7f1cd7ffa1a95e6d8c212569f005fc78180a41c62ab1c03",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标未达成：预期推送后在 8080 端口访问 /hello.html 返回 \"hello world\"，实际验证网页请求得到 HTTP 404，总体奖励为 0.0。step:4 的本地自测成功只证明部分链路可用，不构成最终通过或部分奖励。",
+      "evidence": [
+        "verdict",
+        "step:4"
+      ],
+      "why": "评分输出明确显示测试失败且 reward=0.0，网页检查为 HTTP 404；step:4 确实曾本地返回 hello world，但随后验证未通过。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可确证的偏差只出现在评分阶段：验证脚本的 expect/git 交互报错后，网页检查返回 404；此前未观察到明确失败，step:4 本地自测成功并清理了测试提交。",
+      "evidence": [
+        "verdict",
+        "step:4"
+      ],
+      "why": "verdict 暴露了验证时的 expect 错误及 404；steps 1-4 的输出均显示命令执行成功，没有更早的失败证据。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "最可能机制是验证器经 SSH/expect 模拟远程克隆推送，但该交互未正常完成，因此 master 未被推送、post-receive 部署钩子未触发，发布目录中没有 hello.html 而导致 404。step:3 只安装了 git/nginx/curl 并出现 openssh-client，step:4 则用本地路径克隆绕过 SSH；SSH 或 expect 失败的具体根因输出不完整，只能判为推断。",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "verdict"
+      ],
+      "why": "本地文件路径推送时钩子已验证可工作，而评分阶段出现 expect 会话错误和 404，说明差异更可能在远程访问环节；但未观察到完整 SSH 错误，不能排除验证脚本或认证问题。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "最终下游状态是端到端 Git 推送发布未通过：总奖励 0.0，测试断言失败，验证时 HTTP 服务返回 404，因而无法通过 8080 端口取得 hello.html。未观察到其他副作用。",
+      "evidence": [
+        "verdict"
+      ],
+      "why": "verdict 直接给出唯一测试失败、reward 0.0 和“Web server returned HTTP 404”。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升端到端远程链路验证能力：不要只用本地路径克隆代替真实远程克隆/推送，需确认 SSH 服务与认证链路在用户自行配置凭据的前提下可工作，并让失败输出可定位。此为推断性改进建议。",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "verdict"
+      ],
+      "why": "step:4 的本地自测与真实远程路径存在差异，而 verdict 中出现 expect 错误和 404；加强真实路径验证可提前暴露此类问题。"
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 4,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

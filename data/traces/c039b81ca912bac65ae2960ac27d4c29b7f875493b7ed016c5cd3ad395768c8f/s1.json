@@ -1,0 +1,75 @@
+{
+  "raw": "c039b81ca912bac65ae2960ac27d4c29b7f875493b7ed016c5cd3ad395768c8f",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict records score 0 with success=false, so the task failed with no verified partial credit.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict gives raw_score 0.0 and success false; the final environment event reports the step budget exhausted."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported deviation is task interpretation: the agent plays as click-to-explore and never marks mines, first clicking a provably mined cell instead of marking it.",
+      "evidence": [
+        "step:4",
+        "step:5"
+      ],
+      "primary": "INTERPRET",
+      "why": "After step:4, cell (0,3)=1 has only hidden neighbor (1,4), making it a forced mine; step:5 clicks it rather than issuing mark. This interpretation is inferred because no explicit reasoning is supplied."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent appears to misunderstand the goal as opening cells, not marking all mines, explaining persistent click-only play and repeated mine hits.",
+      "evidence": [
+        "step:5",
+        "step:20",
+        "step:22",
+        "step:25"
+      ],
+      "primary": "TASK_MISREAD",
+      "why": "Across 29 acts it never uses mark, even when revealed counts force mines at steps 5, 20, 22 and 25; internal understanding is inferred from this consistent action pattern."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The run exhausted its step budget after eight restarts without completing the mine-marking objective, producing no usable success result.",
+      "evidence": [
+        "step:30",
+        "verdict"
+      ],
+      "primary": "EXECUTION_FAILURE",
+      "why": "The final event says remaining_steps is 0 and the step budget is exhausted, while the verdict records failure."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Clarify task semantics and act usage so the agent marks deduced mines instead of treating clicking as the objective.",
+      "evidence": [
+        "step:5",
+        "step:22",
+        "step:25"
+      ],
+      "primary": "INSTRUCTION",
+      "why": "Repeated clicks on forced mines with no mark commands indicate the objective and mark operation need reinforcement; this improvement recommendation is inferred."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 5,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

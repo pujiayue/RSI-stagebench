@@ -1,0 +1,64 @@
+{
+  "raw": "b96b8099ef6a3399d30b5f9111db7df7db3d51d7aaf443b2a736ca820800a838",
+  "suite": "Terminal-Bench",
+  "task_id": "adaptive-rejection-sampler",
+  "capture": "tools_observed",
+  "task_checksum": "4fde6e809c475b000ae3ea4135f906ffe4775bccae7dafd0b123f4ecc9fcf697",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls",
+          "which",
+          "cat",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {},
+      "observation": {}
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "timeout": 600,
+        "programs": [
+          "apt-get",
+          "tail",
+          "apt-get",
+          "tail",
+          "which",
+          "Rscript"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "write_file",
+      "action": {},
+      "observation": null
+    }
+  ]
+}

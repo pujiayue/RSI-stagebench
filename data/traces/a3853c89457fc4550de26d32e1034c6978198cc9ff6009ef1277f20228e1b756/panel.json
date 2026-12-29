@@ -1,0 +1,37 @@
+{
+  "raw": "a3853c89457fc4550de26d32e1034c6978198cc9ff6009ef1277f20228e1b756",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205007",
+  "parent_panel_sha256": "0ac0fef16e2122afac9626f5909e1b88c9a110a1937f7e6156ab4eefcb769941",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205007-2c702a409cd70ba1",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.4
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Theron_Dusthaven yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 11787542209691320627
+    }
+  }
+}

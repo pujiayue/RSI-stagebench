@@ -1,0 +1,112 @@
+{
+  "raw": "fd9095220a57be9d345b2d55d5b6cca031d8c1fdca98e977b15554f83462f83f",
+  "suite": "Terminal-Bench",
+  "task_id": "build-pmars",
+  "capture": "tools_observed",
+  "task_checksum": "55f554b8d07c2ec69aa88e385675925e684eb09c256610e0abca10375efc3876",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "pwd",
+          "ls",
+          "cat",
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "cat",
+          "command",
+          "env",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 1,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "timeout": 180,
+        "programs": [
+          "sed",
+          "apt-get",
+          "apt-get",
+          "apt-get"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": true,
+        "diagnostics": [
+          "warning:"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "ls",
+          "cat",
+          "cat"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "timeout": 20,
+        "programs": [
+          "set",
+          "sed",
+          "make",
+          "install",
+          "ldd",
+          "env",
+          "tail",
+          "printf",
+          "env"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

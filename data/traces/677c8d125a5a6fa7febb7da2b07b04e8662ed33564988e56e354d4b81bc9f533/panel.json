@@ -1,0 +1,37 @@
+{
+  "raw": "677c8d125a5a6fa7febb7da2b07b04e8662ed33564988e56e354d4b81bc9f533",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0018",
+  "parent_panel_sha256": "23b94d15b5c248fabbc1852e9989138f4efeb3752061353e96320b7adf6885a1",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0018-a581232c9724f80a",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.5
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Torin_Dusthaven yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 12841600262488593672
+    }
+  }
+}

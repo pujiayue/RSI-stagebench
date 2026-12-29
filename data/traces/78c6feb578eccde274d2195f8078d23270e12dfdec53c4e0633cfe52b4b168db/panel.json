@@ -1,0 +1,37 @@
+{
+  "raw": "78c6feb578eccde274d2195f8078d23270e12dfdec53c4e0633cfe52b4b168db",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-206001",
+  "parent_panel_sha256": "8edca2a6d89dcd7284c13760e650ee70b0d9981ab3e67db307a4636a752023eb",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-206001-2103ebd892670e45",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.19047619047619047
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Ren_Ironbrook yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 5263931701652634775
+    }
+  }
+}

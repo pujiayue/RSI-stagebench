@@ -1,0 +1,71 @@
+{
+  "raw": "184c83b4df25475425c6e0fd7a2ba827a95217ac322f35b2353505e0c1cbe084",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务失败：期望 curl [endpoint] 返回 hello world（测试要求 hello.html 已部署），实际返回 HTTP 404，得分为 0.0。",
+      "evidence": [
+        "verdict",
+        "step:10"
+      ],
+      "why": "verdict 显示 test_hello_html_exists 断言失败，verify.sh 输出“Web server returned HTTP 404”，reward=0.0。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可见的相关偏离在 step:10：end-to-end 测试已通过后，该命令清空 /var/www/html 并清空 [home]/.ssh/authorized_keys；step:11 又重建了空的 bare 仓库。",
+      "evidence": [
+        "step:9",
+        "step:10",
+        "step:11"
+      ],
+      "why": "step:9 克隆、推送、curl 均成功，状态正确；从 step:10 起主动删除已部署文件和仓库内容，属未恢复的破坏性清理。"
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "agent 把“start clean”理解为把仓库和 web 根目录彻底清空，从而抹掉了评分所检查的已部署 hello.html 及可达的 master 提交；非命令自身报错，而是收尾清理与验收状态不一致。",
+      "evidence": [
+        "step:10",
+        "step:11",
+        "verdict"
+      ],
+      "why": "step:10 输出显示 /var/www/html 为空且 git log 报错；step:11 确认 web root 计数为 0 且仅新建空 bare 仓库，与 verdict 中 404 直接对应；评分脚本具体期望（是否要求预置文件还是另行推送）由输出推断。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "最终状态为 /var/www/html 为空、/git/server 为无提交的空 bare 仓库，评分访问 8080 的 hello.html 得到 404，任务奖励为 0.0。",
+      "evidence": [
+        "step:11",
+        "verdict"
+      ],
+      "why": "step:11 输出“web root 0”，verdict 输出 404 与 reward 0.0。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升“收尾/清理前对齐验收条件”的能力：避免用破坏性重置改变已满足交付目标的状态，或确保清理后仍保留验证所需产物。",
+      "evidence": [
+        "step:10",
+        "step:11",
+        "verdict"
+      ],
+      "why": "基于成功验证后的主动清空导致 404 推断该能力缺失；评分脚本的具体检查方式未完全展示，故为推断。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 10,
+    "unit": "action",
+    "length": 11,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

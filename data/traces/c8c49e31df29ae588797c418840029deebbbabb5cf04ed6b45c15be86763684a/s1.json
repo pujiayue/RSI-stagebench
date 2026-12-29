@@ -1,0 +1,82 @@
+{
+  "raw": "c8c49e31df29ae588797c418840029deebbbabb5cf04ed6b45c15be86763684a",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict reports success false and raw_score 0.0: the planned sequences never defeated the designated targets.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:12",
+        "step:38"
+      ],
+      "primary": "FAIL",
+      "why": "Verdict explicitly gives score 0 and success false; multiple defeat attempts report requirements not met. The 0.366 completion rate appears to reflect intermediate progress, not verified goal credit."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "Before execution, the agent's plan omitted the repeated buff and ritual preconditions demonstrated for defeating targets, stopping after minimal setup and traveling to the target.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:6",
+        "step:12"
+      ],
+      "primary": "PLAN",
+      "why": "In the first task it performs only one stone_vigil and one crimson_vial before attempting defeat at step:6, while demonstrations show several repeated potions and rituals. The same minimal-setup pattern appears at step:12; the exact hidden mapping is inferred."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "The plan's precondition reasoning was insufficient: it treated weapon acquisition plus a single ritual and potion as satisfying defeat requirements despite demonstrations showing extra repeated buffs.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:6",
+        "step:38"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The environment repeatedly says requirements are not met when defeats follow only base setup; later steps add some repetitions yet still omit demonstrated prerequisites. No environment fault is observed."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting game state left every designated enemy undefeated, so the delivered action sequences produced an incorrect and unachieved outcome.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:24",
+        "step:38"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict has success false, and the shown defeat attempts cannot be performed because requirements remain unmet."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Infer the required prerequisite buffs, rituals, counts, and ordering from demonstrations before planning any defeat attempt.",
+      "evidence": [
+        "step:4",
+        "step:6",
+        "step:12",
+        "step:38"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated failure pattern indicates that stronger precondition planning is the transferable improvement; the exact hidden requirement mapping remains uncertain."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 38,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

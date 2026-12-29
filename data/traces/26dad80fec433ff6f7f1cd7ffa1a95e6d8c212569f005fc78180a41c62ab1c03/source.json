@@ -1,0 +1,91 @@
+{
+  "raw": "26dad80fec433ff6f7f1cd7ffa1a95e6d8c212569f005fc78180a41c62ab1c03",
+  "suite": "Terminal-Bench",
+  "task_id": "configure-git-webserver",
+  "capture": "tools_observed",
+  "task_checksum": "3ebefab7ff093813f99af237de90b1ed73363a4eb42ea8a17096939922a16bcf",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "pwd",
+          "ls",
+          "ls",
+          "command"
+        ]
+      },
+      "observation": {
+        "exit_code": 127,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "no such file or directory"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": []
+      },
+      "observation": {
+        "exit_code": 2,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "timeout": 180,
+        "programs": [
+          "apt-get",
+          "apt-get"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "install",
+          "install",
+          "cat",
+          "set",
+          "chmod",
+          "rm",
+          "cat",
+          "chown",
+          "curl",
+          "rm",
+          "rm"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "warning:"
+        ]
+      }
+    }
+  ]
+}

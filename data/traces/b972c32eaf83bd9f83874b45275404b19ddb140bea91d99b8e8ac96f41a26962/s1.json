@@ -1,0 +1,72 @@
+{
+  "raw": "b972c32eaf83bd9f83874b45275404b19ddb140bea91d99b8e8ac96f41a26962",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict assigns raw profit 630 and relative score 0.525 but marks success false, establishing partial credit.",
+      "evidence": [
+        "verdict",
+        "step:1"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports status ok, raw_score 630, relative_score 0.525, and success false, so the task was not fully solved but partial performance is explicitly scored."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The earliest evidenced deviation is the multi-day crop and capital-allocation plan produced before execution.",
+      "evidence": [
+        "step:1",
+        "goal"
+      ],
+      "primary": "PLAN",
+      "why": "The submitted schedule uses only parsnips across the horizon, while the goal requires maximizing profit from the full crop catalog and duration. The defect is in plan construction rather than an execution or reporting operation."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "A horizon-aware crop-selection and reinvestment inference error led to the suboptimal parsnip-only schedule.",
+      "evidence": [
+        "step:1",
+        "goal"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The plan is executable and format-valid but yields profit 630 versus reference 1200, indicating weak multi-day resource allocation. No reasoning trace is provided, so the specific optimization mistake is inferred."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The simulator executed the plan but obtained profit 630, far below the reference profit of 1200.",
+      "evidence": [
+        "verdict",
+        "step:1"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict records successful simulation with raw_score 630 and relative_score 0.525; the delivered outcome is valid but substantially suboptimal."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve horizon-aware multi-day optimization of crop selection, land occupancy, and reinvestment.",
+      "evidence": [
+        "step:1",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The failure arose from schedule quality, so better planning and evaluation of crop mixtures over the remaining days and available capital should transfer. This recommendation is inferred from the suboptimal feasible plan."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 1,
+    "unit": "interaction",
+    "length": 1,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

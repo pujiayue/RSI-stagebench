@@ -1,0 +1,79 @@
+{
+  "raw": "7a69605e95d9fb65ea95a717b11a7b6b672672b8e79276216415eb6d34cc8320",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict marks the run unsuccessful with a zero raw score and no verified partial credit.",
+      "evidence": [
+        "verdict",
+        "step:6"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict reports success:false, raw_score:0.0 and relative_score:0.0; the nonzero completion_rate does not establish partial credit. Step 6 also shows the first target defeat being rejected."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The plan omitted prerequisite preparation before attempting the target defeat.",
+      "evidence": [
+        "step:2",
+        "step:3",
+        "step:4",
+        "step:6"
+      ],
+      "primary": "PLAN",
+      "why": "The sequence contains only one purchase, one ritual and one potion before the defeat attempt, while the demonstrations show additional prerequisite buildup. The omission is evidenced by the unmet-requirements rejection."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent made an unsupported sufficiency assumption and attempted combat before all hidden prerequisites were satisfied.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:5",
+        "step:6"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "After one ritual and one drink it immediately traveled to the target and attacked, receiving 'Requirements not met.' This supports a missing-prerequisite planning error rather than a tool-syntax error."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The required target defeat was never achieved because the combat actions were rejected.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:18",
+        "step:29"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict is unsuccessful, and multiple target defeat attempts returned that requirements were not met, leaving the goal state incomplete."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Infer and include all prerequisite preparation implied by the demonstrations before traveling to and attacking the target.",
+      "evidence": [
+        "step:6",
+        "step:12",
+        "step:18"
+      ],
+      "primary": "PLAN",
+      "why": "Repeated unmet-requirements rejections show that the preparation plan needs stronger prerequisite inference and completeness before combat."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 6,
+    "unit": "interaction",
+    "length": 29,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

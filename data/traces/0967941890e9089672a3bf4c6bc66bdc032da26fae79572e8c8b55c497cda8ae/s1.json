@@ -1,0 +1,73 @@
+{
+  "raw": "0967941890e9089672a3bf4c6bc66bdc032da26fae79572e8c8b55c497cda8ae",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verifier reports partial success: 5 of 6 checks passed, but success was false and reward was 0, so the task was not fully completed.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly records classification partial, partial_success true, 1 failed and 5 passed checks, and reward 0."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "The earliest deviating phase is not identifiable from the available evidence.",
+      "evidence": [
+        "verdict",
+        "step:9"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Step 9 shows empty phone-number-filtered text and voice searches after deletion, while the verdict supplies only an aggregate failed check without identifying whether the deviation occurred in action, checking, or reporting."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "No specific failure mechanism is sufficiently supported because the failed verifier condition is unidentified.",
+      "evidence": [
+        "verdict",
+        "step:10"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The verdict names no failed assertion, and step 10 inspected only participant pairs for some unfiltered keyword matches; missing target messages, collateral deletion, semantic mismatch, and evaluator-specific conditions cannot be distinguished."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state failed one official check and was therefore not fully correct, despite most checks passing.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verifier explicitly records one failed check, overall success false, and reward 0."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Strengthen completion checks by inspecting full query results and confirming both complete target removal and absence of collateral changes before making a broad final claim.",
+      "evidence": [
+        "step:9",
+        "step:10",
+        "final"
+      ],
+      "primary": "VALIDATION",
+      "why": "The agent saw 20 keyword-query matches but examined only five sender/receiver pairs and dismissed them, then reported broad assurance about untouched data; fuller validation could detect or rule out remaining or collateral changes."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 11,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

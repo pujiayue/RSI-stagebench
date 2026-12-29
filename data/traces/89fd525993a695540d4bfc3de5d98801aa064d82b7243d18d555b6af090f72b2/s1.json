@@ -1,0 +1,77 @@
+{
+  "raw": "89fd525993a695540d4bfc3de5d98801aa064d82b7243d18d555b6af090f72b2",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict records an unsuccessful run but explicit partial relative credit of 0.[number] (raw score 391, status ok).",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports success=false together with a nonzero, below-full relative_score, establishing partial rather than full success."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The earliest evidenced questionable decision is an execution action: buying Pommel for 55 gold at the first shop, followed by further paid purchases.",
+      "evidence": [
+        "step:2",
+        "step:4",
+        "step:6"
+      ],
+      "primary": "ACTION",
+      "why": "Shop events show the actual buy_cards actions and prices; no separate interpretation or planning artifact is visible, and these purchases directly reduce final gold counted toward the run score."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent appears to have traded substantial gold for offensive cards without adequately weighing their marginal benefit against the final gold-and-HP score.",
+      "evidence": [
+        "step:2",
+        "step:4",
+        "step:6",
+        "verdict"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Across three shops it spent 55+85+90 gold on added cards while HP also declined, and the verdict still marked the run below success; full hands and offers are truncated, so exact necessity of each purchase cannot be proven."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting run state was suboptimal: the Boss was defeated, but the official verdict still reports success=false and only partial relative score.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The terminal verdict establishes the adverse outcome despite step:7 showing won=true for the Boss combat."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve bounded stage planning by comparing each purchase and defensive/offensive combat choice against its gold and HP score cost, spending only when needed to secure victory or avoid greater HP loss.",
+      "evidence": [
+        "step:2",
+        "step:4",
+        "step:6",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The observed high cumulative shop spending alongside remaining HP loss and sub-full score suggests the transferable improvement is ex ante cost-benefit planning rather than legality or reporting."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

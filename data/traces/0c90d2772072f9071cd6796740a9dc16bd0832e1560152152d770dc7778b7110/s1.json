@@ -1,0 +1,73 @@
+{
+  "raw": "0c90d2772072f9071cd6796740a9dc16bd0832e1560152152d770dc7778b7110",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial success: 7 of 9 checks passed, 2 failed, but overall success was false and reward was zero.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly sets partial_success to true and reports passed 7, failed 2, success false."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "The earliest supported deviation phase cannot be determined from the available events.",
+      "evidence": [
+        "step:3",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Visible API operations in step 3 returned success, and the verdict does not identify which two checks failed. There is insufficient evidence to locate the first deviation in interpretation, planning, action, checking, or reporting."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "The mechanism behind the two failed checks is unresolved.",
+      "evidence": [
+        "step:3",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The visible trace shows 25 matching rows processed with successful comment responses and completion, while the official verdict provides no failed-check descriptions. Wrong filtering, missed or extra transactions, or mutation failures remain competing explanations without direct support."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting task state or delivered outcome failed two official checks despite seven passing.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The official verdict establishes a nonconforming final result with success false and two failures, but does not establish whether the defect is omission, excess action, or another state mismatch."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Add an independent post-mutation verification step that re-queries the final comments, likes, and qualifying transaction set before completion.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "verdict"
+      ],
+      "primary": "VALIDATION",
+      "why": "After applying the mutations, the agent immediately marked the task complete without a visible final-state re-query or completeness comparison. This would be a useful safeguard given the two official failures, though the trace does not prove validation was the causal defect."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 4,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

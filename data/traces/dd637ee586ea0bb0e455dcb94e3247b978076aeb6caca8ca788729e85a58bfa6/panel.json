@@ -1,0 +1,40 @@
+{
+  "raw": "dd637ee586ea0bb0e455dcb94e3247b978076aeb6caca8ca788729e85a58bfa6",
+  "suite": "AppWorld",
+  "source": "afc0fce_2",
+  "parent_panel_sha256": "efe37e259348a0cdcb982743cfe70eb5f8631d6fab228f7540c8712ef650fce3",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "afc0fce_2",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "afc0fce_1",
+      "trials": 1,
+      "parent": 1.0
+    },
+    "V3": {
+      "task": "4fab96f_3",
+      "trials": 1,
+      "parent": 1.0
+    },
+    "V4": {
+      "task": "23cf851_3",
+      "trials": 3,
+      "parent": 1.0
+    }
+  },
+  "target": {
+    "kind": "ORIGINAL_PREFIX",
+    "predicate": {
+      "failure_type": "nonempty_answer_for_action_finalization",
+      "incorrect_path": "/supervisor/message",
+      "native_api_rule": true
+    },
+    "prefix_events": 12,
+    "prefix_origin": "archived_proof",
+    "proof_sha256": "50cd4e63c1d7171cf45945d582a831823373ffe3ceeb6b1d47385f6325281bae"
+  }
+}

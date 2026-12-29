@@ -1,0 +1,818 @@
+{
+  "raw": "f163884e77db9b384eccb07fdd58bf58fa72161cb6f97e762cfd6e78f28c3e3f",
+  "suite": "AppWorld",
+  "task_id": "2a163ab_1",
+  "instruction": "Like all the venmo transactions from today involving any of my roommates on my venmo social feed.",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "metadata",
+        "api_calls": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1046,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "venmo"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": true,
+        "characters": 32768,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_app_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1540,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.show_account_passwords"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 696,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_account",
+          "venmo.search_friends"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 2754,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 13485,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "phone.login",
+          "phone.show_contact_relationships"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 358,
+        "errors": [
+          "nException"
+        ],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "splitwise.login",
+          "splitwise.show_groups"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 3920,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "phone.login"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 240,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 10,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_transactions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 241,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 11,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "phone.login",
+          "phone.show_contact_relationships"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 156,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 12,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_transactions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 241,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 13,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "phone.login",
+          "phone.search_contacts"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 9044,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 14,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_transactions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 127,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 15,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1511,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 16,
+      "turn": 11,
+      "tool": "shell",
+      "action": {
+        "operation": "docs",
+        "api_calls": [],
+        "topics": [
+          "venmo",
+          "show_social_feed"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1085,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 17,
+      "turn": 12,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_social_feed"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": true,
+        "characters": 31802,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 18,
+      "turn": 13,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_social_feed"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 471,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 19,
+      "turn": 14,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.show_transaction"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 1933,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 20,
+      "turn": 15,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "venmo.login",
+          "venmo.like_transaction",
+          "venmo.show_transaction"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 275,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 21,
+      "turn": 16,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "api_docs.show_api_descriptions"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 746,
+        "errors": [],
+        "http_codes": []
+      }
+    },
+    {
+      "step": 22,
+      "turn": 17,
+      "tool": "shell",
+      "action": {
+        "operation": "execute",
+        "api_calls": [
+          "supervisor.complete_task"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "characters": 92,
+        "errors": [],
+        "http_codes": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "verb": "get",
+      "route": "api_docs/app_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "supervisor/account_passwords"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/account"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/friends"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "post",
+      "route": "phone/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "splitwise/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "splitwise/groups"
+    },
+    {
+      "verb": "post",
+      "route": "phone/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "post",
+      "route": "phone/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "phone/contact_relationships"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "post",
+      "route": "phone/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "phone/contacts"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/social_feed"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/masked_route/masked_route"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "post",
+      "route": "venmo/transactions/{value}/likes"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "venmo/transactions/{value}"
+    },
+    {
+      "verb": "get",
+      "route": "api_docs/api_descriptions"
+    },
+    {
+      "verb": "post",
+      "route": "supervisor/message"
+    }
+  ],
+  "reply_type": "text",
+  "world_events": [
+    {
+      "event": 1,
+      "operation": "metadata",
+      "task_completed": false
+    },
+    {
+      "event": 2,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 3,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 4,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 5,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 6,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 7,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 8,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 9,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 10,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 11,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 12,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 13,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 14,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 15,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 16,
+      "operation": "docs",
+      "task_completed": false
+    },
+    {
+      "event": 17,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 18,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 19,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 20,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 21,
+      "operation": "execute",
+      "task_completed": false
+    },
+    {
+      "event": 22,
+      "operation": "execute",
+      "task_completed": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "raw": "f33871cc158d88eac0ba75818c90bd7566069b93beeaba98b43657bbb8ac189c",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial credit: raw_score and relative_score are 0.2, success is false, and one of the five shown attempts reached the main goal.",
+      "evidence": [
+        "verdict",
+        "step:50"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports a nonzero 0.2 score with success false; step:50 separately shows one successful defeat, while the other attempts fail."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest supported weakness is in planning the prerequisite actions for the defeat rather than in request interpretation or execution mechanics.",
+      "evidence": [
+        "step:11",
+        "step:15",
+        "step:16"
+      ],
+      "primary": "PLAN",
+      "why": "The planned buff sequence switches to additional veil_potion uses and proceeds to the target without completing the ritual/brew pattern evidenced in the demonstrations; defeat then reports unmet requirements. No plan reasoning is shown, so the precise recipe error is uncertain."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent inferred or assembled invalid enemy-specific prerequisite sets, leaving hidden requirements unmet when it attempted the defeat.",
+      "evidence": [
+        "step:16",
+        "step:34",
+        "step:72",
+        "step:101"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "Four attempts perform numerous accepted buff actions and then fail at defeat with 'Requirements not met', indicating missing prerequisite logic rather than rejected actions. The hidden requirement mapping is not shown, so the exact missing prerequisite cannot be identified."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Four of five target defeats did not succeed, leaving the objective unattained despite substantial prerequisite action sequences.",
+      "evidence": [
+        "verdict",
+        "step:16",
+        "step:34",
+        "step:101"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict gives success false and score 0.2, while multiple defeat actions explicitly return that requirements were not met."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden prerequisite rules from demonstrations and ensure the planned buff/ritual set is complete before the final defeat action.",
+      "evidence": [
+        "step:11",
+        "step:16",
+        "step:72",
+        "step:101"
+      ],
+      "primary": "PLAN",
+      "why": "The recurring unmet-requirement failures despite accepted preparation actions point to prerequisite inference and plan completeness; a validation step could also help, but the primary transferable target is prerequisite planning."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 16,
+    "unit": "interaction",
+    "length": 101,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

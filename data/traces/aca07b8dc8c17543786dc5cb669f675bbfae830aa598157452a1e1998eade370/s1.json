@@ -1,0 +1,74 @@
+{
+  "raw": "aca07b8dc8c17543786dc5cb669f675bbfae830aa598157452a1e1998eade370",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "失败：期望生成仅含允许命令的 /app/apply_macros.vim，并在 headless Vim 退出 0 后使 /app/input.csv 与 expected.csv 字节一致；实际最终自述脚本不存在、input.csv 未转换，评分 reward=0.0，无部分奖励。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "最终状态直接报告未创建脚本且 input.csv 未修改；verdict 给出 0.0。awk 验证的转换逻辑虽正确，但不是可评分交付物。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可证实的相关偏离在 step:7：完整 1M 行上运行逐行 `:%normal!` 候选时超时被杀；step:6 的 `time` 缺失属于已绕过的 shell 环境错误；此后 step:9 显示 10 万行约 10.7s，step:10 起仍在重复同一 10 万行测试而未交付。",
+      "evidence": [
+        "step:6",
+        "step:7",
+        "step:9",
+        "step:10"
+      ],
+      "why": "step:6 因缺少 time 在运行 Vim 前失败，step:7 改用 date 后完整文件测试超时。step:9 给出规模化风险，step:10 开始重复相同基准。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "机制推断：以逐行 `:%normal!` 宏为主方案使工作量随 1M 行线性放大并在 step:7 超时；10 万行约 10.7s 的观测已提示规模化不可行，但后续只反复跑相同基准，且测试通过命令行 `-c` 追加执行/退出而非整合进最终脚本，最终未留下 /app/apply_macros.vim。",
+      "evidence": [
+        "step:7",
+        "step:9",
+        "step:10",
+        "final"
+      ],
+      "why": "超时、性能数据、通过 -c 测试以及最终无脚本均是观察到的行为链；至于未换策略是否因回合或时间耗尽、或对约束理解困难，缺少更直接记录。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "影响：未生成 /app/apply_macros.vim，/app/input.csv 保持未转换，退出 0/字节匹配等验收均未达成，最终 reward=0.0。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "最终报告确认核心交付物缺失且输入未修改；verdict 显示 0.0。其 stderr 还有 uv 下载失败与 uvx 缺失，评分环境可能未完整运行测试，但交付物本就缺失，不能仅归因于环境。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "可迁移能力：规模感知的性能外推与方案取舍（由 10 万行≈10.7s 推演 1M 行预算）、在严格命令集下设计整体替换或宏组合，以及按最终 harness 形式尽快完成并验证交付物；重复同一小规模基准不产生新信息。",
+      "evidence": [
+        "step:7",
+        "step:9",
+        "step:10",
+        "step:19"
+      ],
+      "why": "step:7 超时与 step:9 性能数据支持需要规模外推；step:10 至 step:19 的相同重复显示迭代未收敛。具体替代 Vim 方案未在轨迹中验证，故仅是能力建议。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "middle",
+    "root": 10,
+    "unit": "action",
+    "length": 19,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

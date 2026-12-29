@@ -1,0 +1,74 @@
+{
+  "raw": "6841e0f6f1dd12e5c5d0f8142bd04864a26a0f63aeced123e08f4b9df895223a",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标未完全达成：最终 success=false、raw_score=0.3 属部分奖励而非全败；至少三次 defeat 返回“Requirements not met”，另两次成功。",
+      "evidence": [
+        "step:32",
+        "step:45",
+        "step:81",
+        "verdict"
+      ],
+      "why": "三次击败尝试明确失败，step:97/123 另有成功，verdict 给出部分分数而非零分。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可观测的目标级失败发生在 step:32 的 defeat Ira_Blackvale；此前动作均报告 success=true，无更早失败证据。",
+      "evidence": [
+        "step:32"
+      ],
+      "why": "此前仅见购买、饮用、仪式和移动成功；隐藏条件是否更早未满足无法直接观察。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "机制是未验证的隐含前置条件尚未满足就尝试击败，且失败后多数回合未继续补足；后续追加仪式的回合能恢复成功，支持该解释。",
+      "evidence": [
+        "step:32",
+        "step:110",
+        "step:111",
+        "step:123"
+      ],
+      "why": "step:110 失败后继续执行额外增益并于 step:123 成功；step:32 失败后无恢复动作。具体缺少哪些增益无法由反馈确认。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Ira_Blackvale、Finn_Duskwood、Zara_Millward 三次任务目标未达成，另两次成功；最终评分为 success=false、raw_score=0.3。",
+      "evidence": [
+        "step:32",
+        "step:45",
+        "step:81",
+        "verdict"
+      ],
+      "why": "三次失败与两次成功均有明确环境反馈，verdict 汇总为部分奖励。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升隐含前置条件的迭代满足与预算管理能力：失败提示后保留动作补试未覆盖的增益，并在首次击败前预留恢复步数。",
+      "evidence": [
+        "step:32",
+        "step:110",
+        "step:111",
+        "step:123"
+      ],
+      "why": "step:110 后追加动作最终成功，而 step:32 已耗尽可用步骤后失败；该策略建议为推断。"
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 32,
+    "unit": "interaction",
+    "length": 123,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

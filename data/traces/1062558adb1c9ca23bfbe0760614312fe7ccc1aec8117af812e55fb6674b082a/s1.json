@@ -1,0 +1,73 @@
+{
+  "raw": "1062558adb1c9ca23bfbe0760614312fe7ccc1aec8117af812e55fb6674b082a",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict establishes partial credit: the run completed all stages and defeated the boss, but official success was false with a relative score of 0.[number] and raw score 418.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports status ok, success false, and a positive relative score, which supports partial rather than full success or unscored failure."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No earliest supported deviation phase can be fixed because the visible API decisions all executed successfully and the missing shop details and combat hands/intents prevent distinguishing a planning, action, or other deviation.",
+      "evidence": [
+        "step:5",
+        "step:6"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Step 5 shows HP loss in combat and step 6 shows purchases before the boss, but neither the full combat inputs nor shop/heal economics are visible, so the earliest relevant phase cannot be identified."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "No specific mechanism is established for the score shortfall; shop allocation, combat sequencing, deck/draw-cycle effects, and unavailable heal economics remain unresolved alternatives.",
+      "evidence": [
+        "step:5",
+        "step:6",
+        "step:7"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The trace is truncated around the critical hands, enemy intents, offers, and heal price. The final score and stage successes alone do not identify whether any choice was suboptimal."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered resulting state was suboptimal despite defeating the boss: final HP was 38, gold 260, raw score 418, and official success was false.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict records an incomplete relative score, and the boss response confirms the resulting HP and gold. There is no evidence of missing stages, extra side effects, or execution failure."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve pre-execution resource-allocation planning, including how purchases and combat sequencing trade HP and gold across the run.",
+      "evidence": [
+        "verdict",
+        "step:6",
+        "step:7"
+      ],
+      "primary": "PLAN",
+      "why": "The run reached the boss and won but fell short on final resources; better planning of defensive versus offensive spending is the most transferable inferred improvement, without asserting a specific root cause."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 6,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

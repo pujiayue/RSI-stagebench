@@ -1,0 +1,80 @@
+{
+  "raw": "59069a89a36fda38a17e4a4b471d8f4b94ec7150c540e8874c0b535e9a9b60ff",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Official verdict reports raw_score 0.4, completion_rate 1.0, and success false, indicating partial achievement across the five tasks rather than full success or zero credit.",
+      "evidence": [
+        "verdict",
+        "step:47",
+        "step:80",
+        "step:26"
+      ],
+      "primary": "PARTIAL",
+      "why": "Two observed defeat attempts succeeded and one of several failed attempts is cited; the verdict explicitly assigns a nonzero partial score while marking overall success false."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "The earliest evidenced deviation is in planning the required preconditions for the defeat targets, not in action syntax or delivery format.",
+      "evidence": [
+        "step:26",
+        "step:62",
+        "step:104"
+      ],
+      "primary": "PLAN",
+      "why": "All submitted actions were accepted individually, but three planned sequences ended with defeat rejected because requirements were not met; this points to incomplete prerequisite planning before execution. The exact omitted prerequisite is not exposed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent's inferred plans failed to include or correctly sequence a prerequisite needed for some targets, producing unmet-requirement defeat failures.",
+      "evidence": [
+        "step:12",
+        "step:26",
+        "step:62",
+        "step:104"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The first failed sequence spends many steps on repeated rituals and tonics, including swiftness_tonic, and then reaches the target only to receive 'Requirements not met'; similar failures recur. This supports a bad prerequisite inference rather than a tool or environment failure, though the hidden rule is not directly observable."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting plans left three targets undefeated because their defeat actions were rejected for unmet requirements, despite successful completion of two other targets.",
+      "evidence": [
+        "verdict",
+        "step:26",
+        "step:62",
+        "step:104"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "Each cited failure observation explicitly says the target cannot be defeated yet because requirements are not met, so the delivered world state does not achieve those goals."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve inference of hidden prerequisites from demonstrations and construct action plans that satisfy them within the step budget.",
+      "evidence": [
+        "verdict",
+        "step:26",
+        "step:62"
+      ],
+      "primary": "PLAN",
+      "why": "The repeated failures occur only after complete planned sequences, so better decomposition and prerequisite reasoning is the main transferable target; this recommendation is inferred from the pattern and does not assume a specific hidden rule."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "interaction",
+    "length": 104,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

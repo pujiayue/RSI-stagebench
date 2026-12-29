@@ -1,0 +1,19 @@
+{
+  "raw": "1d00f6c3ec5eff735146a07378bd54fa22631c939080f51e6d88d5e9f7f452bb",
+  "suite": "Terminal-Bench",
+  "task_id": "caffe-cifar-10",
+  "capture": "timeout_missing_tool_log",
+  "interruption": {
+    "timeout_seconds": 360,
+    "turn_endings": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls"
+    ]
+  },
+  "task_checksum": "69e68a75ace210a7fdbce0d1605c0d530a7b5119791d91c6786f84313b30fc3a",
+  "steps": []
+}

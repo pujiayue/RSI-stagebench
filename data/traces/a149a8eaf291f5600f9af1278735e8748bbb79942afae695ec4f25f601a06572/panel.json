@@ -1,0 +1,37 @@
+{
+  "raw": "a149a8eaf291f5600f9af1278735e8748bbb79942afae695ec4f25f601a06572",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0011",
+  "parent_panel_sha256": "3071cb1c10ed87fb9e15386241e7d927623d27c0e914f1f279481de6fb003038",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0011-873b5520cc35932a",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Dax_Starwick yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 6046620699690060586
+    }
+  }
+}

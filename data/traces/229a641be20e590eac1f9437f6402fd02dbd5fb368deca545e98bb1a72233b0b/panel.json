@@ -1,0 +1,37 @@
+{
+  "raw": "229a641be20e590eac1f9437f6402fd02dbd5fb368deca545e98bb1a72233b0b",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0017",
+  "parent_panel_sha256": "e774de6179ae698c7677a44b141df45163855b8fcbecdf499ad91c7ff821be74",
+  "binding": "archived_roles",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0017-09789da9b01255ff",
+      "trials": 1,
+      "parent": 0.2
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Edith_Ravenmoor yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 15251520513122716492
+    }
+  }
+}

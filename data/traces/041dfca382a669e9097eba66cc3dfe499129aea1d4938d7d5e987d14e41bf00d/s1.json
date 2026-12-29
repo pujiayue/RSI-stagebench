@@ -1,0 +1,75 @@
+{
+  "raw": "041dfca382a669e9097eba66cc3dfe499129aea1d4938d7d5e987d14e41bf00d",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records partial success: 4 of 5 checks passed, 1 failed, with success false and reward 0.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict object explicitly states classification 'partial', partial_success true, failed 1, passed 4, total 5, and success false."
+    },
+    "L": {
+      "basis": "unknown",
+      "claim": "No earliest supported deviation in interpretation, planning, action, checking, or reporting is established.",
+      "evidence": [
+        "step:11",
+        "step:14",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "Searches returned [person] as the only classical artist with at least 22 followers, and the follow was verified. The verdict shows a failed check but does not identify a phase or specific defective agent step."
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "No specific causal mechanism for the single failed check is supported by the trace.",
+      "evidence": [
+        "step:13",
+        "step:14",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The observed searches and successful follow are consistent with the stated goal, while the verdict does not disclose which condition failed. A task misread, API error, state error, or verifier-specific issue therefore cannot be distinguished."
+    },
+    "I": {
+      "basis": "unknown",
+      "claim": "The exact downstream impact is unresolved because the failed verifier condition is not identified.",
+      "evidence": [
+        "verdict",
+        "step:14"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The verdict establishes one failed check, but the trace shows the apparent target followed and verified. Without the failed assertion, the impact cannot be classified confidently as a wrong result, missing target, or other defect."
+    },
+    "T": {
+      "basis": "unknown",
+      "claim": "No specific transferable improvement target is justified without identifying why the verifier check failed.",
+      "evidence": [
+        "step:14",
+        "verdict"
+      ],
+      "primary": "UNKNOWN",
+      "why": "The visible workflow included eligibility cross-checks and post-follow verification, and no evidence isolates a validation, planning, tool, state, code, or environment change that would address the unknown failed condition."
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 15,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

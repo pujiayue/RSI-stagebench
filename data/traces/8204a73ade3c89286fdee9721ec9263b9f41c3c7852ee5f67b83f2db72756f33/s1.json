@@ -1,0 +1,73 @@
+{
+  "raw": "8204a73ade3c89286fdee9721ec9263b9f41c3c7852ee5f67b83f2db72756f33",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "Expected full success by marking exactly all mines on one board; the official verdict is score 0.0 with success false after the step budget was exhausted.",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict records a failed outcome with zero score, and step 30 reports the budget exhaustion terminal failure."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The first material action deviation is clicking (1,3) at step 11 even though the revealed 1 at (0,3) made it the only hidden neighboring cell and therefore a forced mine.",
+      "evidence": [
+        "step:10",
+        "step:11"
+      ],
+      "primary": "ACTION",
+      "why": "Step 10's board shows the relevant clue and hidden cell; step 11 records click(1,3), which immediately restarts the board."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The agent failed to apply the Minesweeper constraint inference and clicked a cell forced to be a mine instead of marking or avoiding it.",
+      "evidence": [
+        "step:10",
+        "step:11"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "At step 10, the 1 at (0,3) has only (1,3) unrevealed, so the click at step 11 reflects an invalid local inference or missing prerequisite check; the restart confirms the consequence."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "Execution ended without a usable successful result: the step budget was exhausted after repeated restarts and no mines were marked in the trace.",
+      "evidence": [
+        "step:30",
+        "verdict"
+      ],
+      "primary": "EXECUTION_FAILURE",
+      "why": "The terminal event explicitly reports budget exhaustion, and the verdict records success false; the visible action trace contains only click operations, so the required board state was never achieved."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning and constraint-based reasoning by deriving forced mines from revealed numbers, prioritizing marks, and avoiding speculative clicks that cause restarts or consume the budget.",
+      "evidence": [
+        "step:10",
+        "step:11",
+        "step:30"
+      ],
+      "primary": "PLAN",
+      "why": "The forced-mine miss at step 11 and eventual budget exhaustion indicate that better prerequisite reasoning and action ordering would address the observed failure; this is a recommendation inferred from the trace."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "state",
+    "depth": "early",
+    "root": 4,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

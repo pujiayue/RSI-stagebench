@@ -1,0 +1,26 @@
+{
+  "raw": "98c33e5fe596d43dee92a9498d7aaff6913501ee495b7cc162aa99c5149aaab7",
+  "suite": "Terminal-Bench",
+  "task_id": "compile-compcert",
+  "capture": "timeout_missing_tool_log",
+  "interruption": {
+    "timeout_seconds": 360,
+    "turn_endings": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls"
+    ]
+  },
+  "task_checksum": "3c434d30e5ba4180232b09188d6f1e8e15a8e8e8f748fe479175757384a8d39e",
+  "steps": []
+}

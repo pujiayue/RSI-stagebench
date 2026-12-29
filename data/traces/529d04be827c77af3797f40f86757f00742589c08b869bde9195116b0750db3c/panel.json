@@ -1,0 +1,37 @@
+{
+  "raw": "529d04be827c77af3797f40f86757f00742589c08b869bde9195116b0750db3c",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-205001",
+  "parent_panel_sha256": "02698b9d6cca37f385ca70800a7e6290aa552e01cdd7c4eb27150596444c61ce",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-205001-2391c4fa5f04bcd9",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.3904761904761905
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.16363636363636364
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Sabel_Greywing yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 7718899770216613967
+    }
+  }
+}

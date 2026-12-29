@@ -1,0 +1,50 @@
+{
+  "raw": "fe3bb078cc634c511d233ebdb7a6bafdccfb2a85c97ff15e3e7f543151ddabb0",
+  "suite": "Terminal-Bench",
+  "source": "mteb-retrieve",
+  "parent_panel_sha256": "49bd5fc329aca58c0fd76301abf763718a735cb454af54d78315a214fc52203a",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "mteb-retrieve",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:1690268b1a0af7ce966e1e7136698e26151eb9528bf6cf7dd967d2f30e2a4dd5"
+    },
+    "V2": {
+      "task": "mteb-leaderboard",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:9b784274a38a1e7c5c518796f3bcf2f29692921538bbecbdf249615a9dcfe5d6"
+    },
+    "V3": {
+      "task": "gcode-to-text",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:174ac52b2c4ae7e2bad19ae1f5e61ee91b1344c8ab1bf57bed5333c15249a402"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "lines[0].strip() == expected",
+    "assertion_lines": [
+      15,
+      15
+    ],
+    "establishes_lines": [
+      16,
+      15
+    ],
+    "precedes_lines": [
+      10,
+      14
+    ],
+    "test": "test_data_matches"
+  }
+}

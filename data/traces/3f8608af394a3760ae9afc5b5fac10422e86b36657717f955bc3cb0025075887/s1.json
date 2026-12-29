@@ -1,0 +1,77 @@
+{
+  "raw": "3f8608af394a3760ae9afc5b5fac10422e86b36657717f955bc3cb0025075887",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict records success=false and raw_score=0.0, so the defeat task failed without verified partial credit.",
+      "evidence": [
+        "verdict",
+        "step:5"
+      ],
+      "primary": "FAIL",
+      "why": "The verdict is explicit, and the first target remains undefeated after 'Cannot defeat Oren_Marshwick yet. Requirements not met.' The nonzero completion_rate does not constitute verified partial credit because raw_score is 0.0."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The action plan omitted prerequisite ritual and potion repetitions demonstrated before attempting the final defeat.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:5"
+      ],
+      "primary": "PLAN",
+      "why": "In the first task the agent performs only iron_oath once and drinks thunder_essence once before immediately scheduling defeat. Demonstrations show extensive repetition of abilities or potions before a successful defeat, so the relevant deviation is missing prerequisites in planning rather than an invalid travel or purchase."
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "The agent made an invalid inference that one use of each available ritual or potion was sufficient, leaving required prerequisites unmet.",
+      "evidence": [
+        "step:3",
+        "step:4",
+        "step:5",
+        "step:9"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The repeated pattern of one ritual and one potion followed by a failed defeat across episodes supports a missing-prerequisite/invalid-inference explanation. The demonstrations do not support the claim that a single application suffices; however, the exact hidden prerequisite formula is not shown."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The resulting state is wrong because every attempted target defeat fails and the official outcome remains unsuccessful.",
+      "evidence": [
+        "verdict",
+        "step:5",
+        "step:11"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict confirms failure, and the environment explicitly reports unmet requirements when defeat is attempted. The target is therefore not defeated as required."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve planning by deriving required prerequisite counts and ordering from the demonstrations before scheduling any defeat action.",
+      "evidence": [
+        "step:4",
+        "step:5",
+        "step:9"
+      ],
+      "primary": "PLAN",
+      "why": "The observable pattern is repeated premature defeat attempts after incomplete prerequisite sequences. Better decomposition and completeness planning before execution is the inferred transferable improvement."
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 5,
+    "unit": "interaction",
+    "length": 38,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

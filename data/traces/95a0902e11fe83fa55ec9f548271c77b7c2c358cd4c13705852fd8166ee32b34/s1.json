@@ -1,0 +1,71 @@
+{
+  "raw": "95a0902e11fe83fa55ec9f548271c77b7c2c358cd4c13705852fd8166ee32b34",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标未成功：官方判定 success=false、reward=0，8项检查中7项通过、1项失败，属于部分得分而非完全失败。观测上歌曲库与播放列表已无2021年后曲目，但仍有1项验收未满足。",
+      "evidence": [
+        "verdict",
+        "step:14"
+      ],
+      "why": "verdict 明确给出 partial_success=true、passed=7/failed=1、reward=0、success=false；step:14 自检显示 remaining violations 为空，因此失败点不在可见的残留违规。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可证据定位的偏差只在评分阶段：此前所有可见操作均成功或已恢复，最终状态自检也无残留违规，无法定位到更早的操作步骤。",
+      "evidence": [
+        "verdict",
+        "step:14"
+      ],
+      "why": "step:6 的401与step:9的builtins.open报错随后均被绕过并恢复，不是持续偏差；step:14 显示最终合规，直到 verdict 才出现1项失败。"
+    },
+    "R": {
+      "basis": "unknown",
+      "claim": "具体失败机制未知：批量删除均返回成功，最终复查无>2021条目，且未披露失败检查内容；不能归因于分页、删除逻辑或年份边界，这些只是未验证假设。",
+      "evidence": [
+        "step:13",
+        "step:14",
+        "verdict"
+      ],
+      "why": "step:13 显示删除调用成功，step:14 显示库与各播放列表均无违规；verdict 仅给出1项失败而无具体检查项，缺少判定失败原因的证据。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "最终Spotify状态为歌曲库10首、8个播放列表均无2021年后条目，任务已标记完成；但评分仍为0且 success=false，形成7项通过、1项失败的部分通过整体失败结果。",
+      "evidence": [
+        "step:14",
+        "step:15",
+        "verdict"
+      ],
+      "why": "step:14 报告 library size 10、remaining violations []及各播放列表长度；step:15 标记完成；verdict 却给出官方整体失败且仅7/8通过。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "可改进验收标准对齐与提交前差分校验能力：在规格可能存在歧义时确认年份边界和保留要求，并按权威验收条件复核，而不是仅依赖自定义自检谓词。",
+      "evidence": [
+        "step:14",
+        "verdict"
+      ],
+      "why": "step:14 的自检通过但 verdict 仍有1项失败，提示自检谓词可能与验收条件不完全一致；因失败项未披露，此改进方向仅为推断。"
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 15,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

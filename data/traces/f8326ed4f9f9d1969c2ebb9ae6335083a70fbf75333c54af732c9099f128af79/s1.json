@@ -1,0 +1,54 @@
+{
+  "raw": "f8326ed4f9f9d1969c2ebb9ae6335083a70fbf75333c54af732c9099f128af79",
+  "origin": "frozen_source",
+  "fields": {
+    "D": {
+      "claim": "The archived episode contains a failure.",
+      "basis": "observed",
+      "evidence": [
+        "world:5"
+      ]
+    },
+    "L": {
+      "claim": "world:5",
+      "basis": "observed",
+      "evidence": [
+        "world:5"
+      ]
+    },
+    "R": {
+      "claim": "The frozen reference provides no confirmed root cause.",
+      "basis": "unknown",
+      "evidence": []
+    },
+    "I": {
+      "claim": "Subepisode unsuccessful at closure",
+      "basis": "observed",
+      "evidence": [
+        "world:5"
+      ]
+    },
+    "T": {
+      "claim": "Verify prerequisites before the attempted action",
+      "basis": "inferred",
+      "evidence": [
+        "world:5"
+      ]
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 5,
+    "unit": "interaction",
+    "length": 29,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "world": "source_verifier_event",
+    "labels": [
+      "world:5"
+    ]
+  }
+}

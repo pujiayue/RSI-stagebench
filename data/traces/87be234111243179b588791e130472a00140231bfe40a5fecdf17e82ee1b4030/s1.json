@@ -1,0 +1,70 @@
+{
+  "raw": "87be234111243179b588791e130472a00140231bfe40a5fecdf17e82ee1b4030",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标失败：应标记出全部地雷且不标安全格，实际未完成任何标雷，8次踩雷重开后在30步耗尽，最终得分0.0，并非部分奖励。",
+      "evidence": [
+        "verdict",
+        "step:30"
+      ],
+      "why": "verdict显示success=false、raw_score=0.0；step:30显示remaining_steps=0且step budget exhausted。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可观察的偏差在step:2：点击已揭开的(0,3)，棋盘无变化且success=false；随后step:4首次点击未知雷格导致重开。",
+      "evidence": [
+        "step:2",
+        "step:4"
+      ],
+      "why": "step:2前后(board)相同且该格已显示为1，属无效重复点击；step:4的environment_response为restart，restart_count升至1。无效点击本身未致败，但显示早期状态跟踪偏差。"
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "机制是仅点击、从不mark，且重复点击已揭开格或直接试点未知边界格；这既无法满足标出全部雷的目标，又反复踩雷重置。",
+      "evidence": [
+        "step:2",
+        "step:13",
+        "step:28"
+      ],
+      "why": "step:2/3显示重复点开已揭开格；step:13和step:28均为未知格点击后触发restart，整段可见动作均无mark。'未做约束推理'是推断，但未标记与踩雷是直接观察。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "下游影响是8次重开清空局部进度，最终棋盘仍大量未揭开且没有任何标记，步数预算耗尽并获0.0分失败。",
+      "evidence": [
+        "step:29",
+        "step:30",
+        "verdict"
+      ],
+      "why": "step:29显示重开后仅部分区域揭开；step:30显示remaining_steps=0、restart_count=8；verdict确认success=false且raw_score=0.0。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升基于数字约束推断雷/安全格及维护棋盘状态的能力：先标记确定雷、再点确定安全格，并避免重复点击已揭开格或盲点未知边界格。",
+      "evidence": [
+        "step:2",
+        "step:13",
+        "step:28"
+      ],
+      "why": "上述改进由重复无效点击和连续踩雷重开推断而来；改善推理与状态记忆可能减少重开并腾出步数完成标雷。"
+    }
+  },
+  "fault": {
+    "scope": "systemic",
+    "type": "planning",
+    "depth": "early",
+    "root": 2,
+    "unit": "interaction",
+    "length": 30,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

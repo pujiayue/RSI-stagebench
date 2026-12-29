@@ -1,0 +1,70 @@
+{
+  "raw": "d6a54c0fbadbf3665015449cb13b78f0f70f26bdea324d277a4c0bd0b68aceee",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official evaluation records partial success: 7 of 9 required checks passed, 2 failed, full success was false, and reward was 0.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly sets partial_success to true and success to false with passed=7 and failed=2."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The earliest supported deviation is in step 3's transaction-filtering code, which caps eligible June 1 transactions at 23:55:00.",
+      "evidence": [
+        "step:3"
+      ],
+      "primary": "ACTION",
+      "why": "The executed script explicitly applies created_at <= '2023-06-01T23:55:00', rather than covering the full inclusive day."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The eligibility filter uses an arbitrary end-of-day cutoff and can omit valid received payments made later on June 1.",
+      "evidence": [
+        "step:3"
+      ],
+      "primary": "IMPLEMENTATION",
+      "why": "The filter logic visibly excludes the final five minutes of the stated inclusive date window; omission of targets is the supported explanation for the partial verdict, though individual omitted transaction times are not shown."
+    },
+    "I": {
+      "basis": "inferred",
+      "claim": "Some required target transactions were not fully handled, producing partial rather than full completion.",
+      "evidence": [
+        "verdict",
+        "step:3"
+      ],
+      "primary": "INCOMPLETE",
+      "why": "The verdict reports two failed checks and no full success, while the transaction filter has a plausible coverage gap; the verdict does not identify the exact missed transactions."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Correct the date-boundary logic to cover the entire final included day instead of imposing an arbitrary 23:55 cutoff.",
+      "evidence": [
+        "step:3"
+      ],
+      "primary": "CODE",
+      "why": "Changing the eligibility condition to include all of June 1 directly addresses the observed filtering defect; verifying complete coverage before completion is also advisable but secondary."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 3,
+    "unit": "action",
+    "length": 4,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

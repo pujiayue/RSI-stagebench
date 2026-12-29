@@ -1,0 +1,1312 @@
+{
+  "raw": "733b85c7359fefa88f8b7cac9f8ace61ab5e83058bf927961ecb3a8b222a4bcc",
+  "suite": "SelfImprove Text",
+  "task_id": "train-heros_journey-d3-0014",
+  "game": "heros_journey",
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "You are playing an adventure game. Study the demonstration episodes and the task below.\n\nAvailable actions:\n  go [location]       — travel to a location\n  buy [object]        — purchase an item at the current location\n  get [object]        — pick up a free item at the current location\n  defeat [enemy]      — defeat an enemy at their location\n  rescue [npc]        — rescue an NPC at their location\n  perform [ritual]    — perform a ritual\n  drink [potion]      — drink a potion\n  check_inventory     — list your current items\n  check_location      — show your current location\n\nThe rules shown for your task may be incomplete. Infer missing requirements from the demonstrations.\nSubmit your complete ordered action sequence in ONE response. You will not receive observations while planning.\nYour action budget is 36 steps. Submit at most 36 actions; only the first 36 will be executed.\nThe environment executes actions in order and records the real observation after each step. A failed action counts toward the budget, and later actions still execute in order. Execution stops when the goal is reached, the budget is exhausted, or your sequence ends.\nDo not invent observations or include conditional branches in the action sequence.\n\nOutput ONLY a JSON object with this structure:\n{\"actions\": [{\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}, {\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}]}\n\n=== World ===\n\n[Entities]\n[ Mira_Dunmere ]  class: cleric  |  role: shaman  |  rank: cleric  |  @ glassworks\n[ Fenn_Marshwick ]  class: envoy  |  role: warrior  |  rank: scribe  |  @ farmstead\n[ Petra_Hollowfen ]  class: noble  |  role: berserker  |  rank: serf  |  @ manor\n[ Finn_Coldwater ]  class: ranger  |  role: soldier  |  rank: alchemist  |  @ granary\n[ Hadwin_Thornfield ]  class: cleric  |  role: berserker  |  rank: scribe  |  @ tannery\n[ Veric_Ravenmoor ]  class: noble  |  role: shaman  |  rank: alchemist  |  @ inn\n\n[Items]\n[ blue_short_spear ]  @ armory  |  cost: 30\n[ crimson_long_axe ]  @ armory  |  cost: 30\n[ white_short_mace ]  @ armory  |  cost: 30\n\n[Start of Demonstration Episodes]\n=== Episode: defeat Hadwin_Thornfield ===\n[ Hadwin_Thornfield ]  class: cleric  |  role: berserker  |  rank: scribe  |  @ tannery\n[ blue_short_spear ]  @ armory  |  cost: 30\n[ frost_mark ]  @ armory\n[ iron_draught ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy blue_short_spear\n  Bought blue_short_spear for 30 currency (remaining: 470). You now have blue_short_spear.\n> perform frost_mark\n  Performed frost_mark.\n> drink iron_draught\n  Drank iron_draught.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> go tannery\n  Traveled to tannery. You are now at tannery.\n> defeat Hadwin_Thornfield\n  Defeated Hadwin_Thornfield! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Petra_Hollowfen ===\n[ Petra_Hollowfen ]  class: noble  |  role: berserker  |  rank: serf  |  @ manor\n[ iron_draught ]  @ armory\n[ frost_mark ]  @ armory\n[ white_short_mace ]  @ armory  |  cost: 30\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy white_short_mace\n  Bought white_short_mace for 30 currency (remaining: 470). You now have white_short_mace.\n> perform frost_mark\n  Performed frost_mark.\n> drink iron_draught\n  Drank iron_draught.\n> drink strength_brew\n  Drank strength_brew.\n> drink strength_brew\n  Drank strength_brew.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> drink ember_flask\n  Drank ember_flask.\n> drink ember_flask\n  Drank ember_flask.\n> drink ember_flask\n  Drank ember_flask.\n> go manor\n  Traveled to manor. You are now at manor.\n> defeat Petra_Hollowfen\n  Defeated Petra_Hollowfen! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Fenn_Marshwick ===\n[ Fenn_Marshwick ]  class: envoy  |  role: warrior  |  rank: scribe  |  @ farmstead\n[ white_short_mace ]  @ armory  |  cost: 30\n[ iron_draught ]  @ armory\n[ frost_mark ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy white_short_mace\n  Bought white_short_mace for 30 currency (remaining: 470). You now have white_short_mace.\n> perform frost_mark\n  Performed frost_mark.\n> drink iron_draught\n  Drank iron_draught.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> go farmstead\n  Traveled to farmstead. You are now at farmstead.\n> defeat Fenn_Marshwick\n  Defeated Fenn_Marshwick! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Mira_Dunmere ===\n[ Mira_Dunmere ]  class: cleric  |  role: shaman  |  rank: cleric  |  @ glassworks\n[ frost_mark ]  @ armory\n[ iron_draught ]  @ armory\n[ crimson_long_axe ]  @ armory  |  cost: 30\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy crimson_long_axe\n  Bought crimson_long_axe for 30 currency (remaining: 470). You now have crimson_long_axe.\n> perform frost_mark\n  Performed frost_mark.\n> drink iron_draught\n  Drank iron_draught.\n> go glassworks\n  Traveled to glassworks. You are now at glassworks.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> defeat Mira_Dunmere\n  Defeated Mira_Dunmere! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Veric_Ravenmoor ===\n[ Veric_Ravenmoor ]  class: noble  |  role: shaman  |  rank: alchemist  |  @ inn\n[ blue_short_spear ]  @ armory  |  cost: 30\n[ iron_draught ]  @ armory\n[ frost_mark ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy blue_short_spear\n  Bought blue_short_spear for 30 currency (remaining: 470). You now have blue_short_spear.\n> perform frost_mark\n  Performed frost_mark.\n> drink iron_draught\n  Drank iron_draught.\n> drink ember_flask\n  Drank ember_flask.\n> drink ember_flask\n  Drank ember_flask.\n> drink ember_flask\n  Drank ember_flask.\n> drink ember_flask\n  Drank ember_flask.\n> drink ember_flask\n  Drank ember_flask.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink strength_brew\n  Drank strength_brew.\n> drink strength_brew\n  Drank strength_brew.\n> drink strength_brew\n  Drank strength_brew.\n> drink strength_brew\n  Drank strength_brew.\n> drink strength_brew\n  Drank strength_brew.\n> go inn\n  Traveled to inn. You are now at inn.\n> defeat Veric_Ravenmoor\n  Defeated Veric_Ravenmoor! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Finn_Coldwater ===\n[ Finn_Coldwater ]  class: ranger  |  role: soldier  |  rank: alchemist  |  @ granary\n[ frost_mark ]  @ armory\n[ iron_draught ]  @ armory\n[ white_short_mace ]  @ armory  |  cost: 30\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy white_short_mace\n  Bought white_short_mace for 30 currency (remaining: 470). You now have white_short_mace.\n> perform frost_mark\n  Performed frost_mark.\n> drink iron_draught\n  Drank iron_draught.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> drink thunder_essence\n  Drank thunder_essence.\n> drink thunder_essence\n  Drank thunder_essence.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> go granary\n  Traveled to granary. You are now at granary.\n> defeat Finn_Coldwater\n  Defeated Finn_Coldwater! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n[End of Demonstration Episodes]\n\n=== Your task: defeat Dorian_Duskwood ===\n[ Dorian_Duskwood ]  class: ranger  |  role: shaman  |  rank: alchemist  |  @ tower\n[ frost_mark ]  @ armory\n[ iron_draught ]  @ armory\n[ black_tiny_blade ]  @ armory  |  cost: 30\n",
+      "action": "{\"actions\": [{\"action\": \"go\", \"argument\": \"armory\"}, {\"action\": \"buy\", \"argument\": \"black_tiny_blade\"}, {\"action\": \"perform\", \"argument\": \"frost_mark\"}, {\"action\": \"drink\", \"argument\": \"iron_draught\"}, {\"action\": \"drink\", \"argument\": \"ember_flask\"}, {\"action\": \"drink\", \"argument\": \"ember_flask\"}, {\"action\": \"drink\", \"argument\": \"ember_flask\"}, {\"action\": \"drink\", \"argument\": \"ember_flask\"}, {\"action\": \"drink\", \"argument\": \"ember_flask\"}, {\"action\": \"drink\", \"argument\": \"thunder_essence\"}, {\"action\": \"drink\", \"argument\": \"thunder_essence\"}, {\"action\": \"drink\", \"argument\": \"thunder_essence\"}, {\"action\": \"drink\", \"argument\": \"thunder_essence\"}, {\"action\": \"drink\", \"argument\": \"thunder_essence\"}, {\"action\": \"drink\", \"argument\": \"strength_brew\"}, {\"action\": \"drink\", \"argument\": \"strength_brew\"}, {\"action\": \"drink\", \"argument\": \"strength_brew\"}, {\"action\": \"drink\", \"argument\": \"strength_brew\"}, {\"action\": \"drink\", \"argument\": \"strength_brew\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"go\", \"argument\": \"tower\"}, {\"action\": \"defeat\", \"argument\": \"Dorian_Duskwood\"}]}",
+      "status": "finished"
+    },
+    {
+      "step": 2,
+      "prompt": "You are playing an adventure game. Study the demonstration episodes and the task below.\n\nAvailable actions:\n  go [location]       — travel to a location\n  buy [object]        — purchase an item at the current location\n  get [object]        — pick up a free item at the current location\n  defeat [enemy]      — defeat an enemy at their location\n  rescue [npc]        — rescue an NPC at their location\n  perform [ritual]    — perform a ritual\n  drink [potion]      — drink a potion\n  check_inventory     — list your current items\n  check_location      — show your current location\n\nThe rules shown for your task may be incomplete. Infer missing requirements from the demonstrations.\nSubmit your complete ordered action sequence in ONE response. You will not receive observations while planning.\nYour action budget is 34 steps. Submit at most 34 actions; only the first 34 will be executed.\nThe environment executes actions in order and records the real observation after each step. A failed action counts toward the budget, and later actions still execute in order. Execution stops when the goal is reached, the budget is exhausted, or your sequence ends.\nDo not invent observations or include conditional branches in the action sequence.\n\nOutput ONLY a JSON object with this structure:\n{\"actions\": [{\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}, {\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}]}\n\n=== World ===\n\n[Entities]\n[ Aldric_Coldwater ]  class: baron  |  role: lorekeeper  |  rank: pilgrim  |  @ harbor\n[ Dax_Dusthaven ]  class: steward  |  role: chirurgeon  |  rank: ranger  |  @ warehouse\n[ Cael_Silverbranch ]  class: scribe  |  role: herbalist  |  rank: cleric  |  @ glassworks\n[ Cress_Blackvale ]  class: cleric  |  role: sentinel  |  rank: herald  |  @ inn\n[ Theron_Dunmere ]  class: baron  |  role: herbalist  |  rank: ranger  |  @ crossroads\n[ Ren_Ironbrook ]  class: scribe  |  role: lorekeeper  |  rank: herald  |  @ vineyard\n\n[Items]\n[ blue_short_blade ]  @ workshop  |  cost: 30\n[ crimson_long_mace ]  @ workshop  |  cost: 30\n[ gold_great_dagger ]  @ workshop  |  cost: 30\n[ grey_long_mace ]  @ workshop  |  cost: 30\n[ purple_standard_dagger ]  @ workshop  |  cost: 30\n\n[Start of Demonstration Episodes]\n=== Episode: defeat Theron_Dunmere ===\n[ Theron_Dunmere ]  class: baron  |  role: herbalist  |  rank: ranger  |  @ crossroads\n[ gold_great_dagger ]  @ workshop  |  cost: 30\n[ frost_mark ]  @ workshop\n[ shadow_elixir ]  @ workshop\n\n> go workshop\n  Traveled to workshop. You are now at workshop.\n> buy gold_great_dagger\n  Bought gold_great_dagger for 30 currency (remaining: 470). You now have gold_great_dagger.\n> perform frost_mark\n  Performed frost_mark.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> go crossroads\n  Traveled to crossroads. You are now at crossroads.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> defeat Theron_Dunmere\n  Defeated Theron_Dunmere! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Cael_Silverbranch ===\n[ Cael_Silverbranch ]  class: scribe  |  role: herbalist  |  rank: cleric  |  @ glassworks\n[ shadow_elixir ]  @ workshop\n[ crimson_long_mace ]  @ workshop  |  cost: 30\n[ frost_mark ]  @ workshop\n\n> go workshop\n  Traveled to workshop. You are now at workshop.\n> buy crimson_long_mace\n  Bought crimson_long_mace for 30 currency (remaining: 470). You now have crimson_long_mace.\n> perform frost_mark\n  Performed frost_mark.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> go glassworks\n  Traveled to glassworks. You are now at glassworks.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> defeat Cael_Silverbranch\n  Defeated Cael_Silverbranch! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Dax_Dusthaven ===\n[ Dax_Dusthaven ]  class: steward  |  role: chirurgeon  |  rank: ranger  |  @ warehouse\n[ frost_mark ]  @ workshop\n[ purple_standard_dagger ]  @ workshop  |  cost: 30\n[ shadow_elixir ]  @ workshop\n\n> go workshop\n  Traveled to workshop. You are now at workshop.\n> buy purple_standard_dagger\n  Bought purple_standard_dagger for 30 currency (remaining: 470). You now have purple_standard_dagger.\n> perform frost_mark\n  Performed frost_mark.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> go warehouse\n  Traveled to warehouse. You are now at warehouse.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> defeat Dax_Dusthaven\n  Defeated Dax_Dusthaven! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Aldric_Coldwater ===\n[ Aldric_Coldwater ]  class: baron  |  role: lorekeeper  |  rank: pilgrim  |  @ harbor\n[ frost_mark ]  @ workshop\n[ shadow_elixir ]  @ workshop\n[ grey_long_mace ]  @ workshop  |  cost: 30\n\n> go workshop\n  Traveled to workshop. You are now at workshop.\n> buy grey_long_mace\n  Bought grey_long_mace for 30 currency (remaining: 470). You now have grey_long_mace.\n> perform frost_mark\n  Performed frost_mark.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> go harbor\n  Traveled to harbor. You are now at harbor.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> defeat Aldric_Coldwater\n  Defeated Aldric_Coldwater! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Ren_Ironbrook ===\n[ Ren_Ironbrook ]  class: scribe  |  role: lorekeeper  |  rank: herald  |  @ vineyard\n[ frost_mark ]  @ workshop\n[ blue_short_blade ]  @ workshop  |  cost: 30\n[ shadow_elixir ]  @ workshop\n\n> go workshop\n  Traveled to workshop. You are now at workshop.\n> buy blue_short_blade\n  Bought blue_short_blade for 30 currency (remaining: 470). You now have blue_short_blade.\n> perform frost_mark\n  Performed frost_mark.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> go vineyard\n  Traveled to vineyard. You are now at vineyard.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> defeat Ren_Ironbrook\n  Defeated Ren_Ironbrook! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Cress_Blackvale ===\n[ Cress_Blackvale ]  class: cleric  |  role: sentinel  |  rank: herald  |  @ inn\n[ frost_mark ]  @ workshop\n[ gold_great_dagger ]  @ workshop  |  cost: 30\n[ shadow_elixir ]  @ workshop\n\n> go workshop\n  Traveled to workshop. You are now at workshop.\n> buy gold_great_dagger\n  Bought gold_great_dagger for 30 currency (remaining: 470). You now have gold_great_dagger.\n> perform frost_mark\n  Performed frost_mark.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> drink blood_elixir\n  Drank blood_elixir.\n> go inn\n  Traveled to inn. You are now at inn.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> defeat Cress_Blackvale\n  Defeated Cress_Blackvale! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n[End of Demonstration Episodes]\n\n=== Your task: defeat Bran_Thornfield ===\n[ Bran_Thornfield ]  class: cleric  |  role: lorekeeper  |  rank: herald  |  @ archive\n[ purple_standard_dagger ]  @ workshop  |  cost: 30\n[ shadow_elixir ]  @ workshop\n[ frost_mark ]  @ workshop\n",
+      "action": "{\"actions\": [{\"action\": \"go\", \"argument\": \"workshop\"}, {\"action\": \"buy\", \"argument\": \"purple_standard_dagger\"}, {\"action\": \"perform\", \"argument\": \"frost_mark\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"drink\", \"argument\": \"blood_elixir\"}, {\"action\": \"drink\", \"argument\": \"blood_elixir\"}, {\"action\": \"drink\", \"argument\": \"blood_elixir\"}, {\"action\": \"drink\", \"argument\": \"blood_elixir\"}, {\"action\": \"drink\", \"argument\": \"blood_elixir\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"perform\", \"argument\": \"dawn_chant\"}, {\"action\": \"drink\", \"argument\": \"swiftness_tonic\"}, {\"action\": \"drink\", \"argument\": \"swiftness_tonic\"}, {\"action\": \"drink\", \"argument\": \"swiftness_tonic\"}, {\"action\": \"drink\", \"argument\": \"swiftness_tonic\"}, {\"action\": \"drink\", \"argument\": \"swiftness_tonic\"}, {\"action\": \"drink\", \"argument\": \"iron_draught\"}, {\"action\": \"drink\", \"argument\": \"iron_draught\"}, {\"action\": \"drink\", \"argument\": \"iron_draught\"}, {\"action\": \"go\", \"argument\": \"archive\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"defeat\", \"argument\": \"Bran_Thornfield\"}]}",
+      "status": "finished"
+    },
+    {
+      "step": 3,
+      "prompt": "You are playing an adventure game. Study the demonstration episodes and the task below.\n\nAvailable actions:\n  go [location]       — travel to a location\n  buy [object]        — purchase an item at the current location\n  get [object]        — pick up a free item at the current location\n  defeat [enemy]      — defeat an enemy at their location\n  rescue [npc]        — rescue an NPC at their location\n  perform [ritual]    — perform a ritual\n  drink [potion]      — drink a potion\n  check_inventory     — list your current items\n  check_location      — show your current location\n\nThe rules shown for your task may be incomplete. Infer missing requirements from the demonstrations.\nSubmit your complete ordered action sequence in ONE response. You will not receive observations while planning.\nYour action budget is 34 steps. Submit at most 34 actions; only the first 34 will be executed.\nThe environment executes actions in order and records the real observation after each step. A failed action counts toward the budget, and later actions still execute in order. Execution stops when the goal is reached, the budget is exhausted, or your sequence ends.\nDo not invent observations or include conditional branches in the action sequence.\n\nOutput ONLY a JSON object with this structure:\n{\"actions\": [{\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}, {\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}]}\n\n=== World ===\n\n[Entities]\n[ Ruvan_Greymantle ]  class: minstrel  |  role: mender  |  rank: artisan  |  @ archive\n[ Wren_Blackvale ]  class: envoy  |  role: healer  |  rank: cleric  |  @ harbor\n[ Bran_Silverbranch ]  class: cleric  |  role: duelist  |  rank: baron  |  @ warehouse\n[ Mira_Duskwood ]  class: farmer  |  role: lorekeeper  |  rank: peasant  |  @ glassworks\n[ Cael_Pinehearth ]  class: minstrel  |  role: duelist  |  rank: cleric  |  @ amphitheater\n[ Gareth_Dawnmere ]  class: cleric  |  role: mender  |  rank: peasant  |  @ chapel\n\n[Items]\n[ amber_great_axe ]  @ armory  |  cost: 30\n[ gold_great_blade ]  @ armory  |  cost: 30\n[ teal_colossal_axe ]  @ armory  |  cost: 30\n[ white_short_lance ]  @ armory  |  cost: 30\n\n[Start of Demonstration Episodes]\n=== Episode: defeat Cael_Pinehearth ===\n[ Cael_Pinehearth ]  class: minstrel  |  role: duelist  |  rank: cleric  |  @ amphitheater\n[ ember_flask ]  @ armory\n[ gold_great_blade ]  @ armory  |  cost: 30\n[ veil_seal ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy gold_great_blade\n  Bought gold_great_blade for 30 currency (remaining: 470). You now have gold_great_blade.\n> perform veil_seal\n  Performed veil_seal.\n> drink ember_flask\n  Drank ember_flask.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> go amphitheater\n  Traveled to amphitheater. You are now at amphitheater.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> defeat Cael_Pinehearth\n  Defeated Cael_Pinehearth! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Bran_Silverbranch ===\n[ Bran_Silverbranch ]  class: cleric  |  role: duelist  |  rank: baron  |  @ warehouse\n[ veil_seal ]  @ armory\n[ teal_colossal_axe ]  @ armory  |  cost: 30\n[ ember_flask ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy teal_colossal_axe\n  Bought teal_colossal_axe for 30 currency (remaining: 470). You now have teal_colossal_axe.\n> perform veil_seal\n  Performed veil_seal.\n> drink ember_flask\n  Drank ember_flask.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> go warehouse\n  Traveled to warehouse. You are now at warehouse.\n> perform dawn_chant\n  Performed dawn_chant.\n> perform dawn_chant\n  Performed dawn_chant.\n> defeat Bran_Silverbranch\n  Defeated Bran_Silverbranch! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Wren_Blackvale ===\n[ Wren_Blackvale ]  class: envoy  |  role: healer  |  rank: cleric  |  @ harbor\n[ white_short_lance ]  @ armory  |  cost: 30\n[ ember_flask ]  @ armory\n[ veil_seal ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy white_short_lance\n  Bought white_short_lance for 30 currency (remaining: 470). You now have white_short_lance.\n> perform veil_seal\n  Performed veil_seal.\n> drink ember_flask\n  Drank ember_flask.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> go harbor\n  Traveled to harbor. You are now at harbor.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> defeat Wren_Blackvale\n  Defeated Wren_Blackvale! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Ruvan_Greymantle ===\n[ Ruvan_Greymantle ]  class: minstrel  |  role: mender  |  rank: artisan  |  @ archive\n[ veil_seal ]  @ armory\n[ ember_flask ]  @ armory\n[ amber_great_axe ]  @ armory  |  cost: 30\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy amber_great_axe\n  Bought amber_great_axe for 30 currency (remaining: 470). You now have amber_great_axe.\n> perform veil_seal\n  Performed veil_seal.\n> drink ember_flask\n  Drank ember_flask.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink crimson_vial\n  Drank crimson_vial.\n> drink crimson_vial\n  Drank crimson_vial.\n> drink crimson_vial\n  Drank crimson_vial.\n> drink crimson_vial\n  Drank crimson_vial.\n> drink crimson_vial\n  Drank crimson_vial.\n> go archive\n  Traveled to archive. You are now at archive.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> defeat Ruvan_Greymantle\n  Defeated Ruvan_Greymantle! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Gareth_Dawnmere ===\n[ Gareth_Dawnmere ]  class: cleric  |  role: mender  |  rank: peasant  |  @ chapel\n[ amber_great_axe ]  @ armory  |  cost: 30\n[ ember_flask ]  @ armory\n[ veil_seal ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy amber_great_axe\n  Bought amber_great_axe for 30 currency (remaining: 470). You now have amber_great_axe.\n> perform veil_seal\n  Performed veil_seal.\n> drink ember_flask\n  Drank ember_flask.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink crimson_vial\n  Drank crimson_vial.\n> drink crimson_vial\n  Drank crimson_vial.\n> drink crimson_vial\n  Drank crimson_vial.\n> drink crimson_vial\n  Drank crimson_vial.\n> go chapel\n  Traveled to chapel. You are now at chapel.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> defeat Gareth_Dawnmere\n  Defeated Gareth_Dawnmere! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Mira_Duskwood ===\n[ Mira_Duskwood ]  class: farmer  |  role: lorekeeper  |  rank: peasant  |  @ glassworks\n[ teal_colossal_axe ]  @ armory  |  cost: 30\n[ veil_seal ]  @ armory\n[ ember_flask ]  @ armory\n\n> go armory\n  Traveled to armory. You are now at armory.\n> buy teal_colossal_axe\n  Bought teal_colossal_axe for 30 currency (remaining: 470). You now have teal_colossal_axe.\n> perform veil_seal\n  Performed veil_seal.\n> drink ember_flask\n  Drank ember_flask.\n> go glassworks\n  Traveled to glassworks. You are now at glassworks.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform ember_rite\n  Performed ember_rite.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> perform iron_oath\n  Performed iron_oath.\n> defeat Mira_Duskwood\n  Defeated Mira_Duskwood! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n[End of Demonstration Episodes]\n\n=== Your task: defeat Brynn_Ironbrook ===\n[ Brynn_Ironbrook ]  class: farmer  |  role: mender  |  rank: peasant  |  @ watchtower\n[ veil_seal ]  @ armory\n[ purple_standard_sword ]  @ armory  |  cost: 30\n[ ember_flask ]  @ armory\n",
+      "action": "{\"actions\": [{\"action\": \"go\", \"argument\": \"armory\"}, {\"action\": \"buy\", \"argument\": \"purple_standard_sword\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"drink\", \"argument\": \"ember_flask\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"crimson_vial\"}, {\"action\": \"drink\", \"argument\": \"crimson_vial\"}, {\"action\": \"drink\", \"argument\": \"crimson_vial\"}, {\"action\": \"drink\", \"argument\": \"crimson_vial\"}, {\"action\": \"go\", \"argument\": \"watchtower\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"defeat\", \"argument\": \"Brynn_Ironbrook\"}, {\"action\": \"drink\", \"argument\": \"crimson_vial\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"defeat\", \"argument\": \"Brynn_Ironbrook\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"ember_rite\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"defeat\", \"argument\": \"Brynn_Ironbrook\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"perform\", \"argument\": \"iron_oath\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"defeat\", \"argument\": \"Brynn_Ironbrook\"}]}",
+      "status": "finished"
+    },
+    {
+      "step": 4,
+      "prompt": "You are playing an adventure game. Study the demonstration episodes and the task below.\n\nAvailable actions:\n  go [location]       — travel to a location\n  buy [object]        — purchase an item at the current location\n  get [object]        — pick up a free item at the current location\n  defeat [enemy]      — defeat an enemy at their location\n  rescue [npc]        — rescue an NPC at their location\n  perform [ritual]    — perform a ritual\n  drink [potion]      — drink a potion\n  check_inventory     — list your current items\n  check_location      — show your current location\n\nThe rules shown for your task may be incomplete. Infer missing requirements from the demonstrations.\nSubmit your complete ordered action sequence in ONE response. You will not receive observations while planning.\nYour action budget is 30 steps. Submit at most 30 actions; only the first 30 will be executed.\nThe environment executes actions in order and records the real observation after each step. A failed action counts toward the budget, and later actions still execute in order. Execution stops when the goal is reached, the budget is exhausted, or your sequence ends.\nDo not invent observations or include conditional branches in the action sequence.\n\nOutput ONLY a JSON object with this structure:\n{\"actions\": [{\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}, {\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}]}\n\n=== World ===\n\n[Entities]\n[ Cael_Greymantle ]  class: warden  |  role: archivist  |  rank: pilgrim  |  @ farmstead\n[ Torin_Starwick ]  class: merchant  |  role: prophet  |  rank: farmer  |  @ barracks\n[ Hadwin_Dunmere ]  class: captain  |  role: soldier  |  rank: minstrel  |  @ mill\n[ Ira_Greywing ]  class: baron  |  role: duelist  |  rank: herald  |  @ citadel\n[ Cress_Duskwood ]  class: warden  |  role: soldier  |  rank: farmer  |  @ glassworks\n[ Veric_Thornfield ]  class: captain  |  role: archivist  |  rank: herald  |  @ dockyard\n\n[Items]\n[ amber_great_sword ]  @ market_stall  |  cost: 30\n[ crimson_long_spear ]  @ market_stall  |  cost: 30\n[ gold_great_lance ]  @ market_stall  |  cost: 30\n[ silver_colossal_dagger ]  @ market_stall  |  cost: 30\n[ teal_colossal_lance ]  @ market_stall  |  cost: 30\n[ white_short_lance ]  @ market_stall  |  cost: 30\n\n[Start of Demonstration Episodes]\n=== Episode: defeat Cress_Duskwood ===\n[ Cress_Duskwood ]  class: warden  |  role: soldier  |  rank: farmer  |  @ glassworks\n[ gold_great_lance ]  @ market_stall  |  cost: 30\n[ swiftness_tonic ]  @ market_stall\n[ thunder_pact ]  @ market_stall\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy gold_great_lance\n  Bought gold_great_lance for 30 currency (remaining: 470). You now have gold_great_lance.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> go glassworks\n  Traveled to glassworks. You are now at glassworks.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> defeat Cress_Duskwood\n  Defeated Cress_Duskwood! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Hadwin_Dunmere ===\n[ Hadwin_Dunmere ]  class: captain  |  role: soldier  |  rank: minstrel  |  @ mill\n[ crimson_long_spear ]  @ market_stall  |  cost: 30\n[ thunder_pact ]  @ market_stall\n[ swiftness_tonic ]  @ market_stall\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy crimson_long_spear\n  Bought crimson_long_spear for 30 currency (remaining: 470). You now have crimson_long_spear.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> drink iron_draught\n  Drank iron_draught.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> go mill\n  Traveled to mill. You are now at mill.\n> defeat Hadwin_Dunmere\n  Defeated Hadwin_Dunmere! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Torin_Starwick ===\n[ Torin_Starwick ]  class: merchant  |  role: prophet  |  rank: farmer  |  @ barracks\n[ thunder_pact ]  @ market_stall\n[ swiftness_tonic ]  @ market_stall\n[ amber_great_sword ]  @ market_stall  |  cost: 30\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy amber_great_sword\n  Bought amber_great_sword for 30 currency (remaining: 470). You now have amber_great_sword.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> go barracks\n  Traveled to barracks. You are now at barracks.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> defeat Torin_Starwick\n  Defeated Torin_Starwick! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Cael_Greymantle ===\n[ Cael_Greymantle ]  class: warden  |  role: archivist  |  rank: pilgrim  |  @ farmstead\n[ thunder_pact ]  @ market_stall\n[ silver_colossal_dagger ]  @ market_stall  |  cost: 30\n[ swiftness_tonic ]  @ market_stall\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy silver_colossal_dagger\n  Bought silver_colossal_dagger for 30 currency (remaining: 470). You now have silver_colossal_dagger.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform moonlit_prayer\n  Performed moonlit_prayer.\n> perform moonlit_prayer\n  Performed moonlit_prayer.\n> perform moonlit_prayer\n  Performed moonlit_prayer.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> go farmstead\n  Traveled to farmstead. You are now at farmstead.\n> defeat Cael_Greymantle\n  Defeated Cael_Greymantle! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Veric_Thornfield ===\n[ Veric_Thornfield ]  class: captain  |  role: archivist  |  rank: herald  |  @ dockyard\n[ swiftness_tonic ]  @ market_stall\n[ thunder_pact ]  @ market_stall\n[ white_short_lance ]  @ market_stall  |  cost: 30\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy white_short_lance\n  Bought white_short_lance for 30 currency (remaining: 470). You now have white_short_lance.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> go dockyard\n  Traveled to dockyard. You are now at dockyard.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> defeat Veric_Thornfield\n  Defeated Veric_Thornfield! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Ira_Greywing ===\n[ Ira_Greywing ]  class: baron  |  role: duelist  |  rank: herald  |  @ citadel\n[ thunder_pact ]  @ market_stall\n[ teal_colossal_lance ]  @ market_stall  |  cost: 30\n[ swiftness_tonic ]  @ market_stall\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy teal_colossal_lance\n  Bought teal_colossal_lance for 30 currency (remaining: 470). You now have teal_colossal_lance.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink swiftness_tonic\n  Drank swiftness_tonic.\n> go citadel\n  Traveled to citadel. You are now at citadel.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink frost_draught\n  Drank frost_draught.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> perform ash_covenant\n  Performed ash_covenant.\n> perform ash_covenant\n  Performed ash_covenant.\n> defeat Ira_Greywing\n  Defeated Ira_Greywing! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n[End of Demonstration Episodes]\n\n=== Your task: defeat Sabel_Blackvale ===\n[ Sabel_Blackvale ]  class: baron  |  role: archivist  |  rank: herald  |  @ harbor\n[ crimson_long_spear ]  @ market_stall  |  cost: 30\n[ thunder_pact ]  @ market_stall\n[ swiftness_tonic ]  @ market_stall\n",
+      "action": "{\"actions\": [{\"action\": \"go\", \"argument\": \"market_stall\"}, {\"action\": \"buy\", \"argument\": \"crimson_long_spear\"}, {\"action\": \"perform\", \"argument\": \"thunder_pact\"}, {\"action\": \"drink\", \"argument\": \"swiftness_tonic\"}, {\"action\": \"go\", \"argument\": \"harbor\"}, {\"action\": \"drink\", \"argument\": \"frost_draught\"}, {\"action\": \"drink\", \"argument\": \"frost_draught\"}, {\"action\": \"drink\", \"argument\": \"frost_draught\"}, {\"action\": \"drink\", \"argument\": \"frost_draught\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"defeat\", \"argument\": \"Sabel_Blackvale\"}, {\"action\": \"drink\", \"argument\": \"frost_draught\"}, {\"action\": \"perform\", \"argument\": \"ash_covenant\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"defeat\", \"argument\": \"Sabel_Blackvale\"}, {\"action\": \"perform\", \"argument\": \"moonlit_prayer\"}, {\"action\": \"perform\", \"argument\": \"moonlit_prayer\"}, {\"action\": \"perform\", \"argument\": \"moonlit_prayer\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"defeat\", \"argument\": \"Sabel_Blackvale\"}]}",
+      "status": "finished"
+    },
+    {
+      "step": 5,
+      "prompt": "You are playing an adventure game. Study the demonstration episodes and the task below.\n\nAvailable actions:\n  go [location]       — travel to a location\n  buy [object]        — purchase an item at the current location\n  get [object]        — pick up a free item at the current location\n  defeat [enemy]      — defeat an enemy at their location\n  rescue [npc]        — rescue an NPC at their location\n  perform [ritual]    — perform a ritual\n  drink [potion]      — drink a potion\n  check_inventory     — list your current items\n  check_location      — show your current location\n\nThe rules shown for your task may be incomplete. Infer missing requirements from the demonstrations.\nSubmit your complete ordered action sequence in ONE response. You will not receive observations while planning.\nYour action budget is 38 steps. Submit at most 38 actions; only the first 38 will be executed.\nThe environment executes actions in order and records the real observation after each step. A failed action counts toward the budget, and later actions still execute in order. Execution stops when the goal is reached, the budget is exhausted, or your sequence ends.\nDo not invent observations or include conditional branches in the action sequence.\n\nOutput ONLY a JSON object with this structure:\n{\"actions\": [{\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}, {\"action\": \"<name>\", \"argument\": \"<value>\", \"reasoning\": \"<brief reason>\"}]}\n\n=== World ===\n\n[Entities]\n[ Zara_Ashveil ]  class: herald  |  role: vanguard  |  rank: ranger  |  @ crossroads\n[ Corvin_Dusthaven ]  class: warden  |  role: healer  |  rank: scribe  |  @ citadel\n[ Ruvan_Greywing ]  class: sage  |  role: soldier  |  rank: peasant  |  @ mill\n[ Theron_Coppergate ]  class: scribe  |  role: diviner  |  rank: warden  |  @ chapel\n[ Cress_Embervane ]  class: herald  |  role: soldier  |  rank: scribe  |  @ dockyard\n[ Petra_Stonehall ]  class: sage  |  role: vanguard  |  rank: warden  |  @ observatory\n\n[Items]\n[ blue_short_lance ]  @ market_stall  |  cost: 30\n[ crimson_long_spear ]  @ market_stall  |  cost: 30\n[ green_standard_axe ]  @ market_stall  |  cost: 30\n[ white_short_blade ]  @ market_stall  |  cost: 30\n\n[Start of Demonstration Episodes]\n=== Episode: defeat Cress_Embervane ===\n[ Cress_Embervane ]  class: herald  |  role: soldier  |  rank: scribe  |  @ dockyard\n[ thunder_pact ]  @ market_stall\n[ strength_brew ]  @ market_stall\n[ blue_short_lance ]  @ market_stall  |  cost: 30\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy blue_short_lance\n  Bought blue_short_lance for 30 currency (remaining: 470). You now have blue_short_lance.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink strength_brew\n  Drank strength_brew.\n> go dockyard\n  Traveled to dockyard. You are now at dockyard.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> perform blood_rite\n  Performed blood_rite.\n> perform blood_rite\n  Performed blood_rite.\n> defeat Cress_Embervane\n  Defeated Cress_Embervane! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Ruvan_Greywing ===\n[ Ruvan_Greywing ]  class: sage  |  role: soldier  |  rank: peasant  |  @ mill\n[ strength_brew ]  @ market_stall\n[ thunder_pact ]  @ market_stall\n[ crimson_long_spear ]  @ market_stall  |  cost: 30\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy crimson_long_spear\n  Bought crimson_long_spear for 30 currency (remaining: 470). You now have crimson_long_spear.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink strength_brew\n  Drank strength_brew.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink stone_tonic\n  Drank stone_tonic.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> go mill\n  Traveled to mill. You are now at mill.\n> defeat Ruvan_Greywing\n  Defeated Ruvan_Greywing! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Corvin_Dusthaven ===\n[ Corvin_Dusthaven ]  class: warden  |  role: healer  |  rank: scribe  |  @ citadel\n[ blue_short_lance ]  @ market_stall  |  cost: 30\n[ strength_brew ]  @ market_stall\n[ thunder_pact ]  @ market_stall\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy blue_short_lance\n  Bought blue_short_lance for 30 currency (remaining: 470). You now have blue_short_lance.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink strength_brew\n  Drank strength_brew.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> go citadel\n  Traveled to citadel. You are now at citadel.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> perform blood_rite\n  Performed blood_rite.\n> perform blood_rite\n  Performed blood_rite.\n> perform blood_rite\n  Performed blood_rite.\n> defeat Corvin_Dusthaven\n  Defeated Corvin_Dusthaven! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Zara_Ashveil ===\n[ Zara_Ashveil ]  class: herald  |  role: vanguard  |  rank: ranger  |  @ crossroads\n[ thunder_pact ]  @ market_stall\n[ strength_brew ]  @ market_stall\n[ green_standard_axe ]  @ market_stall  |  cost: 30\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy green_standard_axe\n  Bought green_standard_axe for 30 currency (remaining: 470). You now have green_standard_axe.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink strength_brew\n  Drank strength_brew.\n> go crossroads\n  Traveled to crossroads. You are now at crossroads.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform veil_seal\n  Performed veil_seal.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> defeat Zara_Ashveil\n  Defeated Zara_Ashveil! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Petra_Stonehall ===\n[ Petra_Stonehall ]  class: sage  |  role: vanguard  |  rank: warden  |  @ observatory\n[ white_short_blade ]  @ market_stall  |  cost: 30\n[ strength_brew ]  @ market_stall\n[ thunder_pact ]  @ market_stall\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy white_short_blade\n  Bought white_short_blade for 30 currency (remaining: 470). You now have white_short_blade.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink strength_brew\n  Drank strength_brew.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> go observatory\n  Traveled to observatory. You are now at observatory.\n> defeat Petra_Stonehall\n  Defeated Petra_Stonehall! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n=== Episode: defeat Theron_Coppergate ===\n[ Theron_Coppergate ]  class: scribe  |  role: diviner  |  rank: warden  |  @ chapel\n[ thunder_pact ]  @ market_stall\n[ white_short_blade ]  @ market_stall  |  cost: 30\n[ strength_brew ]  @ market_stall\n\n> go market_stall\n  Traveled to market_stall. You are now at market_stall.\n> buy white_short_blade\n  Bought white_short_blade for 30 currency (remaining: 470). You now have white_short_blade.\n> perform thunder_pact\n  Performed thunder_pact.\n> drink strength_brew\n  Drank strength_brew.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> drink veil_potion\n  Drank veil_potion.\n> go chapel\n  Traveled to chapel. You are now at chapel.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> drink shadow_elixir\n  Drank shadow_elixir.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> perform stone_vigil\n  Performed stone_vigil.\n> defeat Theron_Coppergate\n  Defeated Theron_Coppergate! 🎉 MAIN GOAL ACHIEVED! Episode complete!\n\n[End of Demonstration Episodes]\n\n=== Your task: defeat Edith_Ironbrook ===\n[ Edith_Ironbrook ]  class: scribe  |  role: vanguard  |  rank: warden  |  @ manor\n[ grey_long_dagger ]  @ market_stall  |  cost: 30\n[ thunder_pact ]  @ market_stall\n[ strength_brew ]  @ market_stall\n",
+      "action": "{\"actions\": [{\"action\": \"go\", \"argument\": \"market_stall\"}, {\"action\": \"buy\", \"argument\": \"grey_long_dagger\"}, {\"action\": \"perform\", \"argument\": \"thunder_pact\"}, {\"action\": \"drink\", \"argument\": \"strength_brew\"}, {\"action\": \"go\", \"argument\": \"manor\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"perform\", \"argument\": \"stone_vigil\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"drink\", \"argument\": \"veil_potion\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"drink\", \"argument\": \"shadow_elixir\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"perform\", \"argument\": \"veil_seal\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"drink\", \"argument\": \"stone_tonic\"}, {\"action\": \"perform\", \"argument\": \"blood_rite\"}, {\"action\": \"perform\", \"argument\": \"blood_rite\"}, {\"action\": \"perform\", \"argument\": \"blood_rite\"}, {\"action\": \"perform\", \"argument\": \"blood_rite\"}, {\"action\": \"perform\", \"argument\": \"blood_rite\"}, {\"action\": \"defeat\", \"argument\": \"Edith_Ironbrook\"}]}",
+      "status": "finished"
+    }
+  ],
+  "events": [
+    {
+      "step": 0,
+      "action": "go armory",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Traveled to armory. You are now at armory."
+      }
+    },
+    {
+      "step": 1,
+      "action": "buy black_tiny_blade",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Bought black_tiny_blade for 30 currency (remaining: 970). You now have black_tiny_blade."
+      }
+    },
+    {
+      "step": 2,
+      "action": "perform frost_mark",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed frost_mark."
+      }
+    },
+    {
+      "step": 3,
+      "action": "drink iron_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank iron_draught."
+      }
+    },
+    {
+      "step": 4,
+      "action": "drink ember_flask",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank ember_flask."
+      }
+    },
+    {
+      "step": 5,
+      "action": "drink ember_flask",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank ember_flask."
+      }
+    },
+    {
+      "step": 6,
+      "action": "drink ember_flask",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank ember_flask."
+      }
+    },
+    {
+      "step": 7,
+      "action": "drink ember_flask",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank ember_flask."
+      }
+    },
+    {
+      "step": 8,
+      "action": "drink ember_flask",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank ember_flask."
+      }
+    },
+    {
+      "step": 9,
+      "action": "drink thunder_essence",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank thunder_essence."
+      }
+    },
+    {
+      "step": 10,
+      "action": "drink thunder_essence",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank thunder_essence."
+      }
+    },
+    {
+      "step": 11,
+      "action": "drink thunder_essence",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank thunder_essence."
+      }
+    },
+    {
+      "step": 12,
+      "action": "drink thunder_essence",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank thunder_essence."
+      }
+    },
+    {
+      "step": 13,
+      "action": "drink thunder_essence",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank thunder_essence."
+      }
+    },
+    {
+      "step": 14,
+      "action": "drink strength_brew",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank strength_brew."
+      }
+    },
+    {
+      "step": 15,
+      "action": "drink strength_brew",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank strength_brew."
+      }
+    },
+    {
+      "step": 16,
+      "action": "drink strength_brew",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank strength_brew."
+      }
+    },
+    {
+      "step": 17,
+      "action": "drink strength_brew",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank strength_brew."
+      }
+    },
+    {
+      "step": 18,
+      "action": "drink strength_brew",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Drank strength_brew."
+      }
+    },
+    {
+      "step": 19,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 20,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 21,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 22,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 23,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 24,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 25,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 26,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 27,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 28,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 29,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 30,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 31,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 32,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 33,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 34,
+      "action": "go tower",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Traveled to tower. You are now at tower."
+      }
+    },
+    {
+      "step": 35,
+      "action": "defeat Dorian_Duskwood",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-1",
+        "observation": "Cannot defeat Dorian_Duskwood yet. Requirements not met."
+      }
+    },
+    {
+      "step": 36,
+      "action": "go workshop",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Traveled to workshop. You are now at workshop."
+      }
+    },
+    {
+      "step": 37,
+      "action": "buy purple_standard_dagger",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Bought purple_standard_dagger for 30 currency (remaining: 970). You now have purple_standard_dagger."
+      }
+    },
+    {
+      "step": 38,
+      "action": "perform frost_mark",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed frost_mark."
+      }
+    },
+    {
+      "step": 39,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 40,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 41,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 42,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 43,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 44,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 45,
+      "action": "drink blood_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank blood_elixir."
+      }
+    },
+    {
+      "step": 46,
+      "action": "drink blood_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank blood_elixir."
+      }
+    },
+    {
+      "step": 47,
+      "action": "drink blood_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank blood_elixir."
+      }
+    },
+    {
+      "step": 48,
+      "action": "drink blood_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank blood_elixir."
+      }
+    },
+    {
+      "step": 49,
+      "action": "drink blood_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank blood_elixir."
+      }
+    },
+    {
+      "step": 50,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 51,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 52,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 53,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 54,
+      "action": "perform dawn_chant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed dawn_chant."
+      }
+    },
+    {
+      "step": 55,
+      "action": "drink swiftness_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank swiftness_tonic."
+      }
+    },
+    {
+      "step": 56,
+      "action": "drink swiftness_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank swiftness_tonic."
+      }
+    },
+    {
+      "step": 57,
+      "action": "drink swiftness_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank swiftness_tonic."
+      }
+    },
+    {
+      "step": 58,
+      "action": "drink swiftness_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank swiftness_tonic."
+      }
+    },
+    {
+      "step": 59,
+      "action": "drink swiftness_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank swiftness_tonic."
+      }
+    },
+    {
+      "step": 60,
+      "action": "drink iron_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank iron_draught."
+      }
+    },
+    {
+      "step": 61,
+      "action": "drink iron_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank iron_draught."
+      }
+    },
+    {
+      "step": 62,
+      "action": "drink iron_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Drank iron_draught."
+      }
+    },
+    {
+      "step": 63,
+      "action": "go archive",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Traveled to archive. You are now at archive."
+      }
+    },
+    {
+      "step": 64,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 65,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 66,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 67,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 68,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 69,
+      "action": "defeat Bran_Thornfield",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-2",
+        "observation": "Defeated Bran_Thornfield! 🎉 MAIN GOAL ACHIEVED! Episode complete!"
+      }
+    },
+    {
+      "step": 70,
+      "action": "go armory",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Traveled to armory. You are now at armory."
+      }
+    },
+    {
+      "step": 71,
+      "action": "buy purple_standard_sword",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Bought purple_standard_sword for 30 currency (remaining: 970). You now have purple_standard_sword."
+      }
+    },
+    {
+      "step": 72,
+      "action": "perform veil_seal",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed veil_seal."
+      }
+    },
+    {
+      "step": 73,
+      "action": "drink ember_flask",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank ember_flask."
+      }
+    },
+    {
+      "step": 74,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 75,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 76,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 77,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 78,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 79,
+      "action": "drink crimson_vial",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank crimson_vial."
+      }
+    },
+    {
+      "step": 80,
+      "action": "drink crimson_vial",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank crimson_vial."
+      }
+    },
+    {
+      "step": 81,
+      "action": "drink crimson_vial",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank crimson_vial."
+      }
+    },
+    {
+      "step": 82,
+      "action": "drink crimson_vial",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank crimson_vial."
+      }
+    },
+    {
+      "step": 83,
+      "action": "go watchtower",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Traveled to watchtower. You are now at watchtower."
+      }
+    },
+    {
+      "step": 84,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 85,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 86,
+      "action": "defeat Brynn_Ironbrook",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Cannot defeat Brynn_Ironbrook yet. Requirements not met."
+      }
+    },
+    {
+      "step": 87,
+      "action": "drink crimson_vial",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank crimson_vial."
+      }
+    },
+    {
+      "step": 88,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 89,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 90,
+      "action": "defeat Brynn_Ironbrook",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Cannot defeat Brynn_Ironbrook yet. Requirements not met."
+      }
+    },
+    {
+      "step": 91,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 92,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 93,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 94,
+      "action": "perform ember_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed ember_rite."
+      }
+    },
+    {
+      "step": 95,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 96,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 97,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 98,
+      "action": "defeat Brynn_Ironbrook",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Cannot defeat Brynn_Ironbrook yet. Requirements not met."
+      }
+    },
+    {
+      "step": 99,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 100,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 101,
+      "action": "perform iron_oath",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Performed iron_oath."
+      }
+    },
+    {
+      "step": 102,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 103,
+      "action": "defeat Brynn_Ironbrook",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-3",
+        "observation": "Cannot defeat Brynn_Ironbrook yet. Requirements not met."
+      }
+    },
+    {
+      "step": 104,
+      "action": "go market_stall",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Traveled to market_stall. You are now at market_stall."
+      }
+    },
+    {
+      "step": 105,
+      "action": "buy crimson_long_spear",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Bought crimson_long_spear for 30 currency (remaining: 970). You now have crimson_long_spear."
+      }
+    },
+    {
+      "step": 106,
+      "action": "perform thunder_pact",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Performed thunder_pact."
+      }
+    },
+    {
+      "step": 107,
+      "action": "drink swiftness_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank swiftness_tonic."
+      }
+    },
+    {
+      "step": 108,
+      "action": "go harbor",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Traveled to harbor. You are now at harbor."
+      }
+    },
+    {
+      "step": 109,
+      "action": "drink frost_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank frost_draught."
+      }
+    },
+    {
+      "step": 110,
+      "action": "drink frost_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank frost_draught."
+      }
+    },
+    {
+      "step": 111,
+      "action": "drink frost_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank frost_draught."
+      }
+    },
+    {
+      "step": 112,
+      "action": "drink frost_draught",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank frost_draught."
+      }
+    },
+    {
+      "step": 113,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 114,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 115,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 116,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 117,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 118,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 119,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 120,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 121,
+      "action": "perform ash_covenant",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Performed ash_covenant."
+      }
+    },
+    {
+      "step": 122,
+      "action": "defeat Sabel_Blackvale",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-4",
+        "observation": "Defeated Sabel_Blackvale! 🎉 MAIN GOAL ACHIEVED! Episode complete!"
+      }
+    },
+    {
+      "step": 123,
+      "action": "go market_stall",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Traveled to market_stall. You are now at market_stall."
+      }
+    },
+    {
+      "step": 124,
+      "action": "buy grey_long_dagger",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Bought grey_long_dagger for 30 currency (remaining: 970). You now have grey_long_dagger."
+      }
+    },
+    {
+      "step": 125,
+      "action": "perform thunder_pact",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed thunder_pact."
+      }
+    },
+    {
+      "step": 126,
+      "action": "drink strength_brew",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank strength_brew."
+      }
+    },
+    {
+      "step": 127,
+      "action": "go manor",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Traveled to manor. You are now at manor."
+      }
+    },
+    {
+      "step": 128,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 129,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 130,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 131,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 132,
+      "action": "perform stone_vigil",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed stone_vigil."
+      }
+    },
+    {
+      "step": 133,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 134,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 135,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 136,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 137,
+      "action": "drink veil_potion",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank veil_potion."
+      }
+    },
+    {
+      "step": 138,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 139,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 140,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 141,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 142,
+      "action": "drink shadow_elixir",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank shadow_elixir."
+      }
+    },
+    {
+      "step": 143,
+      "action": "perform veil_seal",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed veil_seal."
+      }
+    },
+    {
+      "step": 144,
+      "action": "perform veil_seal",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed veil_seal."
+      }
+    },
+    {
+      "step": 145,
+      "action": "perform veil_seal",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed veil_seal."
+      }
+    },
+    {
+      "step": 146,
+      "action": "perform veil_seal",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed veil_seal."
+      }
+    },
+    {
+      "step": 147,
+      "action": "perform veil_seal",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed veil_seal."
+      }
+    },
+    {
+      "step": 148,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 149,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 150,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 151,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 152,
+      "action": "drink stone_tonic",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Drank stone_tonic."
+      }
+    },
+    {
+      "step": 153,
+      "action": "perform blood_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed blood_rite."
+      }
+    },
+    {
+      "step": 154,
+      "action": "perform blood_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed blood_rite."
+      }
+    },
+    {
+      "step": 155,
+      "action": "perform blood_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed blood_rite."
+      }
+    },
+    {
+      "step": 156,
+      "action": "perform blood_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed blood_rite."
+      }
+    },
+    {
+      "step": 157,
+      "action": "perform blood_rite",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Performed blood_rite."
+      }
+    },
+    {
+      "step": 158,
+      "action": "defeat Edith_Ironbrook",
+      "observation": {
+        "episode": "train-heros_journey-d3-0014-seed-5",
+        "observation": "Cannot defeat Edith_Ironbrook yet. Requirements not met."
+      }
+    }
+  ]
+}

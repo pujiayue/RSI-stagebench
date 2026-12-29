@@ -1,0 +1,33 @@
+{
+  "raw": "291f4d9234451ff2c8998607b4521755b2406d7ff0a7aae6c04ee10f4fe03678",
+  "suite": "SelfImprove Text",
+  "source": "train-combat-d3-0020",
+  "parent_panel_sha256": "4c4df89904f9f8de9f9542bbafa172413c3372e88523e2a370ee2d3733b329ae",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-combat-d3-0020-175f68c494daad6a",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "train-combat275-v1-V2-f0ffd8ab14d6daf4",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V3": {
+      "task": "train-combat275-v1-V3-ebd9a7b32e0cbea8",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "train-combat275-v1-V4-cd30c90249681aed",
+      "trials": 1,
+      "parent": 0.8948598130841121
+    }
+  },
+  "target": {
+    "kind": "COMBAT_REFERENCE_REWARD_V1",
+    "threshold": 1
+  }
+}

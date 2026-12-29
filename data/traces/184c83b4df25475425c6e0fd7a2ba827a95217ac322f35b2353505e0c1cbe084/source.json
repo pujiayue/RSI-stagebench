@@ -1,0 +1,282 @@
+{
+  "raw": "184c83b4df25475425c6e0fd7a2ba827a95217ac322f35b2353505e0c1cbe084",
+  "suite": "Terminal-Bench",
+  "task_id": "configure-git-webserver",
+  "capture": "tools_observed",
+  "task_checksum": "3ebefab7ff093813f99af237de90b1ed73363a4eb42ea8a17096939922a16bcf",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {},
+      "observation": {}
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "pwd",
+          "ls",
+          "cat",
+          "head",
+          "whoami"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 3,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "which",
+          "ls",
+          "ps",
+          "head",
+          "cat"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "timeout": 180,
+        "programs": [
+          "apt-get",
+          "tail",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "timeout": 600,
+        "programs": [
+          "apt-get",
+          "tail",
+          "echo",
+          "git",
+          "sshd",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 6,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "mkdir",
+          "git",
+          "mkdir",
+          "cat",
+          "set",
+          "find",
+          "git",
+          "chmod",
+          "chmod",
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 7,
+      "turn": 6,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "cat",
+          "ln",
+          "rm",
+          "sleep",
+          "ss",
+          "grep",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 8,
+      "turn": 7,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "mkdir",
+          "ssh-keygen",
+          "sshd",
+          "sleep",
+          "ss",
+          "grep"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 9,
+      "turn": 8,
+      "tool": "shell",
+      "action": {
+        "timeout": 120,
+        "programs": [
+          "set",
+          "rm",
+          "mkdir",
+          "ssh-keygen",
+          "export",
+          "cd",
+          "git",
+          "tail",
+          "cd",
+          "echo",
+          "git",
+          "git",
+          "tail",
+          "git",
+          "tail",
+          "echo",
+          "curl",
+          "echo",
+          "ls"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "warning:"
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "turn": 9,
+      "tool": "shell",
+      "action": {
+        "timeout": 120,
+        "programs": [
+          "set",
+          "export",
+          "cd",
+          "echo",
+          "echo",
+          "git",
+          "git",
+          "git",
+          "echo",
+          "curl",
+          "echo",
+          "curl",
+          "echo",
+          "curl",
+          "rm",
+          "find",
+          "ls",
+          "echo",
+          "git",
+          "head"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "no such file or directory"
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "turn": 10,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "rm",
+          "git",
+          "cat",
+          "set",
+          "find",
+          "git",
+          "chmod",
+          "chmod",
+          "cat",
+          "mkdir",
+          "ssh-keygen",
+          "sshd",
+          "chmod",
+          "echo",
+          "ls",
+          "echo",
+          "ls",
+          "echo",
+          "ss",
+          "grep",
+          "echo",
+          "ls",
+          "wc"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    }
+  ]
+}

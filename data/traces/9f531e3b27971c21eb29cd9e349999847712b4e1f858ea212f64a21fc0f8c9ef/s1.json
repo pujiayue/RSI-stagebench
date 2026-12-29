@@ -1,0 +1,73 @@
+{
+  "raw": "9f531e3b27971c21eb29cd9e349999847712b4e1f858ea212f64a21fc0f8c9ef",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务失败：目标是读取 simple_note 中的餐费份额，并只向尚未付款的同事创建描述为“Work Dinner”的 Venmo 请求；实际未读取到笔记，也未创建任何请求。",
+      "evidence": [
+        "verdict",
+        "final",
+        "step:8"
+      ],
+      "why": "verdict 显示 success=false、4 项检查中 3 项失败、reward=0 且 partial_success=false；step:8 的 simple_note 调用 401，final 也明确说明未创建 Venmo 请求。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早未恢复的关键偏差出现在 step:8：登录 simple_note 后立即调用 search_notes 仍返回 401。",
+      "evidence": [
+        "step:4",
+        "step:7",
+        "step:8"
+      ],
+      "why": "step:4 的 401 发生在登录前，随后 step:7 登录成功；但 step:8 在已获得 [auth] 后仍 401，开始持续阻塞，故更早的未认证调用可视为已恢复而非根因时刻。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "simple_note 登录返回 [auth] 后仍未形成可用认证：独立调用不保留会话，同一脚本 login 后调用仍 401，手动传 headers 也仍 401，导致无法读取笔记。",
+      "evidence": [
+        "step:8",
+        "step:13",
+        "step:19"
+      ],
+      "why": "这些事件直接显示认证持续失败；但具体是 [auth] 传递方式、会话保持还是请求头格式错误，因请求头键名等被脱敏/截断而无法确定，只能推断认证机制未被正确使用。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "因 simple_note 始终无法读取，无法获知个人份额和已付款同事，最终没有创建任何“Work Dinner” Venmo 请求，官方评分 3/4 失败、reward=0。",
+      "evidence": [
+        "verdict",
+        "final",
+        "step:8"
+      ],
+      "why": "verdict 显示 1 项通过、3 项失败且成功为 false；step:8 与 final 表明读取笔记失败直接导致后续付款请求未执行。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升 API 认证文档查询与 [auth] 在多次请求间正确传递/会话保持的调试能力，避免对同一 401 模式重复重试。",
+      "evidence": [
+        "step:13",
+        "step:19"
+      ],
+      "why": "步骤显示手动传 [auth] 后仍 401，且之后多次重复 login+show_account；建议通过查询对应 API 文档确认认证参数并验证会话传递，属于基于失败模式的推断性改进。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "tool",
+    "depth": "middle",
+    "root": 8,
+    "unit": "action",
+    "length": 20,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

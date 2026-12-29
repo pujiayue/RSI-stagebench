@@ -1,0 +1,113 @@
+{
+  "raw": "eb22a16e275f8dd27dc3da99ee93461c20e6a627c44d1c24156c35b4c6f3be05",
+  "suite": "Terminal-Bench",
+  "task_id": "configure-git-webserver",
+  "capture": "tools_observed",
+  "task_checksum": "3ebefab7ff093813f99af237de90b1ed73363a4eb42ea8a17096939922a16bcf",
+  "steps": [
+    {
+      "step": 1,
+      "turn": 1,
+      "tool": "list_files",
+      "action": {},
+      "observation": {}
+    },
+    {
+      "step": 2,
+      "turn": 2,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "pwd",
+          "ls",
+          "ls",
+          "command",
+          "ps"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "no such file or directory"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "turn": 3,
+      "tool": "shell",
+      "action": {
+        "programs": []
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "turn": 4,
+      "tool": "shell",
+      "action": {
+        "timeout": 180,
+        "programs": [
+          "apt-get",
+          "apt-get"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "turn": 5,
+      "tool": "shell",
+      "action": {
+        "programs": [
+          "set",
+          "mkdir",
+          "git",
+          "install",
+          "cat",
+          "set",
+          "export",
+          "export",
+          "git",
+          "chmod",
+          "git",
+          "chown",
+          "cat",
+          "ln",
+          "rm",
+          "git",
+          "cd",
+          "echo",
+          "git",
+          "git",
+          "test",
+          "git",
+          "git",
+          "test",
+          "git",
+          "rm"
+        ]
+      },
+      "observation": {
+        "exit_code": 0,
+        "timed_out": false,
+        "truncated": false,
+        "diagnostics": [
+          "warning:"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "raw": "8ac12569bccc7f67cbb6dc716da20aceb388dae2b3cd927d33df3b506a4d50cf",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务失败：期望在 /app/out.txt 写入正确文本并通过内容校验，实际未创建该文件；奖励为 0.0，是完全失败而非部分得分。",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "why": "评测输出断言 /app/out.txt 不存在；final 也明确承认未写最终答案。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可证据化的相关偏离在 step:10：此时开始改用 X/Y 坐标直方图统计，而非对工具路做空间渲染或字形分割。",
+      "evidence": [
+        "step:10",
+        "final"
+      ],
+      "why": "step:10 首次出现按 5 mm 分箱统计坐标；final 说明直到结束仍在做直方图，未进行栅格化。"
+    },
+    "R": {
+      "basis": "observed",
+      "claim": "机制是：将二维文字识别问题降为一维坐标分布统计，直方图丢失笔画的空间关联，无法可靠分割字形；随后也未转向渲染，最终放弃作答。",
+      "evidence": [
+        "step:10",
+        "step:20",
+        "final"
+      ],
+      "why": "step:10 至 step:20 反复生成更细的 X/Y 直方图；final 明确说分布无法形成清晰字符间隔，且耗尽调用前未渲染或聚类。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "下游影响是 /app/out.txt 缺失，两个输出文件测试均失败，最终奖励为 0.0，用户未得到文本内容。",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "why": "verdict 显示文件存在性与内容断言失败；final 确认未写入 /app/out.txt。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升将挤出工具路栅格化为图像或按空间间隙聚类分割字形的能力，并在结束前生成、检查所需输出文件。",
+      "evidence": [
+        "step:10",
+        "final",
+        "verdict"
+      ],
+      "why": "观测到的反复直方图统计没有产出可读结果；改为空间可视化/聚类并校验 /app/out.txt 是针对该失败的具体改进方向。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "middle",
+    "root": 10,
+    "unit": "action",
+    "length": 20,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "raw": "a68ee4ba109e068880f30bb4bb4a751d86b6f0bcebfcd0a74ee9043af64823e2",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "目标未完全达成：官方判定 success=false，8项检查中5项通过、3项失败，reward=0.0；虽有 partial_success=true，但并非成功。期望歌曲库和所有播放列表中的2021年后歌曲全部移除，实际未通过全部检查。",
+      "evidence": [
+        "verdict",
+        "step:16"
+      ],
+      "why": "verdict 直接给出5/8通过、3项失败和零奖励；step:16只显示代理在自身枚举到的集合内自检为空。"
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "最早可见的未恢复偏差在 step:12：首次成功读取播放列表库时直接采用未分页调用的返回结果，仅处理了5个播放列表；先前401、open及KeyError错误均已恢复。",
+      "evidence": [
+        "step:5",
+        "step:9",
+        "step:12",
+        "step:13"
+      ],
+      "why": "step:5的401在step:9登录后恢复；step:10/11虽报错但后续已改正。step:12起将未分页调用返回的5个播放列表当作后续全集，step:13继续据此计算。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "最具体的过程机制是播放列表库枚举不完整：代理未分页遍历 show_playlist_library，只依据返回的402-406进行筛选、删除和复验，可能遗漏后续分页中的播放列表及其2021年后歌曲，从而造成3项官方检查失败。",
+      "evidence": [
+        "step:12",
+        "step:14",
+        "step:16",
+        "verdict"
+      ],
+      "why": "step:12代码未见播放列表分页参数，step:14和step:16始终只覆盖402-406；verdict显示仍有3项失败。由于事件未提供服务端默认页大小或失败项明细，不能排除其他判定边界，故为推断。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "下游结果为官方评分 reward=0.0、success=false、3/8失败；在代理已枚举的歌曲库及402-406中未见后2021残留，但未被枚举的播放列表可能仍保留不合规歌曲，具体状态无法由现有事件确定。",
+      "evidence": [
+        "step:16",
+        "verdict"
+      ],
+      "why": "step:16证明仅在其所见集合内“remaining post-2021 songs: []”；verdict证明最终未成功且恰有3项失败。未观察到的播放列表内容只能标为可能影响，不能断言具体歌曲。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应改进对分页集合接口的完整枚举能力：对歌曲库和播放列表库均显式按page_index/page_limit循环至空页，再基于完整集合执行删除并逐项复验，不能因某次调用恰好返回5条就断言已覆盖全部。",
+      "evidence": [
+        "step:12",
+        "step:13",
+        "step:16"
+      ],
+      "why": "歌曲库在step:13做了循环分页，而播放列表库在step:12/13未显示分页；step:16最终复验仍只覆盖同一批播放列表。该改进与证据相符，但默认分页行为未在事件中直接给出。"
+    }
+  },
+  "fault": {
+    "scope": "UNKNOWN",
+    "type": "UNKNOWN",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 17,
+    "basis": "unknown"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ],
+    "world": "world_events"
+  }
+}

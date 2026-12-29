@@ -1,0 +1,37 @@
+{
+  "raw": "e3c2ccbf30b7f068a65fb2e22291c06b6ec00369994bf2ab018f04a4133f78c3",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0016",
+  "parent_panel_sha256": "42943882f5ee794b87054aae3ee86839358c15e90f24616684cf30898bddf92a",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0016-ec6d8c298bc57675",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Elys_Coppergate yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 15516358234767689967
+    }
+  }
+}

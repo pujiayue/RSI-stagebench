@@ -1,0 +1,73 @@
+{
+  "raw": "b33247cbb4af092f2380b353f0ffd1e3b5f5512a383d41ab970b358633e28846",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The run defeated the Boss and completed all stages, but the official verdict records only partial credit with success false.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict reports raw_score 400 and relative_score 0.928074 with success false, while step:7 shows the Boss was won."
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "At shop_3 the agent chose heal=true, paying 35 gold for 18 HP in a run that ultimately survived comfortably.",
+      "evidence": [
+        "step:6",
+        "step:7"
+      ],
+      "primary": "ACTION",
+      "why": "Step:6 shows healing restored 18 HP and moved HP to 79 while spending 35 gold; step:7 shows the Boss then reduced HP only to 60, implying survival even without the heal. The exact counterfactual action policy is not observed."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The heal purchase reflects an invalid score trade-off: 18 HP gained for 35 gold is a net loss when the extra HP is unnecessary for survival.",
+      "evidence": [
+        "step:6",
+        "step:7"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The score values final HP and gold equally after victory, so the observed 18-for-35 exchange loses 17 points unless needed to avoid death; step:7 indicates the Boss damage taken was only 19 HP."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered run is suboptimal according to the official score despite defeating the Boss.",
+      "evidence": [
+        "verdict",
+        "step:7"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict marks success false with relative_score 0.928074, so the resulting state does not achieve the full evaluated target even though execution completed."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve cost-benefit planning for shop purchases, especially avoiding healing whose gold cost exceeds the value of the HP it restores.",
+      "evidence": [
+        "step:6",
+        "step:7",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The 35-gold heal restored 18 HP but was unnecessary for continued survival, directly reducing the final score; this recommendation is inferred from that trade-off."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 6,
+    "unit": "interaction",
+    "length": 7,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

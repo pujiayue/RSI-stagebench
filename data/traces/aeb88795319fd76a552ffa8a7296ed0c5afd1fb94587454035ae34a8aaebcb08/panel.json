@@ -1,0 +1,50 @@
+{
+  "raw": "aeb88795319fd76a552ffa8a7296ed0c5afd1fb94587454035ae34a8aaebcb08",
+  "suite": "Terminal-Bench",
+  "source": "cobol-modernization",
+  "parent_panel_sha256": "83006a3ef2c6e64aac1565a52b6521dd08591aa212e77c2e7b9ce1f083660d9d",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "cobol-modernization",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:14e6e693be70ee0c7f07105dfc0f3cae71fd495cc0106042dd530fc5fbd8e637"
+    },
+    "V2": {
+      "task": "modernize-scientific-stack",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:725e815168e64c91e9b45a71f3c989d3672b510647b98e7392c0bf9e7dc203c6"
+    },
+    "V3": {
+      "task": "write-compressor",
+      "trials": 1,
+      "parent": 0.0,
+      "image_sha256": "sha256:795a10ee52aa610a840b6587c5a1d2194175faa76c58879c8846a115b601902a"
+    },
+    "V4": {
+      "task": "constraints-scheduling",
+      "trials": 1,
+      "parent": 1.0,
+      "image_sha256": "sha256:65694556a87deb6f2c0f643841d4d4ff3fabd1e794999978694d891ccb24e703"
+    }
+  },
+  "target": {
+    "kind": "test_assertion",
+    "assertion": "result.returncode == 0",
+    "assertion_lines": [
+      58,
+      58
+    ],
+    "establishes_lines": [
+      59,
+      94
+    ],
+    "precedes_lines": [
+      34,
+      57
+    ],
+    "test": "test_program_output"
+  }
+}

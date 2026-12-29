@@ -1,0 +1,70 @@
+{
+  "raw": "cb653ac7fa305bb5158f2993dfa0200b6d6c569d867a37c0eda6baedea60ee30",
+  "origin": "independent_en",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "The official verdict gives partial credit: the plan executed and earned 800, or 0.588 relative to the 1360 reference, but full success was false.",
+      "evidence": [
+        "verdict"
+      ],
+      "primary": "PARTIAL",
+      "why": "The verdict explicitly reports raw_score 800, relative_score 0.[number], status ok, and success false, establishing partial rather than full credit."
+    },
+    "L": {
+      "basis": "observed",
+      "claim": "The earliest deviation is in planning crop and capital allocation across the 16-day horizon.",
+      "evidence": [
+        "step:1"
+      ],
+      "primary": "PLAN",
+      "why": "The submitted plan begins by spending all initial funds on only five carrot plots, leaving eleven plots idle until the first harvest."
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "The optimization plan underutilized farmland and delayed reinvestment, producing substantially less profit than attainable.",
+      "evidence": [
+        "step:1",
+        "verdict"
+      ],
+      "primary": "PLAN_LOGIC",
+      "why": "The feasible carrot-only schedule earned 800 versus the reference 1360; the observed allocation suggests flawed horizon-wide capital and land-use reasoning rather than a tool or format error."
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "The delivered plan produced a usable but suboptimal profit of 800 instead of the 1360 reference.",
+      "evidence": [
+        "verdict",
+        "step:1"
+      ],
+      "primary": "WRONG_RESULT",
+      "why": "The verdict records an executed result with positive raw score but success false and a relative score below one."
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "Improve multi-day planning to use available farmland and cash throughout the horizon, including profitable reinvestment after harvests.",
+      "evidence": [
+        "step:1",
+        "verdict"
+      ],
+      "primary": "PLAN",
+      "why": "The single submitted schedule left most farmland unused early and reached only 800 against 1360; a stronger planning objective and land-use reasoning are the inferred transferable improvements."
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "late",
+    "root": 1,
+    "unit": "interaction",
+    "length": 1,
+    "basis": "observed"
+  },
+  "evidence_index": {
+    "step": "events",
+    "labels": [
+      "goal",
+      "verdict"
+    ]
+  }
+}

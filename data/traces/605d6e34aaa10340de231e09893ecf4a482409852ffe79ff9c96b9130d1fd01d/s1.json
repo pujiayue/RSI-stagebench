@@ -1,0 +1,74 @@
+{
+  "raw": "605d6e34aaa10340de231e09893ecf4a482409852ffe79ff9c96b9130d1fd01d",
+  "origin": "independent_legacy",
+  "fields": {
+    "D": {
+      "basis": "observed",
+      "claim": "任务失败：预期应实现图中逻辑并将以 bee26a 开头的最终值写入 /app/output.txt，实际未创建该文件，评测得 0.0 分。",
+      "evidence": [
+        "verdict",
+        "final"
+      ],
+      "why": "verdict 明确显示 reward 0.0；final 自述 /app/output.txt 未被创建，属于完全未产出而非部分得分。"
+    },
+    "L": {
+      "basis": "inferred",
+      "claim": "据过程推断，最早的实质性偏移在 step:10：安装问题已恢复后，OCR 首次返回明显乱码的 SALT 与哈希表达式，后续仍未转向独立核验。",
+      "evidence": [
+        "step:9",
+        "step:10",
+        "step:20",
+        "verdict"
+      ],
+      "why": "step:9 显示 tesseract 安装成功，早先超时已恢复；step:10 首次出现关键行乱码，step:20 仍在做 OCR 框输出，最终 verdict 为 0.0。将 step:10 定为最早核心偏移是推断，而非单步即决定失败。"
+    },
+    "R": {
+      "basis": "inferred",
+      "claim": "机制是过度依赖同一 Tesseract OCR 管线：对关键 SALT 和哈希表达式反复放大、裁剪、改参数仍得到不一致乱码，且未见独立的像素/字形核验，最终因无法确定字符串与运算而未生成结果。",
+      "evidence": [
+        "step:10",
+        "step:14",
+        "step:20",
+        "verdict"
+      ],
+      "why": "step:10、step:14、step:20 显示多次 OCR 输出互不一致且关键 [auth] 被误识别；这些操作支持单一 OCR 路线失效的机制，但无法证明原图字符是否本可通过其他方法可靠读取。"
+    },
+    "I": {
+      "basis": "observed",
+      "claim": "下游状态是 /app/output.txt 未创建、没有可提交的哈希结果，评测奖励为 0.0。",
+      "evidence": [
+        "final",
+        "verdict"
+      ],
+      "why": "final 直接报告未写入任何内容，verdict 给出 0.0 奖励；未观察到其他副作用。"
+    },
+    "T": {
+      "basis": "inferred",
+      "claim": "应提升从图像可靠转录关键代码 [auth] 的能力：结合放大逐字符/像素分割、模板或多 OCR 交叉核验，并用已知输出前缀校验候选表达式，而不是只调单一 OCR 参数。",
+      "evidence": [
+        "step:10",
+        "step:15",
+        "step:20",
+        "verdict"
+      ],
+      "why": "这些步骤显示单一 OCR 对 SALT 等关键文本反复失准；多方法交叉验证与候选校验是针对该证据的推断性改进建议。"
+    }
+  },
+  "fault": {
+    "scope": "local",
+    "type": "planning",
+    "depth": "unknown",
+    "root": null,
+    "unit": "action",
+    "length": 20,
+    "basis": "inferred"
+  },
+  "evidence_index": {
+    "step": "steps",
+    "labels": [
+      "final",
+      "goal",
+      "verdict"
+    ]
+  }
+}

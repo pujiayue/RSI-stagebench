@@ -1,0 +1,35 @@
+{
+  "raw": "6415525b411c4c6645a0e4f8c90e117169a7dab64242959dd0e374a63fc8ca92",
+  "suite": "SelfImprove Text",
+  "source": "train-sweepmine-d3-0015",
+  "parent_panel_sha256": "0027c641531a5f596b1b29af4571d7c8ecc576d1b906a546b0e923f5398ff4d9",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-sweepmine-d3-0015-dd8f1ed7104dad69",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "eval-01-holdout-sweepmine-d3-0022-d932d9e431762f0a",
+      "trials": 1,
+      "parent": 0.22727272727272727
+    },
+    "V3": {
+      "task": "eval-02-holdout-sweepmine-d4-0041-0bdb672fc9e7ca47",
+      "trials": 1,
+      "parent": 0.13793103448275862
+    },
+    "V4": {
+      "task": "aux1214-v4-2-1-467678cb6a17b0dd",
+      "trials": 1,
+      "parent": 0.6470588235294118
+    }
+  },
+  "target": {
+    "predicate": {
+      "detail": "The step budget is exhausted.",
+      "mechanism": "SWEEPMINE_STEP_BUDGET_EXHAUSTED"
+    }
+  }
+}

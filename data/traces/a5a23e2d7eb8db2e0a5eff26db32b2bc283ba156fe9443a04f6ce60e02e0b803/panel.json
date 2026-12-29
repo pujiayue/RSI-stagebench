@@ -1,0 +1,37 @@
+{
+  "raw": "a5a23e2d7eb8db2e0a5eff26db32b2bc283ba156fe9443a04f6ce60e02e0b803",
+  "suite": "SelfImprove Text",
+  "source": "train-heros_journey-d3-0003",
+  "parent_panel_sha256": "1f8c0dd63113874fc0643bdd66979f74cfe11b714cc104d821e4e02c3d4168e7",
+  "binding": "direct",
+  "slots": {
+    "V1": {
+      "task": "train-heros_journey-d3-0003-1e859c88c0bb16c3",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V2": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0001-16a694061830d501",
+      "trials": 1,
+      "parent": 0.5268398268398269
+    },
+    "V3": {
+      "task": "hero-validation-dec18-v1-heros_journey-d4-0002-92299829065ab3af",
+      "trials": 1,
+      "parent": 0.0
+    },
+    "V4": {
+      "task": "hero-validation-dec18-v1-heros_journey-d3-0003-f48086aa00be944c",
+      "trials": 1,
+      "parent": 0.0
+    }
+  },
+  "target": {
+    "threshold": 1.0,
+    "predicate": {
+      "detail": "Cannot defeat Gareth_Hollowfen yet. Requirements not met.",
+      "mechanism": "HERO_PREREQUISITE_FAILURE",
+      "seed": 11827262179650311053
+    }
+  }
+}
