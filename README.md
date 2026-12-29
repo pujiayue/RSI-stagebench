@@ -1,6 +1,6 @@
 # Lost in the Loop: A Stage-Wise Analysis of Recursive Self-Improvement in Language Agents
 
-[Explore all 275 traces](https://lively-wisp-70ca7a.netlify.app/)
+[Explore RSI Algorithm Evaluations by Trace](https://lively-wisp-70ca7a.netlify.app/)
 
 ## Quick start
 
