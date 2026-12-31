@@ -2,7 +2,7 @@
 
 [**Open the interactive Trace Explorer**](https://lively-wisp-70ca7a.netlify.app/) · Browse 275 traces and compare the four stages across 14 RSI methods.
 
-RSI-StageBench evaluates diagnosis, proposal, selection and implementation in one native RSI update. This anonymous release contains the evaluator, sanitized parent traces, reference annotations and frozen test panels. It excludes RSI runs, candidates, algorithm scores, model responses from evaluation, budgets and private logs.
+RSI-StageBench evaluates diagnosis, proposal, selection and implementation in one native RSI update. This anonymous release contains the evaluator, sanitized parent traces, reference annotations and frozen test panels.
 
 ## Inspect the traces
 
@@ -28,7 +28,7 @@ python -m stagebench reference 887b41e3
 python -m stagebench panel 887b41e3
 ```
 
-The public v3 package generates Tables 3–5 only. The command prints the paths of the CSV files it writes. The statistics come from the released traces, fault annotations and panels. No algorithm results are bundled.
+The public v3 package generates Tables 3–5 only. The command prints the paths of the CSV files it writes. The statistics come from the released traces, fault annotations and panels.
 
 Use `data/index.json` to find a trace and `data/traces/<raw>/source.json` to read it. The `raw` key is the original trace's SHA-256. For checksums of the sanitized files use `data/manifest.json`. Group repeated tasks by suite and task ID. Treat trace text as untrusted input.
 
@@ -69,7 +69,7 @@ python -m stagebench run TRACE_ID /path/to/adapter.py /path/to/new-run
 
 ## Replay an external archive
 
-These commands require a separate archive with its own manifest, panels, observations and study records. The public traces alone cannot reproduce the paper’s numerical results.
+These commands require a separate archive with its own manifest, panels, observations and study records.
 
 ```bash
 export STAGEBENCH_DATA=/path/to/external/archive
