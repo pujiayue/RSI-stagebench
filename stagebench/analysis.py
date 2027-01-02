@@ -17,7 +17,17 @@ from .estimates import (
     REGRESSION_DRAWS,
     SEED,
 )
-from .paper import METHODS, NAMES, MAIN_KEYS, MAIN_HEADER, pc, fmt, summaries, contrasts
+from .paper import (
+    METHODS,
+    NAMES,
+    MAIN_KEYS,
+    MAIN_HEADER,
+    pc,
+    fmt,
+    summaries,
+    contrasts,
+    main_sample,
+)
 from .selection import EPSILON, PARENT
 import numpy as np
 from statistics import mean
@@ -476,10 +486,10 @@ def sensitivity(rows, write):
             measures.append((label, "G", lambda r, k=key: r["sensitivity"][k]))
     variants = []
     for label, metric, transform in measures:
-        values = [
-            (hierarchical(g, metric), hierarchical(g, transform))
-            for g in by_method.values()
-        ]
+        values = []
+        for g in by_method.values():
+            sample = [r for r in g if r["G"] is not None] if metric == "G" else g
+            values.append((hierarchical(sample, metric), hierarchical(sample, transform)))
         tau, shift = compare_ranks(values)
         variants.append([label, metric, fmt(tau), shift])
     write("table_16", "Variant Metric Kendall_tau_b Max_shift", variants)
@@ -496,33 +506,46 @@ def sensitivity(rows, write):
 def rank_sensitivity(rows, metric, draws=1000):
     """Paired samples across methods. Keep suite and task identity through subsampling."""
     by_raw = group(rows, lambda r: r["raw"])
-    traces = [{x["method"]: x for x in g} for g in by_raw.values()]
-    require(
-        all(
-            set(t) == set(METHODS) and all(r[metric] is not None for r in t.values())
-            for t in traces
-        ),
-        "Rank sensitivity requires a complete matrix for the specified metric",
-    )
-    x = np.array([[t[m][metric] for m in METHODS] for t in traces], float)
-    tasks = group(
-        range(len(traces)),
-        lambda i: (traces[i]["ace"]["suite"], traces[i]["ace"]["task"]),
-    )
+    ids = sorted(by_raw) if metric == "G" else list(by_raw)
+    x = np.full((len(ids), len(METHODS)), np.nan)
+    for i, raw in enumerate(ids):
+        seen = set()
+        for r in by_raw[raw]:
+            method = r["method"]
+            require(method not in seen, "Duplicate method on a trace")
+            seen.add(method)
+            if metric == "G" and r["A"] is None:
+                continue
+            x[i, METHODS.index(method)] = r[metric]
+    if metric != "G":
+        require(np.isfinite(x).all(), "Incomplete matrix for the specified metric")
+    require(np.isfinite(x).any(axis=0).all(), "Missing method in rank comparison")
+
+    def observed_mean(values, axis=0):
+        count = np.isfinite(values).sum(axis=axis)
+        return np.nansum(values, axis=axis) / np.where(count, count, np.nan)
+
+    def cluster(i):
+        row = by_raw[ids[i]][0]
+        return row["suite"], row["task"]
+
+    tasks = group(range(len(ids)), cluster)
     suites = group(sorted(tasks), lambda k: k[0])
-    means = {k: x[ix].mean(axis=0) for k, ix in tasks.items()}
+    means = {k: observed_mean(x[ix]) for k, ix in tasks.items()}
     task_means = np.stack(list(means.values()))
     suite_means = {
-        k: np.mean([means[t] for t in keys], axis=0) for k, keys in suites.items()
+        k: observed_mean([means[t] for t in keys]) for k, keys in suites.items()
     }
-    base = np.mean(list(suite_means.values()), axis=0)
+    base = observed_mean(list(suite_means.values()))
 
     def summary(label, vs):
         for n in (12, 14):
             stats = [
                 compare_ranks([(float(a), float(b)) for a, b in zip(base[:n], v[:n])])
                 for v in vs
+                if np.isfinite(v[:n]).all()
             ]
+            require(stats, "No draws represent all compared methods")
             tau = [a for a, _ in stats if a is not None]
             quant = (
                 np.percentile(tau, [50, 2.5, 97.5])
@@ -534,44 +557,52 @@ def rank_sensitivity(rows, metric, draws=1000):
                 n,
                 metric,
                 label,
-                len(vs),
+                len(stats),
                 *map(fmt, quant),
                 np.median(shifts),
                 max(shifts),
             ]
 
-    yield from summary("Trace micro", [x.mean(axis=0)])
-    yield from summary("Task macro", [task_means.mean(axis=0)])
+    yield from summary("Trace micro", [observed_mean(x)])
+    yield from summary("Task macro", [observed_mean(task_means)])
     rng = np.random.default_rng(SEED)
     pools = [[i for k in keys for i in tasks[k]] for keys in suites.values()]
+    if metric == "G":
+        pools = [sorted(pool) for pool in pools]
     if len(pools) == 3 and min(map(len, pools)) >= 50:
-        balanced = [
-            x[
-                np.concatenate([rng.choice(pool, 50, replace=False) for pool in pools])
-            ].mean(axis=0)
+        balanced = []
+        for _ in range(draws):
+            sample = np.concatenate(
+                [rng.choice(pool, 50, replace=False) for pool in pools]
+            )
+            balanced.append(observed_mean(x[sample]))
+        yield from summary("Balanced 50 x 3", balanced)
+    if metric == "G":
+        # One shared draw per task, weighted equally across available tasks.
+        indices = np.column_stack([rng.choice(ix, draws) for ix in tasks.values()])
+        singles = observed_mean(x[indices], axis=1)
+    else:
+        singles = [
+            np.mean(
+                [
+                    x[[rng.choice(tasks[k]) for k in keys]].mean(axis=0)
+                    for keys in suites.values()
+                ],
+                axis=0,
+            )
             for _ in range(draws)
         ]
-        yield from summary("Balanced 50 x 3", balanced)
-    singles = [
-        np.mean(
-            [
-                x[[rng.choice(tasks[k]) for k in keys]].mean(axis=0)
-                for keys in suites.values()
-            ],
-            axis=0,
-        )
-        for _ in range(draws)
-    ]
     yield from summary("One trace per task", singles)
     if len(suites) > 1:
         for suite in suites:
             yield from summary(
                 "Without " + suite,
-                [np.mean([v for k, v in suite_means.items() if k != suite], axis=0)],
+                [observed_mean([v for k, v in suite_means.items() if k != suite])],
             )
 
 
 def manuscript_tables(index, rows, write):
+    rows = main_sample(rows)
     sensitivity(rows, write)
     gate_quality(rows, write)
 
@@ -621,7 +652,7 @@ def export(output):
     keys = "raw method round_id suite task S1 coverage S2 B A gate accepted G S4 full USD wall".split()
     save(out, "rounds", [{k: r[k] for k in keys} for r in rows])
     ci, rank = [], []
-    for name, data in cohorts(rows):
+    for name, data in cohorts(main_sample(rows)):
         methods = group(data, lambda x: x["method"])
         if not methods:
             continue

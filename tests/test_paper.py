@@ -70,6 +70,15 @@ class PaperTests(unittest.TestCase):
             )
             self.assertEqual(profile["raw"]["regression"], int(control < 0.95))
 
+    def test_v1_official_score_is_independent_of_target_repair(self):
+        roles = dict(V1="source", V2="near", V3="shift", V4="control")
+        for score, repaired, passed in [(0.999, True, False), (1.1, False, True)]:
+            scores = dict(source=score, near=1, shift=1, control=0.95)
+            deltas = dict(V1_target_repaired=repaired, control=0.95 - 1)
+            flags = paper.pass_flags(scores, roles, deltas)
+            self.assertEqual(flags["V1"], passed)
+            self.assertEqual(flags["joint_full"], passed)
+
     def test_all_five_outcomes_and_oracle(self):
         for choice, has_good, expected in [
             ("a", True, "valid_adopt"),
@@ -203,9 +212,42 @@ class PaperTests(unittest.TestCase):
                 [rows[0][k] for k in ("n", "G", "gate", "A")], [1, 0, 0, 1]
             )
 
+    def test_main_gain_requires_observed_optimality(self):
+        rows = [
+            dict(
+                method="ace",
+                suite="s",
+                task="t",
+                A=a,
+                G=g,
+                B=0.2,
+                S1=None,
+                S2=0.1,
+                S4=None,
+                gate=None,
+            )
+            for a, g in [(None, 0), (0, 0), (1, 0.1)]
+        ]
+        # A=0 is an evaluable suboptimal decision. Parent retention stays zero.
+        self.assertEqual(list(paper.main_table(rows))[0][-2], "5.00")
+        self.assertEqual(rows[0]["G"], 0)
+        self.assertEqual(paper.main_sample(rows)[0]["B"], 0.2)
+
+    def test_partial_gain_rank_sensitivity(self):
+        rows = [
+            dict(method=m, suite=s, raw=s + t, task=t, A=0, G=i / 100)
+            for s in ("A", "B")
+            for t in ("x", "y")
+            for i, m in enumerate(paper.METHODS)
+        ]
+        rows[0].update(A=None, G=1)
+        rows.pop()
+        runs = list(analysis.rank_sensitivity(rows, "G", draws=10))
+        self.assertTrue(all(r[4] == "1.0000" and r[-1] == 0 for r in runs))
+
     def test_paired_rank_sensitivity(self):
         rows = [
-            dict(method=m, suite=s, raw=s + t, task=t, G=i / 100)
+            dict(method=m, suite=s, raw=s + t, task=t, A=1, G=i / 100)
             for s in ("A", "B")
             for t in ("x", "y")
             for i, m in enumerate(paper.METHODS)

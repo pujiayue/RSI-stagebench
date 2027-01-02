@@ -63,6 +63,20 @@ MAIN_KEYS = ("S1", "S2", "B", "A", "gate", "G", "S4")
 MAIN_HEADER = "S1_% S2_mean_pts B_pool_pts S3-A_% S3-B_% G_pts S4_%"
 
 
+def main_sample(rows):
+    """Mask only G when S3-A is unavailable. Keep the recorded rounds intact."""
+    return [dict(r, G=None) if r["A"] is None else r for r in rows]
+
+
+def main_table(rows):
+    by_method = group(main_sample(rows), lambda r: r["method"])
+    classes = ["F"] * 3 + ["F*"] * 9 + ["N"] * 2
+    for i, method in enumerate(METHODS):
+        if method in by_method:
+            g = by_method[method]
+            yield [NAMES[i], classes[i], *[pc(hierarchical(g, k)) for k in MAIN_KEYS]]
+
+
 def pass_flags(scores, roles, deltas):
     # Full official score and target avoidance are distinct, even on V1.
     flags = {k: scores[roles[k]] >= 1.0 for k in ("V1", "V2", "V3")}
@@ -264,8 +278,10 @@ def frontier(rows):
     by_method = group(
         [r for pool in by_trace.values() for r in pool], lambda r: r["method"]
     )
+    # Figure 6c reuses Table 1 gain, even when billing data are incomplete.
+    gains = group(main_sample(rows), lambda r: r["method"])
     points = {
-        m: (hierarchical(g, "USD"), hierarchical(g, "wall"), hierarchical(g, "G"))
+        m: (hierarchical(g, "USD"), hierarchical(g, "wall"), hierarchical(gains[m], "G"))
         for m, g in by_method.items()
     }
     for m, (cost, seconds, gain) in points.items():
@@ -452,6 +468,9 @@ def grouped_figures(rows, panel, write):
         "n Pools Best_pts Mean_pts Q1_pts Median_pts Q3_pts IQR_pts",
         curves(rows),
     )
+    decisions = group(
+        [r for r in rows if r["A"] is not None], lambda r: r["method"]
+    )
     write(
         "fig_04a",
         "Method B_pts G_pts Regret_pts",
@@ -462,7 +481,7 @@ def grouped_figures(rows, panel, write):
                 pc(hierarchical(g, "G")),
                 pc(hierarchical(g, lambda r: r["selection"]["regret"])),
             ]
-            for k, g in by_method.items()
+            for k, g in decisions.items()
         ),
     )
     for title, field in [("fig_06a", "tokens"), ("fig_06b", "seconds")]:
@@ -560,18 +579,16 @@ def tables(out, *, manuscript=False):
     write(
         "table_01",
         "Method Class " + MAIN_HEADER,
-        (
-            [name, classes[i], *[pc(hierarchical(g, k)) for k in MAIN_KEYS]]
-            for i, name, g in methods
-        ),
+        main_table(rows),
     )
+    def coverage(name, records):
+        sample = main_sample(records)
+        return [name, len(sample), *[sum(r[k] is not None for r in sample) for k in MAIN_KEYS]]
+
     write(
         "coverage",
         "Method Rounds " + " ".join(MAIN_KEYS),
-        (
-            [name, len(g), *[sum(r[v] is not None for r in g) for v in MAIN_KEYS]]
-            for _, name, g in methods
-        ),
+        (coverage(name, g) for _, name, g in methods),
     )
     write(
         "table_13",
