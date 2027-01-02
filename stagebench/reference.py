@@ -69,7 +69,7 @@ def validate(root, rows, expected):
     tasks = read(root / "tasks.json")
     expected.add("tasks.json")
     used = set()
-    count = trials = unknown = fallback = missing_prefix = 0
+    count = trials = missing_prefix = 0
     screen(tasks)
     for key, card in tasks.items():
         require(key == card["task"], "Broken task key")
@@ -82,34 +82,15 @@ def validate(root, rows, expected):
     for row in rows:
         raw = row["raw"]
         folder = root / "traces" / raw
-        expected.update(f"traces/{raw}/{name}.json" for name in ("s1", "panel"))
-        a, p = read(folder / "s1.json"), read(folder / "panel.json")
-        screen(a)
+        expected.add(f"traces/{raw}/panel.json")
+        p = read(folder / "panel.json")
         screen(p)
-        require(a["raw"] == p["raw"] == raw and p["suite"] == row["suite"] and
-                p["source"] == row["task"], "Reference mismatch")
-        require(set(a["fields"]) == set("DLRIT"), "Missing diagnosis field")
-        source = read(folder / "source.json")
-        index = a["evidence_index"]
-        labels = set(index["labels"])
-        for group in ("step", "world"):
-            name = index.get(group)
-            if name in ("steps", "events", "world_events"):
-                labels.update(f"{group}:{n+1}" for n in range(len(source[name])))
+        require(p["raw"] == raw and p["suite"] == row["suite"] and
+                p["source"] == row["task"], "Evaluation set mismatch")
         if row["suite"] == "AppWorld":
+            source = read(folder / "source.json")
             require(0 <= p["target"]["prefix_events"] <= len(source["world_events"]),
                     "Invalid source boundary")
-        for field in a["fields"].values():
-            require(set(field["evidence"]) <= labels, "Unknown evidence ID")
-            require(field["basis"] == "unknown" or field["evidence"], "Missing evidence locator")
-            require(field["claim"] and field["basis"] in ("observed", "inferred", "unknown"),
-                    "Invalid diagnosis field")
-            unknown += field["basis"] == "unknown"
-        fallback += a["origin"] == "frozen_source"
-        fault = a["fault"]
-        length = len(source["events"]) if fault["unit"] == "interaction" else row["steps"]
-        require(fault["length"] == length and (fault["root"] is None or 1 <= fault["root"] <= length),
-                "Root outside event sequence")
         slots = p["slots"]
         require(set(slots) == set(ROLES) and p["target"] and
                 len({z["task"] for z in slots.values()}) == 4, "Invalid V1–V4")
@@ -125,5 +106,32 @@ def validate(root, rows, expected):
             count += 1
             trials += z["trials"]
     require(used == set(tasks), "Unused task records")
-    return dict(slots=count, trials=trials, tasks=len(used), unknown_fields=unknown,
-                source_only_references=fallback, unavailable_prefix_lengths=missing_prefix)
+    expected.add("corpus_counts.json")
+    corpus_counts(root, rows)
+    return dict(slots=count, trials=trials, tasks=len(used),
+                unavailable_prefix_lengths=missing_prefix)
+
+
+def corpus_counts(root, rows):
+    """Validate aggregate fault counts without loading per-trace annotations."""
+    from collections import Counter
+
+    counts = read(root / "corpus_counts.json")
+    sizes = Counter(row["suite"] for row in rows)
+    require(counts.keys() == sizes.keys(), "Unexpected benchmark in corpus counts")
+    categories = {
+        "depth": ("early", "middle", "late", "unknown"),
+        "scope": ("local", "cascading", "systemic", "unknown"),
+        "type": ("planning", "tool", "state", "constraint", "unknown"),
+    }
+    allowed = {f"{k}_{v}" for k, values in categories.items() for v in values}
+    for suite, g in counts.items():
+        n = sizes[suite]
+        require(g.keys() <= allowed | {"both_known"} and
+                all(type(v) is int and 0 <= v <= n for v in g.values()),
+                "Invalid corpus counts")
+        for k, values in categories.items():
+            require(sum(g.get(f"{k}_{v}", 0) for v in values) == n, "Count mismatch")
+        a, b = g.get("scope_unknown", 0), g.get("type_unknown", 0)
+        require("both_known" in g and n - a - b <= g["both_known"] <= n - max(a, b), "Inconsistent joint count")
+    return counts

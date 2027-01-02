@@ -1,0 +1,46 @@
+{
+  "AppWorld": {
+    "both_known": 20,
+    "depth_early": 1,
+    "depth_late": 12,
+    "depth_middle": 7,
+    "depth_unknown": 30,
+    "scope_cascading": 6,
+    "scope_local": 14,
+    "scope_unknown": 30,
+    "type_planning": 8,
+    "type_state": 8,
+    "type_tool": 4,
+    "type_unknown": 30
+  },
+  "SelfImprove Text": {
+    "both_known": 160,
+    "depth_early": 90,
+    "depth_late": 29,
+    "depth_middle": 18,
+    "depth_unknown": 33,
+    "scope_cascading": 5,
+    "scope_local": 27,
+    "scope_systemic": 129,
+    "scope_unknown": 9,
+    "type_planning": 157,
+    "type_state": 3,
+    "type_tool": 1,
+    "type_unknown": 9
+  },
+  "Terminal-Bench": {
+    "both_known": 40,
+    "depth_early": 4,
+    "depth_late": 10,
+    "depth_middle": 18,
+    "depth_unknown": 23,
+    "scope_cascading": 3,
+    "scope_local": 42,
+    "scope_unknown": 10,
+    "type_constraint": 2,
+    "type_planning": 33,
+    "type_state": 1,
+    "type_tool": 5,
+    "type_unknown": 14
+  }
+}

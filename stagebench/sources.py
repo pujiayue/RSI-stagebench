@@ -92,7 +92,7 @@ COMBAT = {
 
 
 
-PUBLIC_SCHEMAS = {"parent-traces-v1", "parent-traces-v2", "parent-traces-v3"}
+PUBLIC_SCHEMAS = {"parent-traces-v1", "parent-traces-v2", "parent-traces-v3", "parent-traces-v4"}
 # The anonymous release excludes the full contents of tool calls and responses.
 V2 = {
     "AppWorld": {
@@ -144,7 +144,7 @@ def verify_sources(root, manifest):
         item = read(root / name)
         require(BASE <= set(item) <= BASE | FIELDS[r["suite"]], "Unexpected source field")
         schema = NESTED[r["suite"]]
-        if manifest.get("schema") in {"parent-traces-v2", "parent-traces-v3"}:
+        if manifest.get("schema") in {"parent-traces-v2", "parent-traces-v3", "parent-traces-v4"}:
             schema = V2.get(r["suite"], schema)
             if r["suite"] == "Terminal-Bench":
                 require("reply" not in item, "Terminal reply is private")
@@ -172,6 +172,8 @@ def verify_sources(root, manifest):
             require("step" in s and "action" in s, "Missing step or action")
     counts = {}
     if manifest.get("schema") == "parent-traces-v3":
+        raise ValueError("Please use the current public trace release.")
+    if manifest.get("schema") == "parent-traces-v4":
         from .reference import validate
         counts = validate(root, rows, expected)
     for f in root.rglob("*"):

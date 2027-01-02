@@ -14,18 +14,16 @@ class ReferenceTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
-    def test_roles_and_abstentions(self):
+    def test_evaluation_sets(self):
         rows = read(self.root / "index.json")
-        unknown = trials = 0
+        trials = 0
         for row in rows:
             d = self.root / "traces" / row["raw"]
-            ann = read(d / "s1.json")
+            self.assertEqual({f.name for f in d.glob("*.json")}, {"source.json", "panel.json"})
             panel = read(d / "panel.json")
-            self.assertEqual(set(ann["fields"]), set("DLRIT"))
             self.assertEqual(set(panel["slots"]), {"V1", "V2", "V3", "V4"})
-            unknown += sum(z["basis"] == "unknown" for z in ann["fields"].values())
             trials += sum(z["trials"] for z in panel["slots"].values())
-        self.assertEqual((len(rows), trials, unknown), (275, 1200, 90))
+        self.assertEqual((len(rows), trials), (275, 1200))
 
     def test_missing_trial_and_missing_target(self):
         slots = panel_for("887b41e3")["slots"]

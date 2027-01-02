@@ -304,21 +304,14 @@ def frontier(rows):
 def corpus_tables(index, write, public):
     import numpy as np
 
+    if public:
+        from .reference import corpus_counts
+        counts_by_suite = corpus_counts(data_root(), index)
     records = []
     for t in index:
         folder = data_root() / "traces" / t["raw"]
         if public:
-            f = read(folder / "s1.json")["fault"]
-            slots = read(folder / "panel.json")["slots"]
-            records.append(
-                dict(
-                    t,
-                    scope=f["scope"],
-                    fault_type=f["type"],
-                    depth=f["depth"],
-                    slots=slots,
-                )
-            )
+            records.append(dict(t, slots=read(folder / "panel.json")["slots"]))
         else:
             ev = read(folder / "evaluation.json")
             counts = ev.get("parent_trials", {})
@@ -337,7 +330,24 @@ def corpus_tables(index, write, public):
             for role in ("V1", "V2", "V3", "V4")
         ]
         q = np.percentile([int(x["steps"]) for x in g], [25, 50, 75])
-        depth = Counter(r["depth"] or "unknown" for r in g)
+        if public:
+            totals = Counter()
+            for suite in (suites if key == "All" else [key]):
+                totals.update(counts_by_suite[suite])
+            depth = Counter({k.removeprefix("depth_"): v for k, v in totals.items() if k.startswith("depth_")})
+            scope = Counter({k.removeprefix("scope_"): v for k, v in totals.items() if k.startswith("scope_")})
+            kind = Counter({k.removeprefix("type_"): v for k, v in totals.items() if k.startswith("type_")})
+            scope["UNKNOWN"] = scope.pop("unknown", 0)
+            kind["UNKNOWN"] = kind.pop("unknown", 0)
+            both = totals["both_known"]
+        else:
+            depth = Counter(r["depth"] or "unknown" for r in g)
+            scope = Counter(r["scope"] or "UNKNOWN" for r in g)
+            kind = Counter(r["fault_type"] or "UNKNOWN" for r in g)
+            both = sum(
+                all(x.get(k) not in (None, "", "UNKNOWN") for k in ("scope", "fault_type"))
+                for x in g
+            )
         label = "Terminal-Bench 2.0" if key == "Terminal-Bench" else key
         composition.append(
             [
@@ -348,12 +358,6 @@ def corpus_tables(index, write, public):
                 *q,
                 *[depth[k] for k in ("early", "middle", "late", "unknown")],
             ]
-        )
-        scope = Counter(r["scope"] or "UNKNOWN" for r in g)
-        kind = Counter(r["fault_type"] or "UNKNOWN" for r in g)
-        both = sum(
-            all(x.get(k) not in (None, "", "UNKNOWN") for k in ("scope", "fault_type"))
-            for x in g
         )
         faults.append(
             [
@@ -562,8 +566,8 @@ def tables(out, *, manuscript=False):
     schema = read(data_root() / "manifest.json").get("schema")
     if schema in PUBLIC_SCHEMAS:
         require(
-            schema == "parent-traces-v3",
-            "Corpus tables require the v3 panel and reference files",
+            schema == "parent-traces-v4",
+            "Corpus tables require the current public release",
         )
         corpus_tables(index, write, True)
         return files

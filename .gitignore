@@ -19,5 +19,5 @@
 !/data/traces/*/
 !/data/traces/*/source.json
 !/data/tasks.json
-!/data/traces/*/s1.json
+!/data/corpus_counts.json
 !/data/traces/*/panel.json

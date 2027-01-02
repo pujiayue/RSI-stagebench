@@ -66,8 +66,7 @@ def main():
     sub.add_parser("list")
     sub.add_parser("summary")
     sub.add_parser("trace").add_argument("trace")
-    for name in ("panel", "reference"):
-        sub.add_parser(name).add_argument("trace")
+    sub.add_parser("panel").add_argument("trace")
     cmd = sub.add_parser("assets")
     cmd.add_argument("suite", choices=("AppWorld", "Terminal-Bench"))
     cmd.add_argument("root", type=Path)
@@ -91,14 +90,12 @@ def main():
         data_root()
     except ValueError as exc:
         parser.error(str(exc))
-    if a.cmd not in {"verify", "list", "summary", "trace", "panel", "reference", "assets", "tables"}:
+    if a.cmd not in {"verify", "list", "summary", "trace", "panel", "assets", "tables"}:
         manifest = data_root() / "manifest.json"
         if manifest.is_file() and read(manifest).get("schema") in PUBLIC_SCHEMAS:
             parser.error("Parent traces only. This command requires a separate evaluation dataset.")
     if a.cmd == "verify":
         result = verify()
-    elif a.cmd == "reference":
-        result = read(locate(a.trace) / "s1.json")
     elif a.cmd == "panel":
         from .reference import panel_for
         result = panel_for(a.trace)

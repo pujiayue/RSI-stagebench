@@ -6,7 +6,7 @@
 
 ## Quick start
 
-From the repository root with Python 3.10–3.13, inspect a trace, its S1 reference and its V1–V4 panel.
+From the repository root with Python 3.10–3.13, inspect a frozen trace and its V1–V4 evaluation sets.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -14,7 +14,6 @@ export STAGEBENCH_DATA="$PWD/data"
 python -m stagebench verify
 python -m stagebench list
 python -m stagebench trace 887b41e3
-python -m stagebench reference 887b41e3
 python -m stagebench panel 887b41e3
 ```
 
@@ -33,6 +32,10 @@ STAGEBENCH_DATA=/path/to/input python -m stagebench run TRACE_ID adapter.py /pat
 ```
 
 ## Evaluation coverage
+
+The repository includes frozen traces, evaluation sets, and evaluation code.
+The [Trace Explorer](https://lively-wisp-70ca7a.netlify.app/) displays English reference diagnoses, including summaries where indicated.
+The corpus tables use benchmark-level fault counts from `data/corpus_counts.json`. Individual S1 annotations are excluded from this release.
 
 All 14 methods were evaluated on 275 frozen traces from 157 source tasks. The Trace Explorer provides 3,424 published run records for inspecting individual updates. Coverage varies by method and evaluation stage. The paper specifies the sample and aggregation procedure for each analysis.
 
