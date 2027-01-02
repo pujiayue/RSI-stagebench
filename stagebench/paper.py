@@ -206,7 +206,6 @@ def funnel(name, medium, g):
     priced = [v for v in a if v["S2_USD"] not in ("", None)]
     require(len(priced) == len(a), "Missing S2 billing record")
     usd = sum(float(v["S2_USD"]) for v in priced)
-    pos = sum(r["positive"] for r in g)
     failure = ["Trunc", "FormatPatch", "NonExec"]
 
     # Mixed rounds need an explicit cost allocation; never infer spend from counts.
@@ -234,7 +233,6 @@ def funnel(name, medium, g):
         total,
         *[pc(n / total) for n in counts],
         fmt(usd / len(priced), 4) if priced else "—",
-        fmt(usd / pos if pos else None),
         pc(bad / usd if usd and bad is not None else None),
         fmt(hierarchical(g, "wall"), 1),
     ]
@@ -607,7 +605,7 @@ def tables(out, *, manuscript=False):
     )
     write(
         "table_15",
-        "Method Substrate Generated Trunc_% Parse_% NonExec_% Mixed_% Valid_% S2_USD USD_per_positive Waste_% Time_s",
+        "Method Substrate Generated Trunc_% Parse_% NonExec_% Mixed_% Valid_% S2_USD Waste_% Time_s",
         (
             funnel(name, "Multi-M." if MEDIUM[i] == "Multi-Mod." else MEDIUM[i], g)
             for i, name, g in sorted(

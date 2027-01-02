@@ -617,10 +617,10 @@ def manuscript_tables(index, rows, write):
     gate_quality(rows, write)
 
     def ci(g, k):
-        _, nt, pt, lo, hi = interval(g, k)
+        _, _, pt, lo, hi = interval(g, k)
         if pt is None or lo is None:
             return "—"
-        return f"[{pc(lo)}, {pc(hi)}]" + (f" ({nt})" if k == "S4" else "")
+        return f"[{pc(lo)}, {pc(hi)}]"
 
     write(
         "table_18",

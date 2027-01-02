@@ -32,6 +32,10 @@ For your own method, implement `update`, `measure` and `judge` as in the example
 STAGEBENCH_DATA=/path/to/input python -m stagebench run TRACE_ID adapter.py /path/to/new-run
 ```
 
+## Evaluation coverage
+
+All 14 methods were evaluated on 275 frozen traces from 157 source tasks. The Trace Explorer provides 3,424 published run records for inspecting individual updates. Coverage varies by method and evaluation stage. The paper specifies the sample and aggregation procedure for each analysis.
+
 ## Table 1. Stage-wise performance of 14 RSI methods
 
 | Method | Class | S1 partial (%) | S2 mean (pts) | S2 best (pts) | S3-A optimal (%) | S3-B valid (%) | Kept gain (pts) | S4 fidelity (%) |
