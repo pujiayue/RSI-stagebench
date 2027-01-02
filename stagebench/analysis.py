@@ -1,4 +1,4 @@
-"""Additional paired analyses on the exact paper release."""
+"""Analysis utilities for user-supplied archives. Numeric filenames are legacy identifiers."""
 
 import csv
 import itertools
@@ -14,11 +14,13 @@ from .estimates import (
     interval,
     bootstrap,
     RECIPE_DRAWS,
+    POOLED_RECIPE_DRAWS,
     REGRESSION_DRAWS,
     SEED,
 )
 from .paper import (
     METHODS,
+    MEDIUM,
     NAMES,
     MAIN_KEYS,
     MAIN_HEADER,
@@ -43,8 +45,22 @@ def save(out, name, rows):
         w.writerows(rows)
 
 
+def recipe_draws(rows, metric, pooled):
+    # Appendix I reserves 100k draws for the full, single-stage G contrast.
+    if pooled and metric == "G" and len(rows) == 300:
+        arms = {"ace": "I1", "evo_harness": "I2", "modular_rsi": "I4"}
+        pairs = {(r["raw"], r["method"]) for r in rows}
+        if (len(pairs) == 300 and len({key for key, _ in pairs}) == 100
+                and all(r["method"] in arms and r["arm"] == arms[r["method"]] for r in rows)):
+            return POOLED_RECIPE_DRAWS
+    return RECIPE_DRAWS
+
+
 def estimate(subset, metric, *, recipe=False, **labels):
-    opts = dict(macro=False, draws=RECIPE_DRAWS, stratified=False) if recipe else {}
+    opts = {}
+    if recipe:
+        pooled = labels.get("method") == "all" and labels.get("cohort") == "all"
+        opts = dict(macro=False, draws=recipe_draws(subset, metric, pooled), stratified=False)
     n, tasks, point, lo, hi = interval(subset, metric, **opts)
     return dict(**labels, metric=metric, n=n, tasks=tasks, mean=point, lo=lo, hi=hi)
 
@@ -192,8 +208,21 @@ def policies(data, macro):
             yield f"{pc(v[0])} [{pc(lo)}, {pc(hi)}]"
 
 
+def matched_decisions(rows):
+    """Match evaluable pools across all four edit targets before filtering S3-B."""
+    targets = {m: t for m, t in zip(METHODS, MEDIUM, strict=True)
+               if m not in {"evoprompt", "opro"}}
+    guided = [r for r in rows if r["method"] in targets
+              and r["B"] is not None and r["S2"] is not None]
+    required = set(targets.values())
+    covered = {key for key, members in group(guided, lambda r: r["raw"]).items()
+               if {targets[r["method"]] for r in members} == required}
+    return [r for r in guided if r["raw"] in covered and r["gate"] is not None]
+
+
 def linked(rows, write):
-    normal = [decision(r) for r in rows]
+    # Table 21 includes all methods with valid decision evidence.
+    normal = [decision(r) for r in rows if r["gate"] is not None]
 
     mechanisms = dict(
         zip(
@@ -239,6 +268,11 @@ def linked(rows, write):
         "Method Mechanism ValidAd ValidRet Missed Wrong InvalidAd S3-B Bad/Acc",
         [*breakdown, overall],
     )
+    # Tables 23–26 use the Appendix J four-group intersection.
+    rows = matched_decisions(rows)
+    if not rows:
+        return
+    normal = [decision(r) for r in rows]
     samples = {
         "Overall": normal,
         "Strict": [decision(r, 0.025) for r in rows],
@@ -256,7 +290,7 @@ def linked(rows, write):
     for table, macro in [("table_33", False), ("table_34", True)]:
         write(
             table,
-            "Sample Native Parent Veto-fixable Oracle_veto Random_edit Random_+P",
+            "Sample Native Parent Veto-fixable Ideal_veto Random_edit Random_+P",
             ([k, *policies(g, macro)] for k, g in samples.items() if g),
         )
     adopted = [(r, d) for r, d in zip(rows, normal, strict=True) if r["accepted"]]
@@ -293,14 +327,18 @@ def static_tables(rows, write):
         return
     details = []
     for method, g in group(rows, lambda r: r["method"]).items():
-        ac = hierarchical(g, "accepted")
-        full = hierarchical(g, lambda r: r["full"] if r["accepted"] else 0)
+        # Figure 9a uses S3-B decisions. Reweight the conditional metric on
+        # accepted edits alone, preserving the native S4 sample for Figure 9b.
+        decisions = [r for r in g if r["gate"] is not None]
+        ac = hierarchical(decisions, "accepted")
+        full = hierarchical(decisions, lambda r: r["full"] if r["accepted"] else 0)
+        conditional = hierarchical([r for r in decisions if r["accepted"]], "full")
         details.append(
             [
                 NAMES[METHODS.index(method)],
                 pc(ac),
                 pc(full),
-                fmt(100 * full / ac, 1) if ac else "—",
+                fmt(100 * conditional, 1) if conditional is not None else "—",
                 *[
                     pc(
                         hierarchical(
@@ -344,7 +382,7 @@ def recipe_tables(primary, write):
         ("All", primary),
     ]:
         n, nt, delta, lo, hi = interval(
-            g, "G", macro=False, draws=RECIPE_DRAWS, stratified=False
+            g, "G", macro=False, draws=recipe_draws(g, "G", m == "All"), stratified=False
         )
         data.append(
             [

@@ -39,6 +39,8 @@ The corpus tables use benchmark-level fault counts from `data/corpus_counts.json
 
 All 14 methods were evaluated on 275 frozen traces from 157 source tasks. The Trace Explorer provides 3,424 published run records for inspecting individual updates. Coverage varies by method and evaluation stage. The paper specifies the sample and aggregation procedure for each analysis.
 
+The `trace_tables` command below uses the current paper numbering. Other utilities accept separate evaluation archives and retain historical output filenames. For example, `fig_12` covers the adoption and static checks in Figure 9, and `table_32` through `table_35` cover the matched decisions in Tables 23–26.
+
 ## Table 1. Stage-wise performance of 14 RSI methods
 
 | Method | Class | S1 partial (%) | S2 mean (pts) | S2 best (pts) | S3-A optimal (%) | S3-B valid (%) | Kept gain (pts) | S4 fidelity (%) |
