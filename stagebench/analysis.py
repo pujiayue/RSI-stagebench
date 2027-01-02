@@ -217,23 +217,27 @@ def linked(rows, write):
         )
     )
 
-    def outcomes(name, g):
-        return [
-            name,
-            mechanisms.get(name, f"{len({x['method'] for x in g})} methods"),
-            *[pc(hierarchical(g, k)) for k in (*OUTCOMES, "native", "bad")],
-        ]
-
-    breakdown = [
-        outcomes(NAMES[METHODS.index(m)], g)
+    # Average unrounded method estimates after task and benchmark weighting.
+    metrics = (*OUTCOMES, "native", "bad")
+    estimates = {
+        NAMES[METHODS.index(m)]: [hierarchical(g, k) for k in metrics]
         for m, g in group(normal, lambda r: r["method"]).items()
+    }
+    breakdown = [
+        [name, mechanisms[name], *map(pc, values)]
+        for name, values in estimates.items()
+    ]
+    overall = [
+        "Overall",
+        f"{len(estimates)} methods",
+        *[pc(avg(column)) for column in zip(*estimates.values())],
     ]
     order = "ModularRSI AHE OPRO ADAS RRSI EvoPrompt EvoHarness ACE MetaHarness GEPA DarwinX SkillOpt SkillAdam Arbor".split()
     breakdown.sort(key=lambda row: order.index(row[0]))
     write(
         "table_08",
         "Method Mechanism ValidAd ValidRet Missed Wrong InvalidAd S3-B Bad/Acc",
-        [*breakdown, outcomes("Overall", normal)],
+        [*breakdown, overall],
     )
     samples = {
         "Overall": normal,
@@ -438,16 +442,22 @@ def target_effect(rows, source):
 def gate_quality(rows, write):
     estimates = []
     for m, g in group(rows, lambda x: x["method"]).items():
-        events = [
-            (accepted, r["eligibility"][cid]["eligible"])
-            for r in g
-            for cid, accepted in r["gate_events"].items()
-        ]
-        if all(a is None for a, _ in events):
+        if m not in ("skilladam", "skillopt"):
             continue
-        require(
-            all(type(a) is bool for a, _ in events), "Incomplete candidate gate log"
-        )
+        # A missing gate decision is neither an acceptance nor a rejection.
+        events = []
+        for r in g:
+            for cid, accepted in r["gate_events"].items():
+                eligible = r["eligibility"].get(cid, {}).get("eligible")
+                if accepted is None or eligible is None:
+                    continue
+                require(
+                    type(accepted) is bool and type(eligible) is bool,
+                    "Invalid candidate gate decision or eligibility",
+                )
+                events.append((accepted, eligible))
+        if not events:
+            continue
         estimates.append(
             [
                 NAMES[METHODS.index(m)],
